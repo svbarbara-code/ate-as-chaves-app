@@ -198,6 +198,10 @@
   .regras-fgts .fonte-lida { font-size: 1rem; opacity: .85; }
   .regras-fgts a { color: var(--texto); font-weight: 600; }
   .rodape-res { font-size: 1rem; }
+  /* Consórcio (2026-11-29): aviso abaixo das opções e selo do campo da taxa */
+  .aviso-quiz { margin: 14px 0 0; padding: 12px 14px; border-left: 4px solid var(--texto); background: var(--cartao); }
+  .grupo li .v.quebra { white-space: normal; text-align: right; max-width: 60%; }
+  .campo-selo { margin: 10px 0 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   /* Leilão (proposta, 2026-11-29) */
   .avisos-leilao { border-left: 4px solid var(--linha); padding: 2px 0 2px 12px; margin: 0 0 12px; }
   .avisos-leilao p { margin: 0 0 4px; font-size: 1rem; }
@@ -560,7 +564,7 @@
       </details>
       <details>
         <summary>O que é "dinheiro vivo"?</summary>
-        <p>É o dinheiro que sai do seu bolso antes de entrar no imóvel. Fica de fora o que o banco financia e o que vem do FGTS.</p>
+        <p>É o dinheiro que sai do seu bolso antes de entrar no imóvel. Fica de fora o que o banco financia e o que vem do FGTS. No consórcio, fica de fora o que a carta de crédito paga.</p><!-- última frase: Clár.IA, textos/2026-11-29_consorcio-v3.md, 2b -->
       </details>
       <details>
         <summary>Isso é uma cotação oficial?</summary>
@@ -612,6 +616,29 @@
             <span class="fonte-lida">Fonte: <a href="https://www.caixa.gov.br/Downloads/fgts-moradia/MANUAL_DA_MORADIA_PROPRIA_02_12_2025_V_035.pdf" target="_blank" rel="noopener">Manual da Moradia Própria (Caixa)</a>. (a confirmar)</span></li>
         </ul>
         <p class="fonte-lida">Regras podem mudar. Confirme com o seu banco antes de contar com o FGTS.</p>
+      </details>
+
+      <!-- Consórcio (2026-11-29, sobre a versão do leilão). Textos: Clár.IA, textos/2026-11-29_consorcio-v2.md, bloco 4,
+           com 2 ajustes pedidos pela Revisora/Cecíl.IA: "em geral, as tarifas do contrato" (O6v2) e o item ITBI só com
+           "Continua." (observação da Clár.IA no bloco 4: a frase "Em São Paulo..." sai enquanto a linha de SP espera).
+           20,8% = NAC-FIN-M01 (decisão 5; gravada na planilha em 2026-11-29) · 217 meses = NAC-FIN-M02, só observação da M01 (decisão 6). -->
+      <details class="regras-fgts" id="cartao-consorcio">
+        <summary>Consórcio ou financiamento: o que muda na conta</summary>
+        <p>No financiamento, o banco paga parte do imóvel e você devolve em parcelas. No consórcio, você entra num grupo que junta dinheiro todo mês. Quando a sua cota é contemplada, por sorteio ou por lance, você recebe a carta de crédito para comprar o imóvel.</p>
+        <p>O que muda:</p>
+        <ul>
+          <li><strong>No lugar dos juros, a taxa de administração.</strong> É o que a administradora cobra para cuidar do grupo, um percentual fixo dividido nas parcelas. Nos grupos de imóveis formados em 2024, a média foi de 20,8% para o plano inteiro, que dura em média 217 meses (cerca de 18 anos), segundo o Banco Central. Por isso, ela não se compara direto com os juros ao ano do financiamento.</li>
+          <li><strong>Outros itens da parcela.</strong> Pode haver fundo de reserva e seguro, se o contrato prever. Os seguros MIP e DFI (de morte e invalidez e de danos ao imóvel) são do financiamento do banco.</li>
+          <li><strong>A data.</strong> A contemplação não depende de você. O lance só aumenta a chance.</li>
+          <li><strong>O dinheiro vivo.</strong> O que muda: sai do bolso o lance, se for do seu bolso, a diferença, se o imóvel custar mais que a carta, e, em geral, as tarifas do contrato.</li>
+          <li><strong>ITBI (o imposto da prefeitura sobre a compra).</strong> Continua.</li>
+          <li><strong>Cartório.</strong> O contrato pode ser particular, sem escritura pública, e o registro conta como um ato só. O desconto de 50% para a primeira residência é do SFH e não entra na conta do consórcio.</li>
+          <li><strong>FGTS.</strong> Pela lei, no consórcio ele pode pagar parte das parcelas ou amortizar o saldo (pagar parte do que falta antes do prazo), depois que o imóvel é comprado. Para usar no lance ou para completar a carta, confirme com a administradora e com a Caixa.</li>
+        </ul>
+        <p><strong>O que não muda:</strong> certidões, advogado, saída do aluguel, mudança e lar novo.</p>
+        <p>O app não diz qual forma é melhor. Ele mostra o custo até as chaves de cada uma, para você conversar com o banco ou com a administradora.</p>
+        <p class="fonte-lida">As regras do Banco Central aqui valem para grupos formados a partir de 1º de julho de 2024 (Resolução BCB 285). Se o seu grupo é mais antigo, algumas regras podem ser outras: confira no seu contrato.</p>
+        <p class="fonte-lida">Fontes: Banco Central do Brasil (<a href="https://www.bcb.gov.br/content/estabilidadefinanceira/panoramaconsorcio/panorama_de_consorcios_2024.pdf" target="_blank" rel="noopener">Panorama do Sistema de Consórcios</a>, dados de dezembro de 2024, e <a href="https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&amp;numero=285" target="_blank" rel="noopener">Resolução BCB 285/2023</a>) e <a href="https://www2.camara.leg.br/legin/fed/lei/2008/lei-11795-8-outubro-2008-581885-normaatualizada-pl.pdf" target="_blank" rel="noopener">Lei 11.795/2008</a>.</p>
       </details>
 
       <!-- Juros que cada banco praticou: lidos da API pública do Banco Central (TaxasJurosMensalPorMes),
@@ -731,6 +758,10 @@ const TAXAS = {
   multaAlugueis: 3,                       // exemplo: multa estimada em nº de aluguéis
   advogadoPct: 0.01,                      // exemplo: 1% do valor do imóvel
   tarifaBancoPct: 0.01,                   // exemplo: 1% do valor financiado
+  // Consórcio (2026-11-29). Só a taxa de administração tem número (decisões 5 e 6 da Bárbara,
+  // registro/2026-11-29_decisoes-consorcio.md).
+  consorcioTaxaAdm: 20.8,                 // NAC-FIN-M01 (gravada na planilha em 2026-11-29) · BCB, Panorama do Sistema de Consórcios, data-base dez/2024 (verificacao/2026-11-29_consorcio.md: OK) · % do plano inteiro
+  consorcioPrazoMeses: 217,               // NAC-FIN-M02 · mesma fonte · só observação da M01 (decisão 6): aparece só no texto do ⓘ da taxa, não entra em conta (P1 da Revisora)
   // Faixas de exemplo [mínimo, máximo]; a conta usa o meio da faixa
   saidaAluguel: { pintura: [1500, 2500], reparos: [800, 2200] },
   mudanca: { frete: [800, 1600], montagem: [500, 1500], ligacoes: [300, 700] },
@@ -887,6 +918,8 @@ document.addEventListener("focusout", () => document.body.classList.remove("digi
 const leilaoCaixa = (a) => a.compra === "leilao" && a.vendedor === "caixa";
 // No leilão, o lance substitui o valor do imóvel na conta (opção A, provisória). No caminho direto, é o valor de sempre.
 const precoDe = (a) => (leilaoCaixa(a) && a.lance ? a.lance : a.valor) || 0;
+// Consórcio (2026-11-29): só no caminho direto. No leilão da Caixa a opção não aparece, e a conta ignora um "consorcio" antigo.
+const consorcioDe = (a) => a.fin === "consorcio" && !leilaoCaixa(a);
 
 // ITBI no leilão: base = lance. Textos: Clár.IA, textos/2026-11-29_leilao-v2.md, texto 7 (7a, 7b, 7c e a frase extra).
 const ITBI_LEILAO_EXTRA = "Esta regra é do leilão público. Na licitação aberta e na venda pelo site da Caixa, ainda estamos conferindo a regra.";
@@ -919,6 +952,16 @@ function calcularITBI(cidade, preco, financiado) {
   return { valor: preco * TAXAS.itbiMediaExemplo, fonte: "estimativa", exp: "Taxa média de exemplo (2,5%). A regra da sua cidade pode ser outra." };
 }
 
+/* Consórcio (2026-11-29): sem regra nova de ITBI. Usa a alíquota geral da cidade, sem a parte a 0,5%
+   e sem o selo "Regra da cidade" (textos/2026-11-29_consorcio-v2.md, bloco 2k "NÃO USAR AINDA"; limites de 2026 não verificados).
+   Guarulhos e outras cidades: o ⓘ é o que o app já usa para a alíquota geral. SP: texto próprio (v3). */
+function calcularITBIConsorcio(cidade, preco) {
+  // ⓘ de SP no consórcio: Clár.IA, textos/2026-11-29_consorcio-v3.md, texto 1 (P2 da Revisora). Sai quando a linha de SP for aprovada.
+  if (cidade === "sp") return { valor: preco * TAXAS.itbiSP.aliq, fonte: "estimativa", exp: "Estimativa: 3% do valor do imóvel, a alíquota geral de São Paulo. No consórcio, para imóveis até um limite de valor, a lei da cidade prevê 0,5% sobre a parte paga com a carta, até outro limite, e 3% no resto. Nesse caso, o valor real tende a ser menor. Os limites de 2026 ainda estão em conferência." };
+  if (cidade === "gru") return { valor: preco * TAXAS.itbiGuarulhos, fonte: "estimativa", exp: "3% do valor do imóvel. Fonte: Lei de Guarulhos 8.425/2025." };
+  return { valor: preco * TAXAS.itbiMediaExemplo, fonte: "estimativa", exp: "Taxa média de exemplo (2,5%). A regra da sua cidade pode ser outra." };
+}
+
 const NOMES_CIDADE = { sp: "São Paulo", gru: "Guarulhos", rj: "Rio de Janeiro", bh: "Belo Horizonte", outra: "outra cidade" };
 const FONTES = { regra: "Regra da cidade", referencia: "Referência", resposta: "Sua resposta", estimativa: "Estimativa", ajustado: "Ajustado por você", conferir: "A conferir" };   // "A conferir": itens do leilão sem valor (proposta)
 const ETAPAS = [
@@ -929,6 +972,9 @@ const ETAPAS = [
   ["mudanca", "Saída do aluguel e mudança", "Perto da entrega das chaves"],
   ["lar", "Primeiros dias no lar novo", "Logo depois das chaves"]
 ];
+// Só no consórcio, antes das 6 etapas de sempre (texto da etapa: Chav.IA, OK da Clár.IA na v3)
+const ETAPA_CONTEMPLACAO = ["contemplacao", "Contemplação", "Quando a sua cota é contemplada"];
+const etapasDo = (consorcio) => consorcio ? [ETAPA_CONTEMPLACAO].concat(ETAPAS) : ETAPAS;
 const meio = (f) => (f[0] + f[1]) / 2;
 
 /* Recebe as respostas do quiz */
@@ -938,17 +984,36 @@ function calcular(a) {
   const cidade = a.cidade;
   const novo = a.estado === "novo";
   const financia = a.fin === "sim";
+  const consorcio = consorcioDe(a);   // nunca junto com o leilão (as duas trilhas não aparecem ao mesmo tempo)
   const aluguel = a.aluguel === "sim";
 
   if (!preco) return { erro: "Informe o valor do imóvel.", passo: "valor" };
 
-  let entrada = financia ? (a.entrada || 0) : preco;
+  // Consórcio: a carta (menos o lance embutido) paga o vendedor; a diferença preço − carta disponível sai do bolso.
+  // O lance do bolso entra no dinheiro vivo (grupo Consórcio). A sobra da carta (carta > preço) não é usada na conta.
+  let cons = null;
+  if (consorcio) {
+    const carta = a.carta || 0;
+    if (!carta) return { erro: "Digite um valor para continuar.", passo: "carta" };
+    const tipoLance = a.lanceCons || "nao";   // resp.lance é do leilão (valor do lance); o do consórcio é lanceCons
+    const lance = tipoLance === "nao" ? 0 : (a.lanceConsVal || 0);
+    const embutido = tipoLance === "embutido" ? lance : 0;
+    if (embutido >= carta) return { erro: "O lance embutido precisa ser menor que a carta de crédito.", passo: "lanceConsVal" };
+    const disponivel = carta - embutido;
+    const taxa = typeof a.taxaadm === "number" ? a.taxaadm : TAXAS.consorcioTaxaAdm;
+    cons = { carta, tipoLance, lance, embutido, disponivel, pagoCarta: Math.min(disponivel, preco),
+             diferenca: Math.max(0, preco - disponivel), lanceBolso: tipoLance === "bolso" ? lance : 0,
+             taxa, taxaRef: taxa === TAXAS.consorcioTaxaAdm, contemplada: a.contemplada !== "nao",
+             parcPagas: typeof a.parcpagas === "number" ? a.parcpagas : null };
+  }
+
+  let entrada = financia ? (a.entrada || 0) : (consorcio ? cons.diferenca : preco);
   if (financia) {
     const minima = preco * (1 - TAXAS.limiteFinanciamento);
     if (entrada < minima) return { erro: "Os bancos costumam financiar até 80%. Para esse imóvel, a entrada mínima seria " + R(minima) + ".", passo: "entrada" };
     if (entrada > preco) return { erro: "A entrada não pode ser maior que o valor do imóvel.", passo: "entrada" };
   }
-  let fgts = a.fgts === "sim" ? (a.fgtsval || 0) : 0;
+  let fgts = a.fgts === "sim" && !consorcio ? (a.fgtsval || 0) : 0;   // no consórcio, sem FGTS (decisão 12)
   let avisoFgts = "";
   if (fgts > preco) fgts = preco;
   if (fgts > entrada) {
@@ -980,6 +1045,21 @@ function calcular(a) {
 
   const grupos = [];
 
+  if (consorcio) {
+    // Textos: Clár.IA, textos/2026-11-29_consorcio-v2.md (2g). "Parte paga pela carta": nome da simulação da Júl.IA.
+    const itensV = [];
+    if (cons.diferenca > 0) itensV.push(item("entrada", "Diferença entre a carta e o preço", entrada,
+      { fonte: "resposta", etapa: "contrato", editavel: false, exp: "O imóvel custa mais que a carta de crédito que você vai usar. A diferença sai do seu bolso e entra no dinheiro vivo." }));
+    itensV.push({ k: "pagoCarta", n: "Parte paga pela carta", v: 0, fora: true, ligado: true, parcelas: 1, fonte: "resposta",
+      texto: R(cons.pagoCarta), exp: "A parte do preço que a carta de crédito paga ao vendedor. Ela não sai do seu bolso, por isso fica fora da soma." });   // Clár.IA v3, 3a
+    const notasV = [];
+    if (novo) notasV.push("Imóvel novo na planta: parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira.");
+    // Carta maior que o preço: Clár.IA v3, 5b (versão com os 10%, escolha da Cecíl.IA). A conta não usa a sobra.
+    if (cons.disponivel > preco) notasV.push("A carta é maior que o preço. Pelas regras do Banco Central, a sobra pode pagar o ITBI (o imposto da prefeitura sobre a compra), o cartório e as tarifas, até 10% da carta, se você quiser. Isso vale para grupos formados a partir de 1º de julho de 2024: confirme no seu contrato. Esta conta não usa a sobra.");
+    grupos.push({ titulo: "Ao vendedor", vendedor: true,
+      nota: notasV.join(" "),
+      itens: itensV });
+  } else
   grupos.push({
     titulo: financia ? "Entrada" : "Ao vendedor", vendedor: true,
     nota: novo ? "Imóvel novo na planta: parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira." : "",
@@ -1024,7 +1104,9 @@ function calcular(a) {
     grupos.push({ titulo: "Leilão", nota: "O lance é só uma parte do custo. Estes itens só aparecem quando a compra é em leilão.", itens: itensL });
   }
 
-  const itbi = leilao ? calcularITBILeilao(cidade, preco) : calcularITBI(cidade, preco, financiado);
+  const itbi = leilao ? calcularITBILeilao(cidade, preco)
+    : consorcio ? calcularITBIConsorcio(cidade, preco)
+    : calcularITBI(cidade, preco, financiado);
   grupos.push({ titulo: "Impostos", itens: [item("itbi", "ITBI (imposto da prefeitura)", itbi.valor,
     { fonte: itbi.fonte, exp: itbi.exp, etapa: "registro", editavel: false })] });
 
@@ -1033,7 +1115,9 @@ function calcular(a) {
     titulo: "Cartório",
     itens: [
       item("cartorio", "Escritura e registro de imóveis", preco * TAXAS.cartorio * fatorCart, { etapa: "registro",
-        exp: financia ? "Cerca de 1% do valor: 2% com desconto de 50% para primeira residência financiada. Exemplo." : "Cerca de 2% do valor. Exemplo." }),
+        exp: financia ? "Cerca de 1% do valor: 2% com desconto de 50% para primeira residência financiada. Exemplo."
+          : consorcio ? "Cerca de 2% do valor. Exemplo. O desconto de 50% da primeira residência é para compra financiada pelo SFH (Sistema Financeiro da Habitação), por isso não entra na conta do consórcio."   // Clár.IA 2i · decisão 13
+          : "Cerca de 2% do valor. Exemplo." }),
       item("certidoes", "Certidões", TAXAS.certidoes, { etapa: "docs", exp: "Exemplo. Certidões do imóvel e dos vendedores, pedidas antes de assinar." })
     ]
   });
@@ -1055,6 +1139,45 @@ function calcular(a) {
         { k: "seguros", n: "Seguros MIP e DFI", v: 0, fora: true, ligado: true, parcelas: 1, fonte: "referencia",
           texto: "≈ " + brl2.format(seguroMes) + " por mês", exp: "Referência de simulação. Vem dentro da parcela." }
       ]
+    });
+  }
+
+  if (consorcio) {
+    // Grupo Financiamento com o título "Consórcio" (decisão 3). Sem tarifa de 1% do banco, sem avaliação do banco e sem MIP/DFI.
+    // Textos: Clár.IA, textos/2026-11-29_consorcio-v2.md: nota 3a versão DEPENDE (decisão 7), com a variante
+    // "não entram nesta soma" (o app não soma essas parcelas); itens 2a a 2f e 2j (decisões 8 e 12).
+    const taxaTotal = cons.carta * cons.taxa / 100;                       // NAC-FIN-M01 (ou o número do contrato)
+    const doContrato = (k, n, exp) => ({ k, n, v: 0, fora: true, ligado: true, parcelas: 1, fonte: null, texto: "Do seu contrato", exp });
+    const itensC = [
+      { k: "taxaAdm", n: "Taxa de administração", v: 0, fora: true, ligado: true, parcelas: 1, quebra: true,   // textos: Clár.IA v3, bloco 4 (P1)
+        fonte: cons.taxaRef ? "referencia" : "resposta",
+        texto: R(taxaTotal) + " no plano todo, sem o reajuste do contrato",
+        // 217 meses (NAC-FIN-M02) só como observação no ⓘ (decisão 6)
+        exp: cons.taxaRef
+          ? "É o que a administradora cobra para cuidar do grupo, no lugar dos juros. É um percentual fixo do contrato, dividido nas parcelas: a média do Banco Central é de 20,8% para o plano inteiro, nos grupos de imóveis formados em 2024. Esses planos duram, em média, 217 meses (cerca de 18 anos); o prazo do seu está no contrato."
+          : "O percentual do seu contrato, dividido nas parcelas. A média do Banco Central para os grupos de imóveis formados em 2024 é de 20,8%, em planos que duram, em média, 217 meses (cerca de 18 anos)." }
+    ];
+    if (cons.lanceBolso > 0) itensC.push(item("lanceBolso", "Lance (do seu bolso)", cons.lanceBolso, { fonte: "resposta", etapa: "contemplacao", editavel: false,
+      exp: "O valor que você informou para tentar ser contemplado antes. Ele sai do seu bolso na contemplação e entra no dinheiro vivo." }));
+    if (cons.embutido > 0) itensC.push({ k: "lanceEmbutido", n: "Lance embutido na carta", v: 0, fora: true, ligado: true, parcelas: 1, fonte: "resposta",
+      texto: R(cons.embutido), exp: "O valor que você informou sai da própria carta, que fica menor. Não sai do seu bolso, mas pode aumentar a diferença entre a carta e o preço. O limite está no seu contrato." });
+    itensC.push(
+      doContrato("fundoReserva", "Fundo de reserva", "Uma reserva do grupo para despesas que o contrato prevê, como a cobrança de quem deixou de pagar. Nem todo grupo tem: se o seu tiver, ela vem na parcela, e o percentual está no contrato."),
+      doContrato("seguroCons", "Seguro (se houver)", "Alguns contratos de consórcio incluem um seguro, que aparece separado na parcela. O tipo de seguro e o valor estão no seu contrato. Não é o MIP nem o DFI (seguros de morte e invalidez e de danos ao imóvel), que são do financiamento do banco."),
+      doContrato("adesao", "Taxa de adesão", "Uma parte da taxa de administração cobrada já na assinatura do consórcio. Nem todo contrato cobra, e ela é descontada do total da taxa, não é um custo a mais: o valor está no seu contrato." +
+        (cons.contemplada ? " Se o seu contrato cobra, ela foi paga na assinatura." : "")),
+      doContrato("tarifasAdm", "Tarifas da administradora", "A administradora pode cobrar tarifas que estejam no contrato, por exemplo para analisar o imóvel antes de liberar a carta. Os valores estão na tabela de tarifas da administradora."),
+      { k: "parcPagas", n: "Parcelas pagas até a contemplação", v: 0, fora: true, ligado: true, parcelas: 1, quebra: true,
+        fonte: cons.parcPagas ? "resposta" : null,
+        texto: cons.parcPagas ? R(cons.parcPagas) + " · fora da soma" : "Não informado · fora da soma",   // Clár.IA v3, bloco 3
+        exp: cons.contemplada
+          ? "O que você já pagou ao consórcio até a contemplação. Esse dinheiro já saiu do seu bolso, por isso não entra nesta soma."
+          : "O que você já pagou ao consórcio até agora. As parcelas que você pagar até a contemplação também saem do seu bolso, mas não entram nesta soma." }
+    );
+    grupos.push({
+      titulo: "Consórcio",
+      nota: "No consórcio não há juros, tarifas do banco nem os seguros MIP e DFI (de morte e invalidez e de danos ao imóvel). A parcela traz a taxa de administração e, se o contrato prever, o fundo de reserva e um seguro. Ela é reajustada pelo índice do contrato. As parcelas que você paga até receber as chaves também saem do seu bolso, mas não entram nesta soma. A calculadora não simula a parcela.",
+      itens: itensC
     });
   }
 
@@ -1097,7 +1220,7 @@ function calcular(a) {
 
   // Totais: "caixa" é o que sai do bolso de uma vez; parcelados viram conta mensal
   const etapas = {};
-  ETAPAS.forEach(([id]) => { etapas[id] = 0; });
+  etapasDo(consorcio).forEach(([id]) => { etapas[id] = 0; });
   const parcelados = [];
   let minExtra = 0, maxExtra = 0;
   grupos.forEach((g) => {
@@ -1132,7 +1255,7 @@ function calcular(a) {
   }
 
   return { preco, cidade, novo, entrada, financiado, fgts, avisoFgts, grupos, custoTotal, vivo, vivoMin, vivoMax,
-           parcelados, porMes, etapas, poupanca, financia, leilao, ocupado, dividasAConferir };
+           parcelados, porMes, etapas, poupanca, financia, leilao, ocupado, dividasAConferir, consorcio, cons };
 }
 
 
@@ -1256,7 +1379,9 @@ function mostrarResultado(r) {
   // O resumo do Início cabe em uma tela; o detalhe fica na aba Análise
   box.append(el("p", "contexto",
     "Imóvel " + (r.novo ? "novo" : "usado") + " de " + R(r.preco) + " em " + NOMES_CIDADE[r.cidade] + ", " +
-    (r.financia ? "com financiamento." : "pago à vista.")));
+    (r.financia ? "com financiamento." : r.consorcio ? "com consórcio." : "pago à vista.")));
+  // Cota ainda não contemplada: Clár.IA, textos/2026-11-29_consorcio-v2.md, 5a na versão DEPENDE (decisões 2 e 7)
+  if (r.consorcio && !r.cons.contemplada) box.append(el("p", "rodape-res", "Esta conta começa na contemplação. A data não depende de você."));
   // Avisos do leilão: Clár.IA, textos/2026-11-29_leilao-v2.md, textos 15, 16 e 17
   const avisosLeilao = [];
   if (r.leilao) {
@@ -1340,7 +1465,7 @@ function mostrarResultado(r) {
   box.append(sub, pItens, pQuando);
 
   // 3. A conta, linha por linha, com a barra de composição
-  const fatias = [{ nome: r.fgts ? "Entrada em dinheiro" : (r.financia ? "Entrada" : "Valor do imóvel"), v: r.entrada - r.fgts }];
+  const fatias = [{ nome: r.fgts ? "Entrada em dinheiro" : (r.financia ? "Entrada" : r.consorcio ? "Diferença entre a carta e o preço" : "Valor do imóvel"), v: r.entrada - r.fgts }];
   r.grupos.forEach((g) => { if (!g.vendedor && g.caixa > 0) fatias.push({ nome: g.titulo, v: g.caixa }); });
   fatias.forEach((f, i) => { f.cor = tomEntre("#1F4D41", "#B3D1C5", fatias.length > 1 ? i / (fatias.length - 1) : 0); });
   const corDe = (nome) => (fatias.find((f) => f.nome === nome) || {}).cor;
@@ -1353,7 +1478,9 @@ function mostrarResultado(r) {
   barra.setAttribute("aria-label", "Composição do dinheiro vivo: " + fatias.map((f) => f.nome + " " + Math.round(f.v / Math.max(r.vivo, 1) * 100) + "%").join(", "));
   fatias.forEach((f) => { if (f.v > 0) { const s = el("span"); s.style.flexGrow = String(f.v); s.style.background = f.cor; barra.append(s); } });
   sec.append(barra);
-  sec.append(el("p", "dica-edicao", "O dinheiro vivo é o que sai do seu bolso: fica de fora o que o banco financia, o FGTS e o que você parcelar. Toque em um grupo para ver os itens. Toque em um valor com lápis para trocar a estimativa pelo real. No ⓘ você vê a origem. Em alguns itens dá para escolher entre à vista e parcelado."));
+  sec.append(el("p", "dica-edicao", (r.consorcio   // consórcio: Clár.IA, textos/2026-11-29_consorcio-v3.md, 2a
+    ? "O dinheiro vivo é o que sai do seu bolso: fica de fora o que a carta de crédito paga e o que você parcelar. As parcelas do consórcio aparecem à parte, fora da soma. "
+    : "O dinheiro vivo é o que sai do seu bolso: fica de fora o que o banco financia, o FGTS e o que você parcelar. ") + "Toque em um grupo para ver os itens. Toque em um valor com lápis para trocar a estimativa pelo real. No ⓘ você vê a origem. Em alguns itens dá para escolher entre à vista e parcelado."));
   r.grupos.forEach((g) => {
     const s = el("details", "grupo");
     if (gruposAbertos.has(g.titulo)) s.open = true;
@@ -1363,12 +1490,15 @@ function mostrarResultado(r) {
     const cor = g.vendedor ? (r.entrada - r.fgts > 0 ? fatias[0].cor : null) : corDe(g.titulo);
     if (cor) { const pt = el("span", "ponto"); pt.style.background = cor; pt.setAttribute("aria-hidden", "true"); nome.append(pt); }
     nome.append(document.createTextNode(g.titulo));
-    const n = g.itens.filter((i) => !i.fora).length;
+    const n = g.itens.filter((i) => !i.fora).length || (r.consorcio ? g.itens.length : 0);   // consórcio: grupo só com itens fora da soma
     let qtd = n + (n === 1 ? " item" : " itens");
     if (g.vendedor && r.fgts) qtd += " · " + R(r.fgts) + " do FGTS";
     if (g.total > g.caixa) qtd += " · " + R(g.total - g.caixa) + " parcelado";
     nome.append(el("span", "g-qtd", qtd));
-    sm.append(nome, el("span", "g-total", g.total ? R(g.total) : "R$ 0"));
+    // Consórcio com todos os itens fora da soma: "Fora da soma" no lugar de "R$ 0" (Clár.IA v3, 5a)
+    // Vale também para "Ao vendedor" quando a carta é maior que o preço (só "Parte paga pela carta"; observação da Revisora)
+    const soFora = r.consorcio && g.itens.length > 0 && g.itens.every((i) => i.fora);
+    sm.append(nome, el("span", "g-total", soFora ? "Fora da soma" : g.total ? R(g.total) : "R$ 0"));
     s.append(sm);
     if (g.nota) s.append(el("p", "nota", g.nota));
     const lista = el("ul");
@@ -1394,6 +1524,7 @@ function mostrarResultado(r) {
   pItens.append(sec);
   pItens.append(el("p", "rodape-res", "Custo total até as chaves: " + R(r.custoTotal) + "." +
     (r.financia ? " O banco financia " + R(r.financiado) + "." : "") +
+    (r.consorcio ? " A carta de crédito paga " + R(r.cons.pagoCarta) + "." : "") +
     (r.parcelados.length ? " As parcelas por mês aparecem em “Quando sai do bolso”." : "")));
   if (r.avisoFgts) pItens.append(el("p", "rodape-res", r.avisoFgts));
   avisosLeilao.forEach((t) => pItens.append(el("p", "rodape-res", t)));
@@ -1417,7 +1548,7 @@ function mostrarResultado(r) {
   // 5. Linha do tempo
   const secEt = el("h3", "h-item", "Quando cada valor sai do bolso"); pQuando.append(secEt);
   const ol = el("ol", "etapas");
-  ETAPAS.forEach(([id, nome, quando]) => {
+  etapasDo(r.consorcio).forEach(([id, nome, quando]) => {
     const v = r.etapas[id];
     if (!(v > 0)) return;
     const li = el("li");
@@ -1452,7 +1583,7 @@ function itemNaTela(i) {
   const topo = el("div", "item-top");
   topo.append(el("span", "item-nome", i.n));
   if (i.fora || (i.aConferir && !i.editavel)) {
-    topo.append(el("span", "v", i.texto));
+    topo.append(el("span", i.quebra ? "v quebra" : "v", i.texto));
   } else if (i.editavel && i.ligado) {
     const b = el("button", "valor-edit"); b.type = "button"; b.dataset.k = i.k; b.dataset.foco = i.k + "-valor";
     b.setAttribute("aria-label", i.aConferir ? "Informar " + i.n + ", hoje " + i.texto : "Editar " + i.n + ", hoje " + R(i.v));
@@ -1468,7 +1599,7 @@ function itemNaTela(i) {
   li.append(topo);
 
   const meta = el("div", "item-meta");
-  meta.append(el("span", "fonte fonte-" + i.fonte, FONTES[i.fonte]));
+  if (i.fonte) meta.append(el("span", "fonte fonte-" + i.fonte, FONTES[i.fonte]));   // itens "do seu contrato" ficam sem selo
   let exp = null;
   const temParc = i.parcelavel && i.ligado;
   if (i.exp) {
@@ -1551,6 +1682,8 @@ let ultimo = null;                                         // último resultado 
 
 // Passos do leilão (proposta, 2026-11-29): textos da Clár.IA, textos/2026-11-29_leilao-v2.md (1 a 5 e 5b).
 const DICA_LEILAO_FIN = "Só vale se o anúncio aceitar, e o crédito precisa estar aprovado antes do lance.";   // texto 5b
+// Só na pergunta "Como você vai pagar?" do leilão (tem À vista na mesma tela): Clár.IA, textos/2026-11-29_consorcio-v4.md
+const DICA_LEILAO_PAGAR = "O financiamento só vale se o anúncio aceitar, e o crédito precisa estar aprovado antes do lance.";
 const PASSOS = [
   { id: "valor", tipo: "dinheiro", titulo: "Quanto custa o imóvel?",
     dica: "Use o valor combinado com o vendedor.", placeholder: "R$ 500.000" },
@@ -1576,14 +1709,43 @@ const PASSOS = [
     dica: "Edital é o documento com as regras da venda. No leilão da Caixa, as dívidas de IPTU e de condomínio ficam com quem compra, sem limite. Na licitação aberta e na venda online, vale o anúncio do imóvel: o IPTU fica com quem compra, e o condomínio até 10% do valor de avaliação. A Caixa paga o que passar disso.",
     info: ["valor de avaliação", "É o valor que a Caixa dá ao imóvel e mostra no anúncio. Pode ser diferente do lance."],
     placeholder: "R$ 3.000", outro: ["naoli", "Ainda não li o edital"] },
-  { id: "fin", tipo: "escolha", titulo: "Você vai financiar?", dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_FIN : "",
-    opcoes: [["sim", "Sim, vou financiar", "O banco paga o restante do valor"], ["nao", "Não, vou pagar à vista"]] },
+  // Consórcio (2026-11-29). Textos: Clár.IA, textos/2026-11-29_consorcio-v2.md, bloco 1 (1a a 1f; 1g fica fora), e -v3 (bloco 3).
+  // Os valores "sim" (financiamento) e "nao" (à vista) continuam os de antes. No leilão da Caixa, sem a opção Consórcio
+  // e com a dica 5b do leilão no lugar da dica 1a.
+  { id: "fin", tipo: "escolha", titulo: "Como você vai pagar?",
+    dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_PAGAR : "As próximas perguntas mudam conforme a sua resposta.",
+    opcoes: (a) => [["nao", "À vista", "Você paga o valor inteiro"], ["sim", "Financiamento", "O banco paga o restante do valor"]]
+      .concat(leilaoCaixa(a) ? [] : [["consorcio", "Consórcio", "A carta de crédito paga o imóvel"]]) },
+  // 1b, com a opção neutra pedida pela Revisora (O4v2)
+  { id: "contemplada", tipo: "escolha", quando: consorcioDe, titulo: "Sua cota do consórcio já foi contemplada?",
+    dica: "Contemplada quer dizer que a carta de crédito já é sua, por sorteio ou por lance. Antes de pagar o vendedor, a administradora ainda analisa o seu crédito e o imóvel. A cota é a sua vaga no grupo.",
+    opcoes: [["sim", "Sim, minha cota já foi contemplada"], ["nao", "Ainda não", "Ou ainda vou entrar num grupo"]],
+    avisos: { nao: "Tudo bem. A conta mostra o custo a partir da contemplação. A data da contemplação não depende de você: ela sai por sorteio ou por lance." } },
+  { id: "carta", tipo: "dinheiro", quando: consorcioDe, titulo: "Qual é o valor da sua carta de crédito?",
+    dica: "É o valor que o consórcio libera para a compra. Está no seu contrato. Se a cota ainda não foi contemplada, use o valor de hoje: a carta é reajustada pelo índice que o contrato prevê.",
+    placeholder: "R$ 400.000" },
+  // id "lanceCons" (e não "lance", que é o valor do lance do leilão)
+  { id: "lanceCons", tipo: "escolha", quando: consorcioDe, titulo: "Vai dar lance?",
+    dica: "O lance é um valor que você oferece para tentar ser contemplado antes. Ele aumenta a chance, mas não garante a data. Se você já foi contemplado por lance, conte o lance que deu.",
+    opcoes: [["nao", "Não"], ["bolso", "Sim, do meu bolso", "O dinheiro sai de você"], ["embutido", "Sim, embutido na carta", "Uma parte da própria carta paga o lance"]] },
+  { id: "lanceConsVal", tipo: "dinheiro", quando: (a) => consorcioDe(a) && (a.lanceCons === "bolso" || a.lanceCons === "embutido"), titulo: "De quanto é o lance?",
+    dica: (a) => a.lanceCons === "embutido"
+      ? "Esse valor sai da carta, que fica menor. Se a carta que sobra não pagar o imóvel todo, a diferença entra no dinheiro vivo. O limite do lance embutido está no seu contrato."
+      : "Esse valor sai do seu bolso e entra no dinheiro vivo.",
+    placeholder: "R$ 50.000" },
+  // 1f: começa com 20,8 (NAC-FIN-M01, gravada em 2026-11-29) e o selo Referência; troca para Sua resposta quando a pessoa muda
+  { id: "taxaadm", tipo: "pct", quando: consorcioDe, titulo: "Qual é a taxa de administração do seu contrato?",
+    dica: "Começamos com 20,8%, a média dos grupos de imóveis formados em 2024, segundo o Banco Central. Troque pelo número do seu contrato. É a taxa do plano inteiro, não por ano." },
+  // Pergunta pedida pela Cecíl.IA (opcional). Texto: Chav.IA, revisado pela Clár.IA (textos/2026-11-29_consorcio-v3.md, bloco 3).
+  { id: "parcpagas", tipo: "dinheiro", quando: consorcioDe, titulo: "Quanto você já pagou de parcelas do consórcio?",
+    dica: "É opcional. O valor aparece no resultado, mas fica fora da soma, porque esse dinheiro já saiu do seu bolso.", placeholder: "R$ 20.000",
+    zero: "Ainda não paguei nenhuma", pular: "Pular esta parte" },
   { id: "entrada", tipo: "dinheiro", quando: (a) => a.fin === "sim", titulo: "Qual será o valor da entrada?",
     dica: (a) => "Os bancos costumam financiar até 80% do imóvel. Para este imóvel, a entrada mínima é de " + R(precoDe(a) * (1 - TAXAS.limiteFinanciamento)) + ".",
     placeholder: "R$ 100.000", chips: [20, 30, 40] },
-  { id: "fgts", tipo: "escolha", titulo: "Vai usar FGTS na entrada?", dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_FIN : "",
+  { id: "fgts", tipo: "escolha", quando: (a) => !consorcioDe(a), titulo: "Vai usar FGTS na entrada?", dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_FIN : "",   // no consórcio, a pergunta sai (decisão 12)
     opcoes: [["nao", "Não"], ["sim", "Sim"]] },
-  { id: "fgtsval", tipo: "dinheiro", quando: (a) => a.fgts === "sim", titulo: "Quanto do FGTS você vai usar?",
+  { id: "fgtsval", tipo: "dinheiro", quando: (a) => a.fgts === "sim" && !consorcioDe(a), titulo: "Quanto do FGTS você vai usar?",
     dica: "O FGTS entra na entrada. Se for maior que a entrada que você informou, a entrada aumenta e o financiamento diminui.", placeholder: "R$ 40.000" },
   { id: "aluguel", tipo: "escolha", titulo: "Hoje você mora de aluguel?",
     dica: "Se sim, incluímos aluguel dobrado na mudança, pintura e reparos de entrega.",
@@ -1678,17 +1840,60 @@ function renderPasso(erroInicial) {
 
   if (p.tipo === "escolha") {
     const grade = el("div", "escolhas");
-    p.opcoes.forEach(([valor, rotulo, sub]) => {
+    (typeof p.opcoes === "function" ? p.opcoes(resp) : p.opcoes).forEach(([valor, rotulo, sub]) => {
       const b = el("button", "escolha");
       b.type = "button";
       b.setAttribute("aria-pressed", resp[p.id] === valor ? "true" : "false");
       const txt = el("span", "txt", rotulo);
       if (sub) txt.append(el("small", "", sub));
       b.append(txt);
-      b.addEventListener("click", () => { resp[p.id] = valor; if (p.semConta && p.semConta[valor]) mostrarSemConta(p, p.semConta[valor]); else avancar(); });
+      b.addEventListener("click", () => {
+        resp[p.id] = valor;
+        if (p.semConta && p.semConta[valor]) { mostrarSemConta(p, p.semConta[valor]); return; }   // leilão: outro banco ou judicial
+        if (p.avisos && p.avisos[valor]) { renderPasso(); return; }   // consórcio: mostra o aviso abaixo das opções
+        avancar();
+      });
       grade.append(b);
     });
     q.append(grade);
+    const aviso = p.avisos && p.avisos[resp[p.id]];
+    if (aviso) {
+      q.append(el("p", "aviso-quiz", aviso));
+      const acoes = el("div", "quiz-acoes");
+      const ok = el("button", "btn largo", "Continuar"); ok.type = "button";
+      ok.addEventListener("click", avancar);
+      acoes.append(ok); q.append(acoes);
+    }
+  } else if (p.tipo === "pct") {
+    // Percentual com vírgula (ex.: 20,8). Começa com o valor de referência (NAC-FIN-M01).
+    const form = el("form"); form.noValidate = true;
+    const lab = el("label", "", p.titulo); lab.htmlFor = "campo"; lab.style.cssText = "position:absolute;left:-9999px";
+    const inp = el("input"); inp.id = "campo"; inp.type = "text"; inp.inputMode = "decimal"; inp.autocomplete = "off";
+    const ref = TAXAS.consorcioTaxaAdm;
+    const fmt = (n) => String(n).replace(".", ",") + "%";
+    const ler = () => { const t = inp.value.replace("%", "").replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    inp.value = fmt(typeof resp[p.id] === "number" ? resp[p.id] : ref);
+    const selo = el("span", "fonte");
+    const linhaSelo = el("p", "campo-selo");
+    linhaSelo.append(selo);
+    const atualizaSelo = () => { const n = ler(); const eRef = n === ref; selo.className = "fonte fonte-" + (eRef ? "referencia" : "resposta"); selo.textContent = FONTES[eRef ? "referencia" : "resposta"]; };
+    inp.addEventListener("input", () => { inp.value = inp.value.replace(/[^0-9,.%]/g, ""); atualizaSelo(); });
+    atualizaSelo();
+    const erro = el("p", "erro"); erro.id = "erro-q"; erro.setAttribute("role", "alert");
+    if (erroInicial) erro.textContent = erroInicial;
+    const acoes = el("div", "quiz-acoes");
+    const ok = el("button", "btn largo", "Continuar"); ok.type = "submit";
+    acoes.append(ok);
+    form.append(lab, inp, linhaSelo, erro, acoes);
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const n = ler();
+      if (!(n >= 0) || n > 100) { erro.textContent = "Digite um valor para continuar."; return; }
+      resp[p.id] = n;
+      inp.blur();
+      avancar();
+    });
+    q.append(form);
   } else {
     const form = el("form"); form.noValidate = true;
     const lab = el("label", "", p.titulo); lab.htmlFor = "campo"; lab.style.cssText = "position:absolute;left:-9999px";
