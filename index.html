@@ -948,6 +948,26 @@ const TAXAS = {
     // Dívidas: GRU-LEI-005 e 006 (leilão público, 100% com quem compra), GRU-LEI-007 e 008 (licitação aberta, Venda Online e
     // Compra Direta: IPTU 100%, condomínio até 10,0% da avaliação). O valor é a resposta da pessoa; o app não cria número.
     // Desocupação: GRU-LEI-101 [CONFERIR], sem número, fora do total (decisão da Bárbara, 2026-11-29 20:19).
+  },
+  // Minha Casa, Minha Vida e primeiro imóvel (2026-11-29, Chav.IA). Linhas gravadas na planilha (aba tabela, linhas 31 a 54),
+  // de pesquisa-oficial/2026-11-29_itens-novos-e-mcmv-v4.csv. BRA-FIN-014 (FGTS na planta) e RIO-IMP-002 ficam fora ([CONFERIR]).
+  mcmv: {
+    // Renda bruta mensal da família, por faixa (BRA-FIN-001 a 003, Portaria MCID 333/2026; BRA-FIN-004, Res. CCFGTS 1.116/2025)
+    teto: { f1: 275000, f2: 275000, f3: 400000, f4: 600000 },   // BRA-FIN-008 (210 a 275 mil pelo tamanho da cidade; o app usa a ponta de cima, [CONFERIR] o recorte do IBGE), BRA-FIN-009, BRA-FIN-004
+    tetoAte5000: 400000,                 // obs. da BRA-FIN-008: renda até 5.000 pode usar o teto de 400 mil com os juros da Faixa 3 (art. 20, § 5º)
+    juros: { f1: [4.75, 5.25], f2: [5.50, 7.00], f3: [6.00, 8.16], f4: [0, 10.00] },   // BRA-FIN-015 e 016 (só imóvel novo, Sudeste; ESTIMATIVA no app, decisão da Bárbara 17:02), BRA-FIN-006, BRA-FIN-004 (teto)
+    descontoMax: 55000,                  // BRA-FIN-007 (Sudeste; só renda até R$ 4.000). Só texto: a conta não desconta
+    entradaMin: 0.10,                    // BRA-FIN-010: 20% (art. 22, III), até 10% no SAC (§ 4º)
+    cartorioDesconto: 0.5                // BRA-CAR-001 (50% nos empreendimentos do MCMV; 75% só FAR e FDS, fora do quiz)
+  },
+  descontoPrimeiroSFH: 0.5,              // BRA-CAR-002 (Lei 6.015, art. 290): primeiro imóvel residencial financiado pelo SFH
+  isencaoITBISP: 245527.77,              // SAO-IMP-003 (Prefeitura de SP, a partir de 01/01/2026): primeiro imóvel ou MCMV, imóvel até esse valor
+  // Imóvel novo: itens do lar novo (Mérc.IA, pesquisa-mercado/2026-11-29_itens-novos-v5.csv), gravados na planilha (linhas 25 a 30).
+  // Box, luminária, cortina, vistoria e armários (BRA-LAR-010 a 013, 017, 018) saíram desta versão (decisão da Bárbara, 17:49).
+  novoLar: {
+    implantacao: [1, 2],                     // BRA-LAR-014, nº de taxas de condomínio do mês, uma vez
+    fundoReserva: [5, 10],                   // BRA-LAR-015, % da taxa de condomínio por mês (só texto)
+    condominio: { sp: 930, rj: 950, bh: 750, gru: 530 }   // SAO/RIO/BHZ/GRU-LAR-020; outra cidade: faixa das 4 (530 a 950)
   }
 };
 
@@ -975,7 +995,7 @@ const TEXTOS_BH_PLANTA = {
     "A parcela da obra é só uma parte do custo. Se o contrato prever, o que falta pagar à construtora é corrigido por um índice até as chaves. Na planta, costuma ser o INCC (um índice que mede quanto sobe o custo de construir). Isso também entra na conta. O app põe o INCC na conta como estimativa. O índice muda todo mês, então o valor também pode mudar.",
     "Tudo o que o banco não cobrir sai do seu bolso até as chaves. Por isso este grupo separa o que é dinheiro vivo do que vai para o financiamento."],
   exemplo: [   // bloco 1, exemplo (abre ao tocar em "Ver um exemplo"); números de simulacoes/2026-11-29_caso-2-bh-na-planta.md (Júl.IA, 36 meses)
-    "Um exemplo, só para ilustrar. Imóvel de R$ 500.000, obra de 36 meses, entrada de R$ 50.000 e R$ 50.000 em parcelas à construtora. O banco financia R$ 400.000 nas chaves. Se o INCC seguir como nos últimos 12 meses, o saldo de R$ 400.000 vira cerca de R$ 486.860 nas chaves. A diferença, cerca de R$ 86.860, também sai do bolso. No app, a entrada fica no grupo “Entrada”. Este grupo mostra R$ 92.266: a correção das parcelas (R$ 5.402) e a do saldo (R$ 86.864). Somando os dois grupos, ficam R$ 192.266 de dinheiro vivo pagos à construtora até as chaves, sem ITBI, cartório e banco.",
+    "Um exemplo, só para ilustrar. Imóvel de R$ 500.000, obra de 36 meses, entrada de R$ 50.000 e R$ 50.000 em parcelas à construtora. O banco financia R$ 400.000 nas chaves. Se o INCC seguir como nos últimos 12 meses, o saldo de R$ 400.000 vira cerca de R$ 486.860 nas chaves. Quanto dessa diferença sai do bolso depende do banco. Por isso o app mostra de R$ 0 a R$ 86.864 e soma o meio. No app, a entrada fica no grupo “Entrada”. Este grupo mostra R$ 48.834: a correção das parcelas (R$ 5.402) e o meio da faixa do saldo (R$ 43.432). Somando os dois grupos, a conta chega a R$ 148.834 de dinheiro vivo pagos à construtora até as chaves, sem ITBI, cartório e banco.",   // v9: Clár.IA, textos/2026-11-29_exemplo-planta-faixa.md (P1 da Revisora v8)
     "O seu caso vai ser outro. O valor muda com o contrato, com o INCC dos próximos meses e com a avaliação do banco. Se o banco avaliar o imóvel por um valor maior nas chaves, a diferença pode ser menor."],
   quadro: [   // BHZ-VEN-001, bloco 2
     "O quadro-resumo é o resumo que abre o contrato com a construtora. A lei manda que ele mostre a entrada, o valor e a data de cada parcela, o índice que corrige o preço e os juros, se houver.",
@@ -1006,6 +1026,114 @@ const TEXTOS_BH_PLANTA = {
     "Em 2012, o Superior Tribunal de Justiça (STJ) decidiu que essa cobrança não é abusiva em compra na planta (Informativo 0499, EREsp 670.117-PB). A taxa, se houver, é o seu contrato que define. Fica como estimativa porque decisão de tribunal não é lei nem tarifa."],
   avisoCurto: "Estimativa: supõe que o INCC siga como nos últimos 12 meses. O índice muda todo mês.",   // bloco 7, texto curto
   aviso: "O app põe o INCC na conta como estimativa. O índice muda todo mês: a FGV publica um número novo a cada mês. Aqui, a conta supõe que ele siga como nos últimos 12 meses (6,77%, segundo a FGV em novembro de 2026). Ninguém sabe o INCC dos próximos meses. Se ele subir mais, o valor sobe. Se subir menos, o valor cai. Por isso este número é uma estimativa, não uma cotação nem uma promessa. O índice e as datas de correção são os do seu contrato: confira no quadro-resumo."   // bloco 7, aviso do ⓘ
+};
+
+/* MCMV, primeiro imóvel e itens do imóvel novo (2026-11-29): Clár.IA, textos/2026-11-29_mcmv-e-itens-novos.md, copiados sem mudar
+   (slots Q1 a Q4 e R1 a R9, cada um com o id da linha). Marcados "Chav.IA": juntei frases da Clár.IA ou escrevi a frase da conta (para a Revisora). */
+const NA_CIDADE_LAR = { sp: "Em São Paulo", rj: "No Rio de Janeiro", bh: "Em Belo Horizonte" };
+const TM_FORA = " · fora da soma";
+const TM_NAO_SOMA = "Este item é só informação: ele não entra na soma do custo até as chaves.";
+const TM_SAC_FRASE = "No Minha Casa, Minha Vida, a entrada mínima é de 20% do valor do imóvel. No SAC (parcelas do banco que começam maiores e vão caindo), ela pode ser de 10%.";   // Q4, BRA-FIN-010
+const TM_ATE400 = "Com renda de até R$ 5.000, o programa também aceita imóvel de até R$ 400.000, mas com os juros da Faixa 3 e sem o desconto do programa. O banco confirma.";   // R4a, 2º parágrafo (obs. da BRA-FIN-008)
+const TM_ACIMA = "Este imóvel passa do valor máximo do Minha Casa, Minha Vida para a sua faixa.";   // R4, 1ª frase
+const TM_PELO400 = "Este imóvel passa do teto das Faixas 1 e 2, que depende do tamanho da cidade e vai até R$ 275.000 nas cidades grandes do Sudeste. Com renda de até R$ 5.000, o programa também aceita imóvel de até R$ 400.000, com os juros da Faixa 3 e sem o desconto do programa. Por isso, a conta mostra os juros da Faixa 3 e não mostra o desconto. O banco confirma.";   // v5, Clár.IA (frases-chavia-mcmv, 4)
+const TM_TETO12 = "Nas Faixas 1 e 2, o teto depende do tamanho da cidade e vai até R$ 275.000 nas cidades grandes do Sudeste.";   // R4a
+const TM_CART_EX = (pct) => "Cerca de " + pct + " do valor do imóvel. É um exemplo: o app usa 2% do valor, e não a tabela do cartório da sua cidade.";   // R5, 1º parágrafo
+const TM_VARIA = (n) => "Isso varia: fica entre " + n + ", em lojas on-line.";
+const TM_JUROS_TETO = "O número é um teto. O banco pode cobrar menos. A taxa que vale é a do seu contrato.";
+const TM_JUROS_OUTRAS = "Além dos juros, o contrato pode ter outras cobranças, como taxas do banco e seguros. Elas não estão neste número.";
+const TM_DESC = ["O valor sai de uma fórmula, e quem calcula é o banco. Quando o desconto sai, ele fica entre R$ 1.500 e R$ 55.000 no Sudeste.",
+  "A conta não tira esse desconto, porque o valor depende da fórmula e do banco. Se ele vier, o que você paga do bolso diminui."];
+const TM_DESC_INICIO = "O Minha Casa, Minha Vida pode dar um desconto no preço, pago pelo programa. Esse desconto também se chama subsídio. Ele vale para renda da família de até R$ 4.000 por mês.";
+const TM_SFH = "SFH (Sistema Financeiro da Habitação, as regras do financiamento da casa própria)";
+const TM_STJ = "O STJ (Superior Tribunal de Justiça)";
+const TM_CONDO_INICIO = "É o que você paga todo mês ao prédio, a partir das chaves. ";
+const TM = {
+  estado: { titulo: "O imóvel é novo ou usado?",   // Q1
+    dica: "No imóvel novo, a conta inclui itens que o usado não tem aqui, como a taxa de implantação do condomínio.",   // v3: Chav.IA trocou o exemplo (box e armários saíram); a confirmar pela Clár.IA
+    opcoes: [["usado", "Usado", "Já teve outro dono"], ["novo", "Novo e pronto", "A obra já terminou"], ["planta", "Na planta", "Você paga à construtora durante a obra"]] },
+  primeiro: { titulo: "É o seu primeiro imóvel?",   // Q2 (BRA-CAR-002, SAO-IMP-003, MCMV)
+    dica: "A resposta muda o desconto do cartório e a isenção de ITBI (o imposto da prefeitura na compra) em São Paulo.",   // v3: sem o MCMV (a renda agora vale para todo financiado) e sem FGTS (decisões da Bárbara, 17:49 e 17:50); corte da Chav.IA
+    opcoes: [["sim", "Sim", "É a primeira vez que compro um imóvel"], ["nao", "Não", "Já comprei um imóvel antes"]] },
+  renda: { titulo: "Qual é a renda bruta da sua família por mês?",   // Q3 (BRA-FIN-001 a 004)
+    dica: "Renda bruta é o total antes dos descontos do salário. A resposta serve só para ver se o Minha Casa, Minha Vida pode valer para você. Não precisa dizer o valor exato: escolha a faixa.",
+    opcoes: [["f1", "Até R$ 3.200", "Faixa 1 do programa"], ["f2", "De R$ 3.200 a R$ 5.000", "Faixa 2 do programa"], ["f3", "De R$ 5.000 a R$ 9.600", "Faixa 3 do programa"],
+             ["f4", "De R$ 9.600 a R$ 13.000", "Faixa 4 do programa (Classe Média)"], ["acima", "Acima de R$ 13.000", "Acima do limite do programa"],
+             ["nao", "Não vou usar o programa ou prefiro não dizer", "A conta segue sem o programa"]] },
+  // Q4 + a frase da conta (Chav.IA, pela nota da Clár.IA: "Para este imóvel, no SAC, a entrada mínima é de {R$ valor}.")
+  dicaEntradaMcmv: (min) => TM_SAC_FRASE + " Para este imóvel, no SAC, a entrada mínima é de " + min + ".",
+  erroEntrada: "No Minha Casa, Minha Vida, a entrada pode ser de 10% do valor do imóvel, só no SAC.",   // v5: Clár.IA, textos/2026-11-29_frases-chavia-mcmv.md (3b)
+  // R1 (nota do grupo Financiamento). Com o teto de R$ 400.000 (Faixas 1 e 2 acima de R$ 275.000), mais o R4a (Chav.IA juntou)
+  notaFaixa: (m) => {
+    const n = m.faixa.slice(1);
+    const base = "Pela renda que você escolheu, a compra pode entrar no Minha Casa, Minha Vida (o programa do governo federal para a casa própria), Faixa " + n +
+      (n === "4" ? ", a do Classe Média" : "") + ". Esta conta é uma estimativa. Quem confirma a faixa e as condições é o banco.";
+    return m.pelo400 ? [base, TM_PELO400] : [base];   // v5: 2º parágrafo da Clár.IA (frases-chavia-mcmv, 4)
+  },
+  acimaTeto: (m) => m.faixa === "f3" ? [TM_ACIMA + " Na Faixa 3, o teto é de R$ 400.000. O banco confirma."]   // R4b
+    : m.faixa === "f4" ? [TM_ACIMA + " Na Faixa 4, a do Classe Média, o teto é de R$ 600.000. O banco confirma."]   // R4c
+    : [TM_ACIMA + " " + TM_TETO12, TM_ATE400],   // R4a
+  jurosNome: "Juros do Minha Casa, Minha Vida",   // R2
+  jurosValor: (a, b) => (a === "6,00%" ? "De " : "Até ") + a + " a " + b + " ao ano" + TM_FORA,
+  jurosValorF4: "Até 10% ao ano" + TM_FORA,
+  jurosUsadoValor: "O banco informa" + TM_FORA,
+  jurosUsado: (n) => ["Na Faixa " + n + ", o app só tem a conta dos juros para imóvel novo. Para imóvel usado, quem informa a taxa é o banco.", TM_NAO_SOMA],   // R2c
+  juros: {
+    f1: ["Na Faixa 1, os juros ficam em até 4,75% a 5,25% ao ano. O teto muda com a renda: quanto menor a renda, menor o teto. É uma estimativa para imóvel novo no Sudeste.",   // R2a, BRA-FIN-015
+         TM_JUROS_TETO, TM_JUROS_OUTRAS, TM_NAO_SOMA],
+    f2: ["Na Faixa 2, os juros ficam em até 5,50% a 7,00% ao ano. O teto muda com a renda: quanto menor a renda, menor o teto. É uma estimativa para imóvel novo no Sudeste.",   // R2b, BRA-FIN-016
+         TM_JUROS_TETO, TM_JUROS_OUTRAS, TM_NAO_SOMA],
+    f3: ["Na Faixa 3, os juros começam em 6,00% ao ano, a taxa do FGTS (o Fundo de Garantia, que paga o programa). O banco pode somar até 2,16% ao ano. Por isso o teto é 8,16% ao ano.",   // R2d, BRA-FIN-006
+         "Vale para imóvel novo ou usado. O banco pode cobrar menos que o teto. A taxa que vale é a do seu contrato.", TM_NAO_SOMA],
+    f4: ["Na Faixa 4, a do Classe Média, os juros vão até 10% ao ano. Vale para imóvel novo ou usado de até R$ 600.000, e para renda da família de até R$ 13.000 por mês.",   // R2e, BRA-FIN-004
+         "O número é um teto. A taxa que vale é a do seu contrato.", TM_NAO_SOMA]
+  },
+  descontoNome: "Desconto do programa",   // R3, BRA-FIN-007
+  descontoValor: { f1: "O banco calcula" + TM_FORA, f2: "O banco calcula" + TM_FORA },
+  desconto: {
+    f1: [TM_DESC_INICIO + " Na Faixa 1, a sua renda está dentro desse limite."].concat(TM_DESC),   // R3a
+    f2: [TM_DESC_INICIO + " Na Faixa 2, ele pode valer se a renda for de até R$ 4.000."].concat(TM_DESC)   // R3b
+  },
+  itbiIsentoValor: "Isento",   // R6a, SAO-IMP-003
+  itbiIsentoSP: ["Em São Paulo, o imóvel residencial de até R$ 245.527,77 não paga ITBI (o imposto da prefeitura na compra) quando é o seu primeiro imóvel ou quando a compra está no Minha Casa, Minha Vida. Esse é o limite em vigor desde 1º de janeiro de 2026.",
+                 "Não precisa fazer pedido à Prefeitura. Na escritura, você entrega ao cartório a Declaração ITBI-IV, um formulário da Prefeitura para a isenção.",
+                 "É uma regra oficial, da Prefeitura de São Paulo."],
+  itbiSTJ: "A Prefeitura de São Paulo cobra o ITBI sobre o maior valor entre o preço da compra e o valor venal de referência (o valor que ela dá ao imóvel). O app segue essa regra. " + TM_STJ + ", no Tema 1113, entende que a base é o valor que você declara na compra. O assunto ainda tem recurso no STF (Supremo Tribunal Federal). Não é aconselhamento jurídico.",   // R6b, BRA-IMP-001
+  // R5 (um texto só por caso, porque em Guarulhos o app junta o texto da escritura depois)
+  cartorioPrimeiro: TM_CART_EX("1%") + " Como é o seu primeiro imóvel e ele é financiado pelo " + TM_SFH + ", a lei dá 50% de desconto nos emolumentos (o preço tabelado do cartório). Por isso, 2% vira cerca de 1%.",   // R5a, BRA-CAR-002
+  cartorioMcmv: TM_CART_EX("1%") + " No Minha Casa, Minha Vida, a lei dá 50% de desconto na escritura e no registro. O desconto é de 75% só para os imóveis do FAR e do FDS (imóveis da Faixa 1 feitos com dinheiro do governo). O app usa 50%.",   // R5b, BRA-CAR-001
+  cartorioNaoPrimeiro: TM_CART_EX("2%") + " O desconto de 50% da lei é para o primeiro imóvel financiado pelo " + TM_SFH + ". Por isso ele não entra aqui.",   // R5c
+  // R9 (grupo "Ao vendedor · compra na planta")
+  comissaoNome: "Comissão do corretor", comissaoValor: "Do seu contrato" + TM_FORA,   // R9a, BRA-VEN-001
+  comissao: ["Na compra na planta, a construtora pode passar para você a comissão do corretor (o pagamento pela venda).",
+             TM_STJ + ", no Tema 938, entende que isso vale se o preço total e o valor da comissão forem mostrados antes da compra, com a comissão separada. O valor está no seu contrato.",
+             "Fica fora da soma, porque depende do contrato. Não é aconselhamento jurídico."],
+  satiNome: "Taxa SATI", satiValor: "R$ 0" + TM_FORA,   // R9b, BRA-VEN-002
+  sati: ["SATI quer dizer serviço de assessoria técnico-imobiliária. É uma taxa ligada à assinatura do contrato na planta.",
+         TM_STJ + ", no Tema 938, entende que cobrar essa taxa de quem compra é abusivo. Isso não deveria estar na conta.",
+         "Não é aconselhamento jurídico."],
+  // R7 e R8 (grupo "Início da vida no lar novo", só imóvel novo). v7: saem os textos de box, luminárias, cortinas, armários e vistoria (fora desta versão).
+  lar: {
+    implantacao: { n: "Implantação do condomínio", exp: (cidade, c) => ["Em prédio novo, o condomínio pode cobrar, uma vez, uma taxa para começar a funcionar. É a taxa de implantação.",   // R7g, BRA-LAR-014 × XXX-LAR-020
+      "O app considera de 1 a 2 vezes a taxa de condomínio do mês. " + (cidade === "gru" ? "Para Guarulhos, o app usa R$ 530 por mês, uma média do Brasil, porque não há um número da cidade."
+        : c ? NA_CIDADE_LAR[cidade] + ", a média da taxa é de " + R(c) + " por mês." : "Para a sua cidade, o app usa a faixa das 4 cidades que ele cobre: de R$ 530 a R$ 950 por mês."),
+      "É uma estimativa do time, sem número publicado. O valor real é o do seu prédio. Se você já souber, toque no valor e troque."] },
+    condominioMes: { n: "Condomínio por mês", valor: (c) => (c ? R(c) + " por mês" : "De R$ 530 a R$ 950 por mês") + TM_FORA,   // R8a, XXX-LAR-020
+      exp: (cidade, c) => [TM_CONDO_INICIO + (cidade === "gru" ? "Para Guarulhos, o app considera R$ 530 por mês, uma média do Brasil, porque não há um número da cidade."
+        : c ? NA_CIDADE_LAR[cidade] + ", o app considera a média da cidade: " + R(c) + " por mês."
+        : "Para a sua cidade, o app considera a faixa das 4 cidades que ele cobre: de R$ 530 a R$ 950 por mês.") + " O valor real é o do prédio.",
+        "É uma estimativa. Fica fora da soma porque é um custo de todo mês, depois das chaves."] },
+    fundoReserva: { n: "Fundo de reserva", valor: "5% a 10% da taxa" + TM_FORA,   // R8b, BRA-LAR-015
+      exp: ["É uma parte a mais na taxa do condomínio, guardada pelo prédio para gastos fora do previsto. O app considera de 5% a 10% da taxa de condomínio, todo mês.",
+            "O percentual do seu prédio está na convenção (as regras escritas do condomínio). É uma estimativa e fica fora da soma, porque é um custo de todo mês, depois das chaves."] },
+    condominioAntes: { n: "Condomínio antes das chaves", valor: "Depende do contrato" + TM_FORA,   // R8c, BRA-LAR-001
+      exp: ["O prédio pode ficar pronto, com o habite-se (o documento da prefeitura que libera o uso), antes de você receber as chaves. Nesse tempo, quem paga o condomínio?",
+            TM_STJ + ", no Tema 886, entende que conta quem está com o imóvel, e não o registro. O condomínio passa a ser seu quando você recebe as chaves e o condomínio sabe da compra. Antes disso, em regra, é da construtora.",
+            "Fica fora da soma. Não é aconselhamento jurídico."] },
+    ligacaoLuz: { n: "Ligação de luz", valor: "Depende da distribuidora" + TM_FORA,   // R8d, BRA-LAR-002
+      exp: ["Para ligar a luz, a distribuidora (a empresa de energia da sua região) faz a vistoria e instala o medidor em até 5 dias úteis.",
+            "Em prédio, a ligação grátis da regra geral não vale, pela regra da ANEEL (a agência que regula a energia). O preço depende da distribuidora, por isso fica fora da soma."] }
+  }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -1251,15 +1379,18 @@ function calcularITBILeilao(cidade, lance) {
     "O ITBI é o imposto que a prefeitura cobra quando o imóvel muda de dono. Aqui usamos uma taxa média de exemplo (2,5%), calculada sobre o lance. A regra da sua cidade pode ser outra, e a base do cálculo também." };
 }
 
-function calcularITBI(cidade, preco, financiado) {
+function calcularITBI(cidade, preco, financiado, isencaoSP) {
   if (cidade === "sp") {
     const t = TAXAS.itbiSP;
+    // SAO-IMP-003: isenção para imóvel até R$ 245.527,77, se for a primeira aquisição ou do MCMV (isencaoSP)
+    if (isencaoSP && preco <= TAXAS.isencaoITBISP) return { valor: 0, fonte: "regra", exp: TM.itbiIsentoSP, texto: TM.itbiIsentoValor };
+    // BRA-IMP-001: o app segue a Prefeitura, com a nota do STJ (Tema 1113) (decisão da Bárbara, 15:43 (b))
     if (preco <= t.limite) {
       const s = Math.min(financiado, t.parteSFH);
       return { valor: s * t.aliqSFH + (preco - s) * t.aliq, fonte: "regra",
-               exp: "3% do valor, com 0,5% sobre a parte financiada de até " + R(t.parteSFH) + ". Fonte: Prefeitura de São Paulo, valores de 01/01/2026." };
+               exp: ["3% do valor, com 0,5% sobre a parte financiada de até " + R(t.parteSFH) + ". Fonte: Prefeitura de São Paulo, valores de 01/01/2026.", TM.itbiSTJ] };
     }
-    return { valor: preco * t.aliq, fonte: "regra", exp: "3% do valor do imóvel. Fonte: Prefeitura de São Paulo, valores de 01/01/2026." };
+    return { valor: preco * t.aliq, fonte: "regra", exp: ["3% do valor do imóvel. Fonte: Prefeitura de São Paulo, valores de 01/01/2026.", TM.itbiSTJ] };
   }
   if (cidade === "gru") return { valor: preco * TAXAS.itbiGuarulhos, fonte: "regra", exp: TEXTOS_GRU.itbi };   // GRU-IMP-001
   return { valor: preco * TAXAS.itbiMediaExemplo, fonte: "estimativa", exp: "Taxa média de exemplo (2,5%). A regra da sua cidade pode ser outra." };
@@ -1292,20 +1423,76 @@ const ETAPA_CONTEMPLACAO = ["contemplacao", "Contemplação", "Quando a sua cota
 const ETAPAS_PLANTA = [["obra", "Parcelas da obra", "Durante a obra, até as chaves"], ["chaves", "Nas chaves", "Quando o banco paga à construtora"]];
 const etapasDo = (consorcio, planta) => consorcio ? [ETAPA_CONTEMPLACAO].concat(ETAPAS)
   : planta ? ETAPAS.slice(0, 3).concat(ETAPAS_PLANTA, ETAPAS.slice(3)) : ETAPAS;
-// Compra na planta em Belo Horizonte, com financiamento nas chaves (provisório: só BH tem linhas; só no caminho direto)
-const plantaBH = (a) => a.cidade === "bh" && a.estado === "novo" && a.compra === "direto" && a.fin === "sim";
+// Compra na planta com financiamento nas chaves, só no caminho direto. Desde 2026-11-29 (MCMV e itens novos) vale nas 4 cidades:
+// as decisões de BH na planta valem para SP, Rio e Guarulhos (decisão da Bárbara, 15:43 (c)); linhas SAO/RIO/GRU-VEN-001 a 006
+// (cópias das BHZ-VEN, pesquisa-mercado/2026-11-29_itens-novos-v5.csv, AINDA NÃO gravadas na planilha). INCC: BHZ-VEN-007 (índice nacional).
+// Outra cidade fica como antes (texto A, sem a conta do INCC). O quiz separa "Novo, pronto" de "Na planta" (decisão da Bárbara).
+const CIDADES_PLANTA = ["bh"];   // v3: só BH (decisão da Bárbara, 2026-11-29 17:49: SAO/RIO/GRU-VEN não gravadas, ficam fora desta versão)
+const naPlanta = (a) => a.estado === "planta";
+const novoDe = (a) => a.estado === "novo" || a.estado === "planta";
+const plantaCidade = (a) => CIDADES_PLANTA.includes(a.cidade) && naPlanta(a) && a.compra === "direto" && a.fin === "sim";
+// Primeiro imóvel e Minha Casa, Minha Vida (MCMV). A pergunta do primeiro imóvel aparece fora do leilão e do consórcio (que não
+// usam o desconto do cartório); a da renda, só com financiamento, no caminho direto (a todo financiado desde a v3, decisão das 17:49).
+const perguntaPrimeiro = (a) => !leilaoCaixa(a) && !consorcioDe(a) && a.compra !== "leilao";
+const perguntaRenda = (a) => perguntaPrimeiro(a) && a.fin === "sim";   // v3: a todo financiado, primeiro imóvel ou não (decisão da Bárbara, 17:49; o desconto do MCMV não exige primeiro imóvel, Vitór.IA)
+const FAIXAS_MCMV = ["f1", "f2", "f3", "f4"];
+function mcmvDe(a, preco) {
+  if (!perguntaRenda(a) || !FAIXAS_MCMV.includes(a.renda)) return null;
+  const t = TAXAS.mcmv, faixa = a.renda;
+  let efetiva = faixa, pelo400 = false;
+  if ((faixa === "f1" || faixa === "f2") && preco > t.teto[faixa] && preco <= t.tetoAte5000) { efetiva = "f3"; pelo400 = true; }   // obs. da BRA-FIN-008
+  if (preco > t.teto[efetiva]) return { faixa, acimaTeto: true, teto: t.teto[faixa] };
+  return { faixa, efetiva, pelo400, novo: novoDe(a), ok: true };
+}
+const mcmvOk = (a) => { const m = mcmvDe(a, precoDe(a)); return !!(m && m.ok); };
+const entradaMinPct = (a) => mcmvOk(a) ? TAXAS.mcmv.entradaMin : 1 - TAXAS.limiteFinanciamento;
 const meio = (f) => (f[0] + f[1]) / 2;
+
+/* Imóvel novo (pronto ou na planta): itens do lar novo no grupo "Início da vida no lar novo". Faixas da Mérc.IA v5; a conta usa o meio. */
+function itensLarNovo(cidade, faixa) {   // faixa: a função do calcular (guarda ajustes e itens desligados)
+  const t = TAXAS.novoLar;
+  const cond = t.condominio[cidade];   // SAO/RIO/BHZ/GRU-LAR-020
+  const condFaixa = cond ? [cond, cond] : [Math.min(...Object.values(t.condominio)), Math.max(...Object.values(t.condominio))];   // outra cidade: faixa das 4
+  const fora = (k, n, texto, fonte, exp) => ({ k, n, v: 0, fora: true, ligado: true, parcelas: 1, fonte, texto, exp });
+  // v3: box, luminárias, cortinas, armários e vistoria (BRA-LAR-010 a 013, 017, 018) saem desta versão (decisão da Bárbara, 17:49): não estão na planilha.
+  return [
+    ["implantacao", TM.lar.implantacao, [t.implantacao[0] * condFaixa[0], t.implantacao[1] * condFaixa[1]], false]   // BRA-LAR-014 × XXX-LAR-020
+  ].map(([k, txt, fx, parcelavel]) => faixa(k, txt.n, fx, { opcional: true, parcelavel, etapa: "lar", exp: txt.exp(cidade, cond) }))
+  .concat([
+    fora("condominioMes", TM.lar.condominioMes.n, TM.lar.condominioMes.valor(cond), "estimativa", TM.lar.condominioMes.exp(cidade, cond)),   // XXX-LAR-020
+    fora("fundoReserva", TM.lar.fundoReserva.n, TM.lar.fundoReserva.valor, "estimativa", TM.lar.fundoReserva.exp),   // BRA-LAR-015
+    fora("condominioAntes", TM.lar.condominioAntes.n, TM.lar.condominioAntes.valor, "estimativa", TM.lar.condominioAntes.exp),   // BRA-LAR-001
+    fora("ligacaoLuz", TM.lar.ligacaoLuz.n, TM.lar.ligacaoLuz.valor, null, TM.lar.ligacaoLuz.exp)   // BRA-LAR-002 (regra, sem valor)
+  ]);
+}
+
+/* Itens do MCMV no grupo Financiamento: só informação, fora da soma (juros e desconto). Textos: TM (Clár.IA). */
+function itensMcmv(m) {
+  if (!m || !m.ok) return [];
+  const fora = (k, n, texto, fonte, exp) => ({ k, n, v: 0, fora: true, ligado: true, parcelas: 1, fonte, texto, exp });
+  const j = TAXAS.mcmv.juros[m.efetiva], pct = (x) => x.toFixed(2).replace(".", ",") + "%";
+  const itens = [];
+  // F1 e F2: número só para imóvel novo (BRA-FIN-015 e 016, ESTIMATIVA aprovada pela Bárbara); usado, sem número
+  if ((m.efetiva === "f1" || m.efetiva === "f2") && !m.novo) itens.push(fora("jurosMcmv", TM.jurosNome, TM.jurosUsadoValor, null, TM.jurosUsado(m.efetiva.slice(1))));
+  else if (m.efetiva === "f4") itens.push(fora("jurosMcmv", TM.jurosNome, TM.jurosValorF4, "estimativa", TM.juros.f4));   // BRA-FIN-004
+  else itens.push(fora("jurosMcmv", TM.jurosNome, TM.jurosValor(pct(j[0]), pct(j[1])), "estimativa", TM.juros[m.efetiva]));   // BRA-FIN-015, 016, 006
+  if (m.efetiva === "f1" || m.efetiva === "f2") itens.push(fora("descontoMcmv", TM.descontoNome, TM.descontoValor[m.efetiva], "estimativa", TM.desconto[m.efetiva]));   // BRA-FIN-007
+  return itens;
+}
 
 /* Recebe as respostas do quiz */
 function calcular(a) {
   const leilao = leilaoCaixa(a);
   const preco = precoDe(a);   // no leilão, o lance
   const cidade = a.cidade;
-  const novo = a.estado === "novo";
+  const novo = novoDe(a);   // "Novo, pronto" ou "Na planta"
   const financia = a.fin === "sim";
   const consorcio = consorcioDe(a);   // nunca junto com o leilão (as duas trilhas não aparecem ao mesmo tempo)
   const aluguel = a.aluguel === "sim";
   const gru = cidade === "gru";   // linhas aprovadas de Guarulhos (TAXAS.*GRU e TEXTOS_GRU)
+  const mcmv = financia && !leilao && !consorcio ? mcmvDe(a, preco) : null;   // { ok } se o programa pode valer; { acimaTeto } se passa do teto
+  const mcmvVale = !!(mcmv && mcmv.ok);
+  const primeiro = perguntaPrimeiro(a) ? a.primeiro : undefined;   // "sim", "nao" ou sem resposta (leilão e consórcio não perguntam; resposta antiga não vale)
 
   if (!preco) return { erro: "Informe o valor do imóvel.", passo: "valor" };
 
@@ -1329,8 +1516,8 @@ function calcular(a) {
 
   let entrada = financia ? (a.entrada || 0) : (consorcio ? cons.diferenca : preco);
   if (financia) {
-    const minima = preco * (1 - TAXAS.limiteFinanciamento);
-    if (entrada < minima) return { erro: "Os bancos costumam financiar até 80%. Para esse imóvel, a entrada mínima seria " + R(minima) + ".", passo: "entrada" };
+    const minima = preco * entradaMinPct(a);
+    if (entrada < minima) return { erro: (mcmvVale ? TM.erroEntrada : "Os bancos costumam financiar até 80%.") + " Para esse imóvel, a entrada mínima seria " + R(minima) + ".", passo: "entrada" };
     if (entrada > preco) return { erro: "A entrada não pode ser maior que o valor do imóvel.", passo: "entrada" };
   }
   let fgts = a.fgts === "sim" && !consorcio ? (a.fgtsval || 0) : 0;   // no consórcio, sem FGTS (decisão 12)
@@ -1349,7 +1536,7 @@ function calcular(a) {
   // simulacoes/2026-11-29_caso-2-bh-na-planta.md). Regra da correção: BHZ-VEN-009 (mensal com 36 meses ou mais; anual abaixo disso).
   // Índice: BHZ-VEN-007. O banco paga o que financia; a diferença do saldo corrigido sai do bolso nas chaves (avaliação = preço).
   let planta = null;
-  if (plantaBH(a) && a.planta === "planta") {
+  if (plantaCidade(a)) {
     const t = TAXAS.bhPlanta, n = Number(a.obra) || 36, P = a.parcobra || 0;
     if (P > entrada) return { erro: "As parcelas da obra não podem passar da entrada.", passo: "parcobra" };
     let corrParc = 0, fSaldo;
@@ -1392,7 +1579,7 @@ function calcular(a) {
     itensV.push({ k: "pagoCarta", n: "Parte paga pela carta", v: 0, fora: true, ligado: true, parcelas: 1, fonte: "resposta",
       texto: R(cons.pagoCarta), exp: "A parte do preço que a carta de crédito paga ao vendedor. Ela não sai do seu bolso, por isso fica fora da soma." });   // Clár.IA v3, 3a
     const notasV = [];
-    if (novo) notasV.push("Se o imóvel for na planta, parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira.");   // texto A · textos/2026-11-29_prioridade-1-testes.md (Clár.IA)
+    if (naPlanta(a)) notasV.push("Se o imóvel for na planta, parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira.");   // texto A · textos/2026-11-29_prioridade-1-testes.md (Clár.IA)
     // Carta maior que o preço: Clár.IA v3, 5b (versão com os 10%, escolha da Cecíl.IA). A conta não usa a sobra.
     if (cons.disponivel > preco) notasV.push("A carta é maior que o preço. Pelas regras do Banco Central, a sobra pode pagar o ITBI (o imposto da prefeitura sobre a compra), o cartório e as tarifas, até 10% da carta, se você quiser. Isso vale para grupos formados a partir de 1º de julho de 2024: confirme no seu contrato. Esta conta não usa a sobra.");
     grupos.push({ titulo: "Ao vendedor", vendedor: true,
@@ -1409,7 +1596,7 @@ function calcular(a) {
   } else
   grupos.push({
     titulo: financia ? "Entrada" : "Ao vendedor", vendedor: true,
-    nota: novo && financia ? "Se o imóvel for na planta, parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira." : "", // texto A · textos/2026-11-29_prioridade-1-testes.md (Clár.IA)
+    nota: naPlanta(a) && financia && !leilao ? "Se o imóvel for na planta, parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira." : "", // texto A · textos/2026-11-29_prioridade-1-testes.md (Clár.IA)
     itens: [item("entrada", financia ? "Entrada" : "Valor do imóvel (à vista)", entrada,
       { fonte: "resposta", etapa: "contrato", editavel: false, exp: financia ? "O valor de entrada que você informou. Com financiamento, a entrada vai para o banco, que paga o vendedor junto com o valor financiado." : "O valor do imóvel, pago de uma vez." })]
   });
@@ -1417,20 +1604,33 @@ function calcular(a) {
   // Grupo "Ao vendedor · compra na planta" (BH): textos da Clár.IA, textos/2026-11-29_bh-na-planta-v4.md. Não é grupo do vendedor
   // na conta, para a correção pelo INCC somar no dinheiro vivo. As linhas de regra sem número aparecem como explicação, fora da soma.
   if (planta) {
-    const TB = TEXTOS_BH_PLANTA;
+    // v2 (P4 da Revisora): fora de BH, sai "não só de BH" do texto do INCC (BHZ-VEN-007, Clár.IA). Frase a confirmar pela Clár.IA.
+    const TB = cidade === "bh" ? TEXTOS_BH_PLANTA : Object.assign({}, TEXTOS_BH_PLANTA, { incc: TEXTOS_BH_PLANTA.incc.map((t) => t.replace(" É um índice nacional, não só de BH.", " É um índice nacional.")) });
     const expl = (k, n, texto, fonte, exp) => ({ k, n, v: 0, fora: true, ligado: true, parcelas: 1, fonte, texto, exp });
     const itensP = [];
     if (planta.parcelas > 0) itensP.push(item("inccParcelas", "Correção das parcelas pelo INCC", planta.corrParc, { fonte: "estimativa", etapa: "obra",   // BHZ-VEN-007 + BHZ-VEN-009
       exp: [TB.avisoCurto, "A correção das parcelas sai do bolso, mês a mês, durante a obra.", TB.aviso] }));
-    if (planta.difChaves > 0) itensP.push(item("inccSaldo", "Correção do saldo nas chaves", planta.difChaves, { fonte: "estimativa", etapa: "chaves",   // BHZ-VEN-007 + BHZ-VEN-009 + BHZ-VEN-002
-      exp: [TB.avisoCurto, "A correção do saldo aparece nas chaves: sai do bolso se o banco não cobrir.", TB.aviso] }));
+    // v7 (decisões da Bárbara, 15:43 (7), 18:05 e 18:21): em toda compra na planta, a correção do saldo é faixa de R$ 0 ao pior caso, somando o meio.
+    // 3º parágrafo do ⓘ: Clár.IA, textos/2026-11-29_frases-chavia-mcmv.md (5).
+    if (planta.difChaves > 0) itensP.push(faixa("inccSaldo", "Correção do saldo nas chaves", [0, planta.difChaves], { fonte: "estimativa", etapa: "chaves",   // BHZ-VEN-007 + BHZ-VEN-009 + BHZ-VEN-002
+      exp: [TB.avisoCurto, "A correção do saldo aparece nas chaves: sai do bolso se o banco não cobrir.", "Quanto disso sai do seu bolso depende do contrato com o banco e da avaliação do imóvel. Por isso o app mostra de R$ 0 até a correção inteira, e a soma usa o valor do meio.", TB.aviso] }));
     itensP.push(
       expl("bhQuadro", "Peça o quadro-resumo", "Do seu contrato", null, TB.quadro),                          // BHZ-VEN-001 (regra, sem somar)
+    );
+    // v4 (proposta da Júl.IA): no MCMV, um item só no lugar de SAC e Price (BRA-FIN-010). Frases: Chav.IA, a confirmar pela Clár.IA.
+    if (mcmvVale) itensP.push(expl("mcmvMinimo", "Mínimo antes do banco no Minha Casa, Minha Vida", "SAC: pelo menos 10% · outros sistemas: pelo menos 20%", "nacional",   // v5: selo "Regra nacional" (a confirmar pela Bárbara)
+     
+      [TM_SAC_FRASE, "Para este imóvel: pelo menos " + R(preco * TAXAS.mcmv.entradaMin) + " no SAC e pelo menos " + R(preco * 0.2) + " nos outros sistemas. O banco confirma."]));   // BRA-FIN-010
+    else itensP.push(
       expl("bhSAC", "Mínimo antes do banco: SAC", "Pelo menos " + TAXAS.bhPlanta.cotaSAC + "%", "estimativa", TB.sac),        // BHZ-VEN-002
-      expl("bhPrice", "Mínimo antes do banco: Price", "Pelo menos " + TAXAS.bhPlanta.cotaPrice + "%", "estimativa", TB.price), // BHZ-VEN-006
+      expl("bhPrice", "Mínimo antes do banco: Price", "Pelo menos " + TAXAS.bhPlanta.cotaPrice + "%", "estimativa", TB.price)  // BHZ-VEN-006
+    );
+    itensP.push(
       expl("bhCorrecao", "Parcelas sobem com o índice", "Do seu contrato", null, TB.correcao),               // BHZ-VEN-009 (regra, sem somar)
       expl("bhIncc", "INCC dos últimos 12 meses", "6,77% em 12 meses", "estimativa", TB.incc),               // BHZ-VEN-007
-      expl("bhJuros", "Juros antes das chaves", "Do seu contrato", null, TB.juros)                           // BHZ-VEN-008 (regra, sem somar)
+      expl("bhJuros", "Juros antes das chaves", "Do seu contrato", null, TB.juros),                          // BHZ-VEN-008 (regra, sem somar)
+      expl("comissaoPlanta", TM.comissaoNome, TM.comissaoValor, "estimativa", TM.comissao),                // BRA-VEN-001 (STJ, Tema 938)
+      expl("sati", TM.satiNome, TM.satiValor, "estimativa", TM.sati)                                       // BRA-VEN-002 (STJ, Tema 938)
     );
     grupos.push({ titulo: "Ao vendedor · compra na planta", nota: TB.abertura, exemplo: TB.exemplo, itens: itensP });
   }
@@ -1509,17 +1709,24 @@ function calcular(a) {
     itbi = { valor: preco * TAXAS.itbiSP.aliq, fonte: "estimativa", exp: [   // alíquota geral de SP (Lei 11.154/1991, art. 10, no trecho da SAO-LEI-001)
       "O ITBI é o imposto que a prefeitura cobra quando o imóvel muda de dono. Ele fica com quem compra e sai do seu bolso. Nesta forma de venda, a conta usa 3% sobre o valor da compra, sem a alíquota menor do SFH (Sistema Financeiro da Habitação), porque a regra para essa forma de venda ainda está sendo conferida. É uma estimativa.",
       "Fonte: Lei 11.154/1991 de São Paulo, art. 10 (alíquota de 3%), e a página do ITBI da Prefeitura de São Paulo."] };
-  else if (leilao) { itbi = calcularITBI(cidade, preco, financiado); itbi = Object.assign({}, itbi, { exp: itbi.exp + " " + ITBI_OUTRA_FORMA }); }
-  else itbi = consorcio ? calcularITBIConsorcio(cidade, preco) : calcularITBI(cidade, preco, financiado);
-  grupos.push({ titulo: "Impostos", itens: [item("itbi", "ITBI (imposto da prefeitura)", itbi.valor,
-    { fonte: itbi.fonte, exp: itbi.exp, etapa: "registro", editavel: false })] });
+  else if (leilao) { itbi = calcularITBI(cidade, preco, financiado); itbi = Object.assign({}, itbi, { exp: Array.isArray(itbi.exp) ? itbi.exp.slice(0, -1).concat(itbi.exp[itbi.exp.length - 1] + " " + ITBI_OUTRA_FORMA) : itbi.exp + " " + ITBI_OUTRA_FORMA }); }   // MCMV v6: o exp pode ser lista
+  else itbi = consorcio ? calcularITBIConsorcio(cidade, preco) : calcularITBI(cidade, preco, financiado, primeiro === "sim" || mcmvVale);   // MCMV: isenção de SP (SAO-IMP-003)
+  const itItbi = item("itbi", "ITBI (imposto da prefeitura)", itbi.valor, { fonte: itbi.fonte, exp: itbi.exp, etapa: "registro", editavel: false });
+  if (itbi.texto) Object.assign(itItbi, { fora: true, texto: itbi.texto });   // SAO-IMP-003: "Isento" no lugar de R$ 0
+  grupos.push({ titulo: "Impostos", itens: [itItbi] });
 
-  const fatorCart = financia ? 1 - TAXAS.descontoFinanciado : 1;
+  // Desconto do cartório (2026-11-29): MCMV (BRA-CAR-001, 50%) ou primeiro imóvel financiado pelo SFH (BRA-CAR-002, 50%).
+  // Financiado e não é o primeiro imóvel: sem desconto. Leilão financiado não pergunta: fica como antes (com desconto).
+  const descCart = mcmvVale ? TAXAS.mcmv.cartorioDesconto : financia && primeiro !== "nao" ? TAXAS.descontoPrimeiroSFH : 0;
+  const fatorCart = 1 - descCart;
   grupos.push({
     titulo: "Cartório",
     itens: [
       item("cartorio", "Escritura e registro de imóveis", preco * TAXAS.cartorio * fatorCart, { etapa: "registro",
-        exp: comGRU(gru, financia ? "Cerca de 1% do valor: 2% com desconto de 50% para primeira residência financiada. Exemplo."
+        exp: comGRU(gru, mcmvVale ? TM.cartorioMcmv
+          : financia && primeiro === "sim" ? TM.cartorioPrimeiro
+          : financia && primeiro === "nao" ? TM.cartorioNaoPrimeiro
+          : financia ? "Cerca de 1% do valor: 2% com desconto de 50% para primeira residência financiada. Exemplo."
           : consorcio ? "Cerca de 2% do valor. Exemplo. O desconto de 50% da primeira residência é para compra financiada pelo SFH (Sistema Financeiro da Habitação), por isso não entra na conta do consórcio."   // Clár.IA 2i · decisão 13
           : "Cerca de 2% do valor. Exemplo.", "escritura") }),
       item("certidoes", "Certidões", TAXAS.certidoes, { etapa: "docs", exp: "Exemplo. Certidões do imóvel e dos vendedores, pedidas antes de assinar." })
@@ -1542,8 +1749,9 @@ function calcular(a) {
       itens: [
         item("avaliacao", "Avaliação do imóvel", TAXAS.avaliacaoImovel, { fonte: "referencia", etapa: "banco", exp: comGRU(gru, "Tarifa que aparece nas simulações da Caixa.", "avaliacao") }),
         item("tarifasBanco", "Tarifas do banco", financiado * TAXAS.tarifaBancoPct, { etapa: "banco", exp: "Exemplo: 1% do valor financiado (" + R(financiado) + ")." })
-      ]
+      ].concat(itensMcmv(mcmv))
     });
+    if (mcmv) { const gF = grupos[grupos.length - 1]; gF.nota = [].concat(gF.nota || [], mcmv.ok ? TM.notaFaixa(mcmv) : TM.acimaTeto(mcmv)); }   // v7: o grupo não tem mais a nota dos seguros }
   }
 
   if (consorcio) {
@@ -1621,7 +1829,7 @@ function calcular(a) {
       faixa("itensCasa", "Itens básicos de casa", c.itens, { opcional: true, parcelavel: true, etapa: "lar", exp: "Exemplo." })
     ].concat(leilao ? [] : [   // no leilão, os reparos da GRU-LEI-103 (grupo Leilão) substituem este exemplo (PROPOSTA PROVISÓRIA da Cecíl.IA)
       faixa("reparosCasa", "Pequenos reparos", c.reparos, { opcional: true, parcelavel: true, etapa: "lar", exp: comGRU(gru, "Exemplo.", "reparosCasa") })
-    ])
+    ]).concat(novo && !leilao ? itensLarNovo(cidade, faixa) : [])   // MCMV: itens do imóvel novo
   });
 
   // Totais: "caixa" é o que sai do bolso de uma vez; parcelados viram conta mensal
@@ -1664,7 +1872,7 @@ function calcular(a) {
     poupanca = { hoje: a.guardado, mensal, meses, projetado, dif: projetado - vivo };
   }
 
-  return { preco, cidade, novo, entrada, financiado, fgts, avisoFgts, grupos, custoTotal, vivo, vivoMin, vivoMax,
+  return { preco, cidade, novo, naPlanta: naPlanta(a), mcmv, entrada, financiado, fgts, avisoFgts, grupos, custoTotal, vivo, vivoMin, vivoMax,
            parcelados, porMes, etapas, poupanca, financia, leilao, forma, ocupado, dividasAConferir, areaAConferir, consorcio, cons, planta };
 }
 
@@ -1769,7 +1977,7 @@ function mostrarResultado(r) {
 
   // O resumo do Início cabe em uma tela; o detalhe fica na aba Análise
   box.append(el("p", "contexto",
-    "Imóvel " + (r.planta ? "na planta" : r.novo ? "novo" : "usado") + " de " + R(r.preco) + " " + NA_CIDADE[r.cidade] + ", " +
+    "Imóvel " + (r.naPlanta ? "na planta" : r.novo ? "novo" : "usado") + " de " + R(r.preco) + " " + NA_CIDADE[r.cidade] + ", " +
     (r.financia ? "com financiamento." : r.consorcio ? "com consórcio." : "pago à vista.")));
   // Cota ainda não contemplada: Clár.IA, textos/2026-11-29_consorcio-v2.md, 5a na versão DEPENDE (decisões 2 e 7)
   if (r.consorcio && !r.cons.contemplada) box.append(el("p", "rodape-res", "Esta conta começa na contemplação. A data não depende de você."));
@@ -2146,8 +2354,9 @@ const PASSOS = [
   { id: "cidade", tipo: "escolha", titulo: "Em que cidade ele fica?",
     dica: "Para as cidades fora da lista, usamos uma taxa média e avisamos que é estimativa.",
     opcoes: [["sp", "São Paulo"], ["gru", "Guarulhos"], ["rj", "Rio de Janeiro"], ["bh", "Belo Horizonte"], ["outra", "Outra cidade"]] },
-  { id: "estado", tipo: "escolha", titulo: "O imóvel é novo ou usado?",
-    opcoes: [["usado", "Usado"], ["novo", "Novo", "Na planta ou recém-construído"]] },
+  // 2026-11-29: "Novo, pronto" separado de "Na planta" (decisão da Bárbara); substitui a pergunta "pronto ou na planta" que só aparecia em BH
+  { id: "estado", tipo: "escolha", titulo: TM.estado.titulo, dica: TM.estado.dica,
+    opcoes: TM.estado.opcoes },
   { id: "compra", tipo: "escolha", titulo: "Como você vai comprar?",   // texto 1
     opcoes: [["direto", "Direto do vendedor", "Com o dono ou pela imobiliária"],
              ["leilao", "Em leilão ou venda de imóvel do banco", "Imóvel que o banco vende em leilão ou pelo site dele"]] },   // texto 8 (v6), proposta da Cecíl.IA
@@ -2211,17 +2420,18 @@ const PASSOS = [
   { id: "parcpagas", tipo: "dinheiro", quando: consorcioDe, titulo: "Quanto você já pagou de parcelas do consórcio?",
     dica: "É opcional. O valor aparece no resultado, mas fica fora da soma, porque esse dinheiro já saiu do seu bolso.", placeholder: "R$ 20.000",
     zero: "Ainda não paguei nenhuma", pular: "Pular esta parte" },
-  // Compra na planta em BH (2026-11-29, provisório): textos das 3 perguntas revistos pela Clár.IA, textos/2026-11-29_app-bh-planta-textos-v2.md.
-  { id: "planta", tipo: "escolha", quando: plantaBH, titulo: "O imóvel está pronto ou na planta?",
-    dica: "Na planta, as parcelas e o que falta pagar costumam ser corrigidos até as chaves por um índice, em geral o INCC (um índice que mede quanto sobe o custo de construir). A conta soma isso como estimativa.",
-    opcoes: [["pronto", "Pronto", "A obra já terminou"], ["planta", "Na planta", "Você paga à construtora durante a obra"]] },
-  { id: "obra", tipo: "escolha", quando: (a) => plantaBH(a) && a.planta === "planta", titulo: "Quantos meses vão da assinatura até as chaves?",
+  // Compra na planta (BH desde 2026-11-29; SP, Rio e Guarulhos desde a versão do MCMV): textos da Clár.IA, textos/2026-11-29_app-bh-planta-textos-v2.md.
+  { id: "obra", tipo: "escolha", quando: plantaCidade, titulo: "Quantos meses vão da assinatura até as chaves?",
     dica: "A data das chaves está no contrato. A conta usa esse prazo para corrigir pelo INCC as parcelas e o que falta pagar.",
     opcoes: [["12", "12 meses"], ["24", "24 meses"], ["36", "36 meses"], ["48", "48 meses"]] },
+  // Primeiro imóvel e renda do MCMV (2026-11-29): textos da Clár.IA (TM). A renda é por faixa, com botões, nunca o valor exato.
+  { id: "primeiro", tipo: "escolha", quando: perguntaPrimeiro, titulo: TM.primeiro.titulo, dica: TM.primeiro.dica, opcoes: TM.primeiro.opcoes },
+  { id: "renda", tipo: "escolha", quando: perguntaRenda, titulo: TM.renda.titulo, dica: TM.renda.dica, opcoes: TM.renda.opcoes },
   { id: "entrada", tipo: "dinheiro", quando: (a) => a.fin === "sim", titulo: "Qual será o valor da entrada?",
-    dica: (a) => "Os bancos costumam financiar até 80% do imóvel. Para este imóvel, a entrada mínima é de " + R(precoDe(a) * (1 - TAXAS.limiteFinanciamento)) + ".",
+    dica: (a) => mcmvOk(a) ? TM.dicaEntradaMcmv(R(precoDe(a) * entradaMinPct(a)))
+      : "Os bancos costumam financiar até 80% do imóvel. Para este imóvel, a entrada mínima é de " + R(precoDe(a) * (1 - TAXAS.limiteFinanciamento)) + ".",
     placeholder: "R$ 100.000", chips: [20, 30, 40] },
-  { id: "parcobra", tipo: "dinheiro", quando: (a) => plantaBH(a) && a.planta === "planta", titulo: "Quanto da entrada você paga à construtora em parcelas durante a obra?",
+  { id: "parcobra", tipo: "dinheiro", quando: plantaCidade, titulo: "Quanto da entrada você paga à construtora em parcelas durante a obra?",
     dica: "Some o valor de cada parcela que está no contrato, sem a correção do índice. O quadro-resumo mostra cada uma. O resto da entrada você paga na assinatura.", placeholder: "R$ 50.000",
     zero: "Nada, pago a entrada toda na assinatura" },
   { id: "fgts", tipo: "escolha", quando: (a) => !consorcioDe(a), titulo: "Vai usar FGTS na entrada?", dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_FIN : "",   // no consórcio, a pergunta sai (decisão 12)
@@ -2266,7 +2476,7 @@ const ICONES = {
   planta: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h7V4M11 16v4M11 12v1.5M15 12h5"/>'
 };
 const ICONES_OPCAO = {
-  estado: { usado: "usado", novo: "novo" },
+  estado: { usado: "usado", novo: "novo", planta: "planta" },
   compra: { direto: "pessoa", leilao: "martelo" },
   vendedor: { caixa: "banco", outro: "martelo" },
   fin: { nao: "dinheiro", sim: "banco", consorcio: "grupo" },
@@ -2488,8 +2698,8 @@ function renderPasso(erroInicial) {
       if (m2 && Number.isNaN(n)) { erro.textContent = MSG_AREA; return; }
       if (!n) { erro.textContent = "Digite um valor para continuar."; return; }
       if (p.id === "entrada") {
-        const minima = precoDe(resp) * (1 - TAXAS.limiteFinanciamento);
-        if (n < minima) { erro.textContent = "Os bancos costumam financiar até 80%. A entrada mínima seria " + R(minima) + "."; return; }
+        const minima = precoDe(resp) * entradaMinPct(resp);
+        if (n < minima) { erro.textContent = (mcmvOk(resp) ? TM.erroEntrada : "Os bancos costumam financiar até 80%.") + " A entrada mínima seria " + R(minima) + "."; return; }
         if (n > precoDe(resp)) { erro.textContent = "A entrada não pode ser maior que o valor do imóvel."; return; }
       }
       resp[p.id] = n;
