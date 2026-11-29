@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Até as Chaves — Seu custo total até as chaves</title>
+<meta name="description" content="Veja quanto a compra do primeiro imóvel custa de verdade até receber as chaves, item por item, e quanto de dinheiro vivo você precisa ter.">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Até as Chaves">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1080x2340.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-750x1334.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #F7F3EC;
+    --texto: #1F2A2E;
+    --destaque: #2F6B5A;
+    --linha: #DCD5C8;
+    --barra: 66px;   /* altura da barra de abas */
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }  /* sem zoom de duplo toque */
+  html { -webkit-text-size-adjust: 100%; background: var(--fundo); }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    padding-bottom: calc(var(--barra) + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", "Source Sans 3", system-ui, sans-serif; font-weight: 700; line-height: 1.15; margin: 0; }
+  h1 { font-size: clamp(2.1rem, 8vw, 3.2rem); }
+  h2 { font-size: clamp(1.6rem, 5.5vw, 2.1rem); margin-bottom: 14px; }
+  h3 { font-size: 1.2rem; margin-bottom: 6px; }
+  h1:focus, h2:focus { outline: none; }
+  p { margin: 0 0 14px; }
+  strong { font-weight: 600; }
+
+  /* Telas (abas) */
+  .tela { display: none; padding-top: 24px; }
+  .tela.ativa { display: block; animation: entra .25s ease-out; }
+  @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .tela.ativa, .quiz .pergunta { animation: none !important; } .prog i { transition: none !important; } }
+
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 28px; }
+  .marca svg { width: 28px; height: 28px; flex: none; }
+  .lead { font-size: 1.2rem; margin: 18px 0 26px; max-width: 34em; }
+
+  .btn {
+    display: inline-block; min-height: 48px; padding: 12px 24px;
+    background: var(--destaque); color: #FFFFFF;
+    font: 600 1.0625rem/1.2 "Source Sans 3", system-ui, sans-serif;
+    border: 0; border-radius: 10px; text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.sec { background: transparent; color: var(--texto); border: 1.5px solid var(--texto); }
+  .link { background: none; border: 0; padding: 12px 0; min-height: 48px; color: var(--texto); font: 600 1.0625rem "Source Sans 3", system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+
+  /* Quiz */
+  .quiz-topo { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; margin-bottom: 8px; }
+  .prog { height: 6px; background: var(--linha); border-radius: 3px; overflow: hidden; margin-bottom: 28px; }
+  .prog i { display: block; height: 100%; background: var(--texto); border-radius: 3px; transition: width .3s ease; }
+  .pergunta { animation: entra .25s ease-out; }
+  .pergunta .dica { margin: 0 0 20px; font-size: 1.0625rem; opacity: .9; }
+  .escolhas { display: grid; gap: 10px; margin-bottom: 10px; }
+  .escolha {
+    width: 100%; min-height: 56px; text-align: left; padding: 12px 16px;
+    border: 1.5px solid var(--texto); border-radius: 10px; background: transparent; color: var(--texto);
+    font: 600 1.0625rem/1.3 "Source Sans 3", system-ui, sans-serif; cursor: pointer;
+  }
+  .escolha small { display: block; font-weight: 400; font-size: 1rem; opacity: .85; }
+  .escolha[aria-pressed="true"] { background: var(--texto); color: var(--fundo); }
+  .quiz input[type="text"] {
+    width: 100%; min-height: 56px; padding: 10px 14px;
+    font: 600 1.5rem "Source Sans 3", system-ui, sans-serif;
+    color: var(--texto); background: var(--fundo); border: 1.5px solid var(--texto); border-radius: 10px;
+  }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+  .chip { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--texto); border-radius: 22px; background: transparent; color: var(--texto); font: 600 1rem "Source Sans 3", system-ui, sans-serif; cursor: pointer; }
+  .erro { border-left: 4px solid var(--texto); padding: 8px 12px; margin: 14px 0 0; }
+  .erro:empty { display: none; }
+  /* Valores que podem ser editados tocando neles */
+  .valor-edit {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 0 4px 6px;
+    background: none; border: 0; border-bottom: 1.5px dotted var(--texto); color: var(--texto);
+    font: 600 1.0625rem "Source Sans 3", system-ui, sans-serif; white-space: nowrap; cursor: pointer; align-self: flex-start;
+  }
+  .valor-edit[hidden] { display: none; }
+  .valor-edit .lapis svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .grupo li.editando { flex-wrap: wrap; }
+  .edita { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 8px 0 4px; }
+  .edita input[type="text"] {
+    flex: 1 1 100%; min-height: 52px; padding: 8px 12px; font: 600 1.25rem "Source Sans 3", system-ui, sans-serif;
+    color: var(--texto); background: var(--fundo); border: 1.5px solid var(--texto); border-radius: 10px;
+  }
+  .edita .btn { min-height: 44px; padding: 8px 20px; }
+  .dica-edicao { margin: 0 0 14px; }
+  .quiz-acoes { display: flex; align-items: center; gap: 16px; margin-top: 22px; flex-wrap: wrap; }
+
+  /* Resultado */
+  .contexto { font-size: 1rem; margin-bottom: 18px; }
+  .vivo { border: 1.5px solid var(--destaque); border-left-width: 8px; border-radius: 10px; padding: 18px 18px 16px; margin: 6px 0 18px; }
+  .vivo .rot { font-weight: 600; }
+  .vivo .num { display: block; font: 700 clamp(2.2rem, 10vw, 3.2rem)/1.1 "Bricolage Grotesque", sans-serif; color: var(--destaque); margin: 4px 0 8px; }
+  .resumo { list-style: none; padding: 0; margin: 0 0 26px; }
+  .resumo li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--linha); }
+  .resumo li:last-child { border-bottom: 0; font-weight: 600; }
+  .grupo { margin-bottom: 22px; }
+  .grupo h3 { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px; border-bottom: 2px solid var(--texto); }
+  .grupo h3 span.sub { font-family: "Source Sans 3", sans-serif; font-weight: 600; font-size: 1.0625rem; white-space: nowrap; }
+  .grupo .nota { font-size: 1rem; opacity: .9; margin: 8px 0 0; }
+  .grupo ul { list-style: none; margin: 0; padding: 0; }
+  .grupo li { padding: 10px 0; border-bottom: 1px solid var(--linha); }
+  .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .item-nome { padding-top: 6px; }
+  .grupo li .v { white-space: nowrap; font-weight: 600; padding-top: 6px; }
+  .item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 4px; }
+  .fonte { display: inline-block; padding: 1px 10px; border: 1px solid var(--texto); border-radius: 999px; font-size: 1rem; font-weight: 600; }
+  .fonte-regra { background: var(--texto); color: var(--fundo); }
+  .fonte-ajustado { border-style: dashed; }
+  .info { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--texto); background: transparent; color: var(--texto);
+    font: italic 700 1rem/1 Georgia, serif; cursor: pointer; }
+  .info[aria-expanded="true"] { background: var(--texto); color: var(--fundo); }
+  .grupo li .exp { margin: 8px 0 0; font-size: 1rem; opacity: .9; }
+  .faixa, .mes { font-size: 1rem; opacity: .85; }
+  .sw { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--texto);
+    font: 400 1rem "Source Sans 3", system-ui, sans-serif; cursor: pointer; }
+  .sw .trilho { position: relative; width: 40px; height: 24px; border-radius: 12px; background: var(--linha); flex: none; }
+  .sw .trilho::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; transition: left .15s; }
+  .sw[aria-checked="true"] .trilho { background: var(--texto); }
+  .sw[aria-checked="true"] .trilho::after { left: 19px; }
+  .parc { min-height: 40px; padding: 4px 8px; border: 1.5px solid var(--texto); border-radius: 8px; background: var(--fundo); color: var(--texto);
+    font: 400 1rem "Source Sans 3", system-ui, sans-serif; }
+  .pagar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
+  .pagar-rot { font-size: 1rem; opacity: .85; }
+  .pagar-opcoes { display: inline-flex; border: 1px solid var(--linha); border-radius: 999px; padding: 3px; background: var(--fundo); }
+  .pagar-op { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--texto);
+    font: 600 1rem "Source Sans 3", system-ui, sans-serif; cursor: pointer; }
+  .pagar-op[aria-checked="true"] { background: var(--texto); color: var(--fundo); }
+  .vezes { display: flex; align-items: center; gap: 8px; flex-basis: 100%; }
+  .vezes-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
+    font: 600 1.25rem/1 "Source Sans 3", system-ui, sans-serif; cursor: pointer; }
+  .vezes-btn:disabled { opacity: .35; cursor: default; }
+  .vezes-num { width: 3.2em; min-height: 40px; text-align: center; border: 1px solid var(--linha); border-radius: 10px; background: var(--cartao);
+    color: var(--texto); font: 600 1rem "Source Sans 3", system-ui, sans-serif; -moz-appearance: textfield; }
+  .vezes-num::-webkit-inner-spin-button, .vezes-num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .vezes-x { font-weight: 600; margin-left: -4px; }
+  .vezes-valor { font-size: 1rem; opacity: .85; }
+  .grupo li.desligado .item-top { opacity: .5; }
+  .grupo li.desligado .item-top .v { text-decoration: line-through; }
+  .faixa-vivo { display: block; margin: -2px 0 8px; font-weight: 600; }
+  .poupanca { border: 1.5px solid var(--texto); border-radius: 10px; padding: 16px 18px 4px; margin: 0 0 22px; }
+  .poupanca::after { content: ""; display: block; clear: both; }
+  .pote-pct { font-weight: 600; margin-bottom: 8px; }
+  .poupanca h3 { margin-bottom: 8px; }
+  .poupanca .saldo { font: 700 1.75rem/1.2 "Bricolage Grotesque", sans-serif; margin: 4px 0 10px; }
+  ul.conta { list-style: none; padding: 0; margin: 0 0 10px; }
+  ul.conta li { display: grid; grid-template-columns: 1.4em 1fr auto; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--linha); }
+  ul.conta .op { font-weight: 700; text-align: center; }
+  ul.conta .val { white-space: nowrap; }
+  ul.conta li.sub { font-weight: 600; }
+  ul.conta li.total { border-top: 2px solid var(--texto); border-bottom: 0; font-weight: 700; font-size: 1.125rem; }
+  .parcelados { margin: 18px 0 8px; }
+  .parcelados h3 { margin-bottom: 6px; }
+  ol.etapas { list-style: none; padding: 0; margin: 0 0 8px; }
+  ol.etapas li { position: relative; padding: 0 0 18px 34px; }
+  ol.etapas li::before { content: ""; position: absolute; left: 3px; top: 5px; width: 14px; height: 14px; border: 2px solid var(--texto); border-radius: 50%; background: var(--fundo); }
+  ol.etapas li::after { content: ""; position: absolute; left: 11px; top: 23px; bottom: 0; width: 2px; background: var(--linha); }
+  ol.etapas li:last-child::after { display: none; }
+  .etapa-topo { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+  .etapa-quando { display: block; font-size: 1rem; opacity: .85; }
+  .regras-fgts { border: 1.5px solid var(--texto); border-radius: 10px; padding: 4px 16px 6px; margin-top: 22px; }
+  .regras-fgts summary { font-weight: 700; }
+  .regras-fgts ul { padding-left: 20px; margin: 0 0 10px; }
+  .regras-fgts li { margin-bottom: 8px; }
+  .regras-fgts .fonte-lida { font-size: 1rem; opacity: .85; }
+  .regras-fgts a { color: var(--texto); font-weight: 600; }
+  .rodape-res { font-size: 1rem; }
+  .acoes { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 8px; }
+  .h-item { font-size: 1.5rem; margin: 0 0 12px; }
+
+  /* Passos e perguntas */
+  ol.passos { list-style: none; counter-reset: p; padding: 0; margin: 0 0 8px; }
+  ol.passos li { counter-increment: p; position: relative; padding: 0 0 22px 56px; }
+  ol.passos li::before {
+    content: counter(p); position: absolute; left: 0; top: -2px; width: 40px; height: 40px; border-radius: 50%;
+    border: 2px solid var(--texto); font: 700 1.2rem/36px "Bricolage Grotesque", sans-serif; text-align: center;
+  }
+  .bloco { padding: 28px 0 0; margin-top: 28px; border-top: 1px solid var(--linha); }
+  .bloco:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+  details { border-bottom: 1px solid var(--linha); padding: 4px 0; }
+  details:first-of-type { border-top: 1px solid var(--linha); }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; min-height: 48px; }
+  details p { padding-bottom: 8px; }
+  ul.simples { padding-left: 20px; margin: 0 0 14px; }
+  ul.simples li { margin-bottom: 6px; }
+
+  /* Rodapé da tela */
+  .rodape { border-top: 1px solid var(--linha); margin-top: 36px; padding: 14px 0 22px; font-size: .8125rem; }
+  .rodape .linha-rod { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .rodape .esq { font-weight: 600; }
+  .rodape .dir { font-weight: 400; }
+  .rodape p { margin: 10px 0 0; font-size: .8125rem; }
+
+  /* Barra de abas */
+  nav.abas {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    background: var(--fundo); border-top: 1px solid var(--linha);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  body.digitando nav.abas { display: none; }
+  /* Selo "Powered by Netlify" (o Netlify injeta no plano gratuito, fixo embaixo à direita).
+     Pedido da Bárbara, 2026-11-28 (opção 2 de app/2026-11-28_selo-netlify-proposta.md):
+     subir o selo para logo acima da barra de abas, no mesmo canto. Não esconde nada. */
+  #nl-badge-frame { bottom: calc(var(--barra) + 1px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.digitando #nl-badge-frame { bottom: env(safe-area-inset-bottom, 0px) !important; }
+  /* Com o selo no ar, mais espaço no fim da página (altura do quadro do selo, 64 px, + folga),
+     para o aviso do rodapé terminar acima do selo. Só quando o selo existe (:has). Pedido da Bárbara, 2026-11-28. */
+  body:has(#nl-badge-frame) { padding-bottom: calc(var(--barra) + 72px + env(safe-area-inset-bottom)); }
+  nav.abas ul { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; grid-template-columns: repeat(4, 1fr); }
+  nav.abas button {
+    width: 100%; height: var(--barra); border: 0; background: transparent; color: var(--texto);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font: 600 .875rem/1 "Source Sans 3", system-ui, sans-serif; opacity: .6; cursor: pointer;
+  }
+  nav.abas button svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  nav.abas button[aria-current="page"] { opacity: 1; }
+  nav.abas button[aria-current="page"] svg { stroke-width: 2.4; }
+  nav.abas button[aria-current="page"] span { border-bottom: 2px solid var(--texto); padding-bottom: 2px; }
+
+  @media (min-width: 720px) {
+    body { font-size: 1.125rem; }
+    .tela { padding-top: 40px; }
+  }
+
+  /* ===================== Rodada de design: papel, cartões leves, mais respiro ===================== */
+  :root {
+    --cartao: #FBF9F5;                      /* papel um tom mais claro, para cartões */
+    --sombra: 0 1px 2px rgba(31,42,46,.05), 0 8px 24px -12px rgba(31,42,46,.18);
+    --raio: 16px;
+  }
+  .cartao, .vivo, .poupanca, .regras-fgts, .bloco, .previa, .cta-card {
+    background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra);
+  }
+  .tela { padding-top: 20px; }
+  .marca { margin-bottom: 22px; }
+
+  /* Botões: largos e macios */
+  .btn { border-radius: 14px; min-height: 52px; box-shadow: 0 6px 16px -8px rgba(47,107,90,.6); }
+  .btn.largo { display: block; width: 100%; text-align: center; }
+  .btn.sec { background: var(--cartao); border: 1px solid var(--linha); box-shadow: var(--sombra); }
+
+  /* Abertura */
+  .previa { padding: 16px 18px; margin: 4px 0 22px; position: relative; overflow: hidden; }
+  .previa-rot { font-weight: 600; font-size: 1rem; opacity: .85; }
+  .previa-num { font: 700 2rem/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: .02em; margin: 4px 0 12px; }
+  .previa-num span { display: inline-block; width: 5.5em; height: .7em; border-radius: 6px; background: var(--linha); vertical-align: middle; }
+  .previa ul { list-style: none; margin: 0; padding: 0; }
+  .previa li { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-top: 1px solid var(--linha); font-size: 1rem; }
+  .previa li i { display: inline-block; width: 64px; height: 10px; border-radius: 5px; background: var(--linha); }
+  .passos-linha { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0; margin: 0 0 24px; }
+  .passos-linha li { text-align: center; font-size: 1rem; line-height: 1.3; }
+  .passos-linha svg { display: block; width: 44px; height: 44px; margin: 0 auto 6px; padding: 10px; border-radius: 50%;
+    background: var(--cartao); border: 1px solid var(--linha); fill: none; stroke: var(--texto); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Quiz */
+  .quiz-topo { align-items: center; margin-bottom: 10px; }
+  .voltar-topo { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px 0 0; border: 0; background: none; color: var(--texto);
+    font: 600 1rem "Source Sans 3", system-ui, sans-serif; cursor: pointer; }
+  .voltar-topo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .prog { height: 4px; }
+  .escolha { border: 1px solid var(--linha); border-radius: 14px; background: var(--cartao); box-shadow: var(--sombra);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: transform .12s ease; }
+  .escolha:active { transform: scale(.985); }
+  .escolha::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); opacity: .5; }
+  .escolha[aria-pressed="true"] { border-color: var(--texto); }
+  .escolha .txt { display: block; }
+  .quiz input[type="text"] { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; box-shadow: var(--sombra); }
+  .quiz input[type="text"]:focus { border-color: var(--texto); outline: none; box-shadow: 0 0 0 3px rgba(31,42,46,.12); }
+  .chip { border: 1px solid var(--linha); background: var(--cartao); }
+  .quiz-acoes .btn { width: 100%; }
+
+  /* Resultado */
+  .vivo { border-left: 6px solid var(--destaque); padding: 20px 20px 16px; }
+  .poupanca { padding: 18px 18px 6px; }
+  .composicao { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; margin: 2px 0 14px; }
+  .composicao span { display: block; min-width: 3px; }
+  .secao > ul.conta { margin-top: 6px; }
+  #verAnalise { margin: 0; }
+  /* Resumo do Início: cabe em uma tela do celular */
+  #tela-inicio.modo-res { padding-top: 12px; }
+  #tela-inicio.modo-res .marca { margin-bottom: 10px; }
+  #t-res { font-size: 1.5rem; margin-bottom: 4px; }
+  #resultado .contexto { margin-bottom: 12px; }
+  #resultado .vivo { padding: 14px 16px 12px; margin: 0 0 12px; }
+  #resultado .vivo .num { margin: 2px 0 2px; font-size: clamp(2.2rem, 11vw, 3rem); }
+  #resultado .faixa-vivo { margin: 0; font-weight: 400; }
+  #resultado .poupanca { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; padding: 14px 16px; margin: 0 0 14px; }
+  #resultado .poupanca::after { display: none; }
+  .casa { width: 88px; height: 96px; margin-right: 4px; }
+  .casa svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  @keyframes tijoloCai { from { transform: translateY(-14px); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+  .tijolo-cai { animation: tijoloCai .45s cubic-bezier(.2,.8,.3,1) both; transform-box: fill-box; }
+  #resultado .pote-pct { margin: 0 0 2px; }
+  #resultado .poupanca .saldo { font-size: 1.6rem; margin: 0 0 4px; }
+  #resultado .pote-det { margin: 0; font-size: 1rem; }
+  .pote-leg { margin: 6px 0 0; display: flex; gap: 14px; font-size: 1rem; }
+  .pote-leg span { display: inline-flex; align-items: center; gap: 6px; }
+  .pote-leg span::before { content: ""; width: 12px; height: 8px; border-radius: 2px; }
+  .leg-fgts::before { background: hsl(158 34% 68%); }
+  .leg-poup::before { background: hsl(162 36% 35%); }
+  #resultado .acoes { justify-content: center; margin: 6px 0 4px; }
+  .ana-topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px;
+    background: var(--cartao); border: 1px solid var(--linha); border-left: 6px solid var(--destaque); border-radius: var(--raio);
+    box-shadow: var(--sombra); padding: 12px 16px; margin: 0 0 18px; }
+  .ana-topo .rot { font-weight: 600; }
+  .ana-topo .num { font: 700 1.6rem/1.1 "Bricolage Grotesque", sans-serif; color: var(--destaque); white-space: nowrap; }
+  .ana-topo .ana-ctx { grid-column: 1 / -1; font-size: 1rem; opacity: .8; }
+  .ana-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 20px; border: 1px solid var(--linha); border-radius: 999px; background: var(--cartao); }
+  .ana-sub-op { min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--texto);
+    font: 600 1rem/1.15 "Source Sans 3", system-ui, sans-serif; cursor: pointer; }
+  .ana-sub-op[aria-selected="true"] { background: var(--texto); color: var(--fundo); }
+  .ponto { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: 1px; }
+  ul.conta li { padding: 9px 0; }
+  .secao { margin-top: 30px; }
+  details.grupo { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); margin: 0 0 12px; padding: 0 16px; }
+  details.grupo:first-of-type { border-top: 1px solid var(--linha); }
+  details.grupo > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 0; min-height: 56px; }
+  details.grupo > summary::-webkit-details-marker { display: none; }
+  details.grupo > summary .g-nome { flex: 1; font: 700 1.125rem/1.2 "Bricolage Grotesque", sans-serif; }
+  details.grupo > summary .g-total { font-weight: 600; white-space: nowrap; }
+  details.grupo > summary .g-qtd { display: block; font: 400 1rem "Source Sans 3", sans-serif; opacity: .75; margin-top: 2px; }
+  details.grupo > summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); margin: -4px 4px 0 2px; transition: transform .2s ease; opacity: .6; }
+  details.grupo[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  details.grupo[open] > summary { border-bottom: 1px solid var(--linha); }
+  details.grupo .nota { margin: 10px 0 0; }
+  details.grupo ul li:last-child { border-bottom: 0; }
+  .fonte { border-color: var(--linha); font-size: .9375rem; padding: 0 10px; background: var(--fundo); }
+  .fonte-regra { background: var(--texto); border-color: var(--texto); }
+  .info { border: 1px solid var(--linha); background: var(--fundo); }
+  .painel { margin: 8px 0 2px; padding: 10px 12px; border-radius: 12px; background: var(--fundo); }
+  .painel p { margin: 0 0 8px; font-size: 1rem; }
+  .painel p:last-child { margin-bottom: 0; }
+  .painel label { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1rem; }
+  .parc { border: 1px solid var(--linha); background: var(--cartao); border-radius: 10px; }
+  ol.etapas li::before { background: var(--cartao); }
+
+  /* Dúvidas e Sobre */
+  #tela-duvidas details { border-bottom: 1px solid var(--linha); }
+  #tela-duvidas summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  #tela-duvidas summary::-webkit-details-marker { display: none; }
+  #tela-duvidas summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--linha);
+    display: grid; place-items: center; font: 600 1.25rem/1 "Source Sans 3", sans-serif; background: var(--cartao); }
+  #tela-duvidas details[open] > summary::after { content: "−"; }
+  .regras-fgts { margin-top: 22px; padding: 4px 16px 8px; }
+  .regras-fgts > summary { border: 0; }
+  /* Juros por banco (Banco Central) */
+  .juros-bc .juros-mes { font-weight: 600; margin-bottom: 2px; }
+  .juros-bc ul.termos { padding-left: 20px; margin: 0 0 12px; }
+  .juros-bc ul.termos li { margin-bottom: 6px; }
+  .juros-bc .mod-nome { font-weight: 600; }
+  .juros-bc .rot-col { font-size: 1rem; font-weight: 600; text-align: right; margin: 4px 0; }
+  #tela-duvidas .juros-bc .mod { border-bottom: 1px solid var(--linha); }
+  #tela-duvidas .juros-bc .mod > summary { font-weight: 600; padding: 10px 0; }
+  .juros-bc .mod-qtd { font-weight: 400; opacity: .8; white-space: nowrap; margin-left: auto; }
+  .juros-bc ul.bancos { list-style: none; padding: 0; margin: 0 0 10px; }
+  .juros-bc ul.bancos li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--linha); }
+  .juros-bc .taxa { text-align: right; white-space: nowrap; }
+  .juros-bc .taxa small { display: block; font-size: 1rem; opacity: .8; }
+  .cta-card { padding: 18px; margin-top: 24px; }
+  .cta-card p { font: 700 1.25rem/1.25 "Bricolage Grotesque", sans-serif; margin-bottom: 14px; }
+  .bloco { padding: 18px; margin: 0 0 14px; }
+  .bloco:first-of-type { padding-top: 18px; margin-top: 0; border-top: 1px solid var(--linha); }
+  .bloco h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .bloco h3 svg { width: 26px; height: 26px; fill: none; stroke: var(--texto); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* Barra de abas: pílula na aba ativa */
+  nav.abas { background: rgba(247,243,236,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  nav.abas button { gap: 4px; }
+  nav.abas button svg { width: 52px; height: 30px; padding: 3px 13px; border-radius: 15px; box-sizing: border-box; }
+  nav.abas button[aria-current="page"] svg { background: var(--linha); }
+  nav.abas button[aria-current="page"] span { border-bottom: 0; padding-bottom: 0; }
+</style>
+
+<!-- ===== Moldura de iPhone no computador (pedido da Bárbara, 2026-11-28; Chav.IA) =====
+     Só em tela grande com mouse (>= 900px, hover e ponteiro fino) e fora de iframe: a página
+     esconde o app e mostra um iPhone desenhado com o próprio app dentro (iframe da mesma página).
+     No celular, no tablet e dentro do iframe, nada muda. Nenhum número, nenhum dado da pessoa. -->
+<style>
+  html.com-moldura, html.com-moldura body { height: 100%; }
+  html.com-moldura body { margin: 0; background: #F7F3EC; overflow: hidden; }
+  html.com-moldura body > :not(.moldura-cena) { display: none !important; }
+  .moldura-cena { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .moldura-escala { transform-origin: center center; }
+  .moldura-iphone { position: relative; width: 430px; height: 902px; border-radius: 68px; background: #1F2A2E;
+    box-shadow: 0 0 0 2px #59646A, 0 30px 60px rgba(31,42,46,.25); }
+  .moldura-iphone::before, .moldura-iphone::after { content: ""; position: absolute; width: 4px; background: #3A454A; border-radius: 2px; }
+  .moldura-iphone::before { left: -6px; top: 180px; height: 64px; box-shadow: 0 90px 0 #3A454A; }
+  .moldura-iphone::after { right: -6px; top: 250px; height: 100px; }
+  .moldura-tela { position: absolute; inset: 14px; border-radius: 54px; overflow: hidden; background: #F7F3EC; display: flex; flex-direction: column; }
+  .moldura-status { height: 54px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 34px 0 46px;
+    font: 600 17px/1 "Source Sans 3", -apple-system, sans-serif; color: #1F2A2E; position: relative; }
+  .moldura-ilha { position: absolute; left: 50%; top: 11px; width: 126px; height: 37px; margin-left: -63px; border-radius: 20px; background: #000; }
+  .moldura-icones { display: flex; gap: 6px; align-items: center; }
+  .moldura-tela iframe { flex: 1; width: 100%; border: 0; display: block; background: #F7F3EC; }
+  .moldura-home { height: 30px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .moldura-home span { width: 134px; height: 5px; border-radius: 3px; background: #1F2A2E; }
+  .moldura-rodape { width: 430px; border-top: 1px solid #DCD5C8; padding-top: 8px; display: flex; justify-content: space-between;
+    font: 400 14px/1.2 "Source Sans 3", sans-serif; color: #1F2A2E; }
+  .moldura-rodape strong { font-weight: 600; }
+</style>
+<script>
+(function () {
+  var dentro = false;
+  try { dentro = window.self !== window.top; } catch (e) { dentro = true; }
+  var grande = !!(window.matchMedia && matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches);
+  if (dentro || !grande) return;
+  document.documentElement.classList.add("com-moldura");
+  document.addEventListener("DOMContentLoaded", function () {
+    var cena = document.createElement("div");
+    cena.className = "moldura-cena";
+    cena.innerHTML =
+      '<div class="moldura-escala"><div class="moldura-iphone"><div class="moldura-tela">' +
+        '<div class="moldura-status"><span class="moldura-hora"></span><span class="moldura-ilha" aria-hidden="true"></span>' +
+          '<span class="moldura-icones" aria-hidden="true">' +
+            '<svg width="18" height="13" viewBox="0 0 18 13"><path d="M9 12.5 6.4 9.7a3.7 3.7 0 0 1 5.2 0zM3.8 7.1a7.4 7.4 0 0 1 10.4 0l-1.3 1.3a5.6 5.6 0 0 0-7.8 0zM1.2 4.5a11 11 0 0 1 15.6 0l-1.3 1.3a9.2 9.2 0 0 0-13 0z" fill="#1F2A2E"/></svg>' +
+            '<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#1F2A2E" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#1F2A2E"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#1F2A2E" opacity=".4"/></svg>' +
+          '</span></div>' +
+        '<iframe title="Até as Chaves" src=""></iframe>' +
+        '<div class="moldura-home" aria-hidden="true"><span></span></div>' +
+      '</div></div></div>' +
+      '<div class="moldura-rodape"><strong>Até as Chaves</strong><span>@ate.as.chaves</span></div>';
+    document.body.appendChild(cena);
+    var fr = cena.querySelector("iframe");
+    fr.src = location.pathname + "?moldura=dentro" + (location.hash || "");
+    var hora = cena.querySelector(".moldura-hora");
+    function relogio() { var d = new Date(); hora.textContent = d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); }
+    relogio(); setInterval(relogio, 15000);
+    var esc = cena.querySelector(".moldura-escala"), rod = cena.querySelector(".moldura-rodape");
+    function ajusta() {
+      var s = Math.min(1, (window.innerHeight - 70) / 902, (window.innerWidth - 40) / 430);
+      esc.style.transform = "scale(" + s + ")";
+      esc.style.margin = (-(1 - s) * 902 / 2) + "px 0";
+      rod.style.width = (430 * s) + "px";
+    }
+    ajusta(); window.addEventListener("resize", ajusta);
+  });
+})();
+</script>
+</head>
+<body>
+
+<main>
+
+  <!-- ===== INÍCIO: quiz e resultado da análise ===== -->
+  <section class="tela ativa" id="tela-inicio" aria-labelledby="t-inicio">
+    <div class="wrap">
+      <div class="marca">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#1F2A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="16" r="6"/><path d="M16 16h13M25 16v5M29 16v4"/></svg>
+        <span>Até as Chaves</span>
+      </div>
+
+      <!-- Abertura -->
+      <div id="intro">
+        <h1 id="t-inicio" tabindex="-1">Seu custo total até as chaves</h1>
+        <p class="lead">A parcela é só uma parte do custo. Responda a poucas perguntas e veja item por item quanto a compra do seu primeiro imóvel custa de verdade.</p>
+        <button class="btn largo" type="button" id="comecar">Começar</button>
+        <p class="rodape-res" style="text-align:center;margin:10px 0 22px">Leva cerca de 2 minutos. Nada fica guardado.</p>
+
+        <div class="previa" aria-hidden="true">
+          <div class="previa-rot">Dinheiro vivo que você precisa ter</div>
+          <div class="previa-num">R$ <span></span></div>
+          <ul>
+            <li>Entrada <i></i></li>
+            <li>Imposto e cartório <i></i></li>
+            <li>Saída do aluguel e mudança <i></i></li>
+            <li>Início da vida no lar novo <i></i></li>
+          </ul>
+        </div>
+
+        <ol class="passos-linha">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5"/></svg>Conte sobre o imóvel</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg>Diga como vai pagar</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>Veja o custo até as chaves</li>
+        </ol>
+      </div>
+
+      <!-- Perguntas -->
+      <div id="quiz" class="quiz" hidden></div>
+
+      <!-- Resultado -->
+      <div id="resultado" hidden>
+        <h2 id="t-res" tabindex="-1">Seu custo até as chaves</h2>
+        <div id="res-corpo"></div>
+        <button class="btn largo" type="button" id="verAnalise">Ver item por item</button>
+        <div class="acoes">
+          <button class="link" type="button" id="refazer">Refazer as respostas</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ANÁLISE: o detalhe de cada custo ===== -->
+  <section class="tela" id="tela-analise" aria-labelledby="t-ana">
+    <div class="wrap">
+      <h2 id="t-ana" tabindex="-1">Análise</h2>
+      <div id="ana-vazio">
+        <p class="lead">Aqui aparece o detalhe de cada custo: para onde vai o seu dinheiro, o que dá para parcelar e quando cada valor sai do bolso.</p>
+        <button class="btn largo" type="button" id="anaComecar">Responder as perguntas</button>
+      </div>
+      <div id="ana-cheio" hidden>
+        <div id="ana-corpo"></div>
+        <div class="acoes">
+          <button class="link" type="button" id="limparAj" hidden>Voltar às estimativas</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DÚVIDAS ===== -->
+  <section class="tela" id="tela-duvidas" aria-labelledby="t-duv">
+    <div class="wrap">
+      <h2 id="t-duv" tabindex="-1">Perguntas frequentes</h2>
+      <details>
+        <summary>O que é o ITBI?</summary>
+        <p>É um imposto da prefeitura, cobrado quando o imóvel muda de dono. O valor depende da cidade. Ele não está na parcela do financiamento, mas está na conta.</p>
+      </details>
+      <details>
+        <summary>Por que a parcela não é o custo total?</summary>
+        <p>A parcela paga só o financiamento. Impostos, cartório, avaliação do imóvel, mudança e a casa nova também custam, e quase tudo isso é pago antes de receber as chaves.</p>
+      </details>
+      <details>
+        <summary>O que é "dinheiro vivo"?</summary>
+        <p>É o dinheiro que sai do seu bolso antes de entrar no imóvel. Fica de fora o que o banco financia e o que vem do FGTS.</p>
+      </details>
+      <details>
+        <summary>Isso é uma cotação oficial?</summary>
+        <p>Não. É uma estimativa para você se planejar. Os valores reais mudam por banco, cartório e prefeitura. Também não é aconselhamento financeiro ou jurídico. Confirme os números antes de assinar.</p>
+      </details>
+      <details>
+        <summary>Funciona para a minha cidade?</summary>
+        <p>Para Guarulhos, São Paulo, Rio de Janeiro e Belo Horizonte, a conta usa uma regra por cidade. Para as outras, usa uma taxa média e avisa que é estimativa. O Até as Chaves não serve para terrenos nem imóveis comerciais.</p>
+      </details>
+
+      <details class="regras-fgts">
+        <summary>Regras do FGTS para comprar o imóvel</summary>
+        <p>Para usar o FGTS na compra, em geral é preciso:</p>
+        <ul>
+          <li>Ter pelo menos 3 anos de trabalho com FGTS, somando todos os períodos. <span class="fonte-lida">(a confirmar)</span></li>
+          <li>Não ter financiamento ativo pelo SFH nem outro imóvel residencial na cidade onde mora ou trabalha, nem nas cidades vizinhas ou da região metropolitana.</li>
+          <li>Comprar imóvel urbano, residencial, para morar, com valor de avaliação até R$ 1.500.000.
+            <span class="fonte-lida">Fonte: <a href="https://www.fgts.gov.br/Paginas/subpaginas/aquisicao_imovel_novo_usado.aspx" target="_blank" rel="noopener">fgts.gov.br</a>, lido em 17/11/2026.</span></li>
+          <li>Fazer a operação por um agente financeiro, como um banco.
+            <span class="fonte-lida">Fonte: <a href="https://www.fgts.gov.br/Paginas/trabalhador/fgts-na-moradia.aspx" target="_blank" rel="noopener">fgts.gov.br</a>, lido em 17/11/2026.</span></li>
+          <li>O dinheiro é liberado depois do registro. FGTS e financiamento juntos vão até o menor valor entre o preço e a avaliação.
+            <span class="fonte-lida">Fonte: <a href="https://www.caixa.gov.br/Downloads/fgts-moradia/MANUAL_DA_MORADIA_PROPRIA_02_12_2025_V_035.pdf" target="_blank" rel="noopener">Manual da Moradia Própria (Caixa)</a>. (a confirmar)</span></li>
+        </ul>
+        <p class="fonte-lida">Regras podem mudar. Confirme com o seu banco antes de contar com o FGTS.</p>
+      </details>
+
+      <!-- Juros que cada banco praticou: lidos da API pública do Banco Central (TaxasJurosMensalPorMes),
+           como na pesquisa aprovada pesquisa-oficial/2026-11-28_juros-por-banco-v3.md. Fica fora da conta
+           até as chaves. Só busca no BC quando a pessoa abre o cartão. Textos: Clár.IA,
+           textos/2026-11-28_juros-v2.md (md5 64066305), aprovados pela Revisora. -->
+      <details class="regras-fgts juros-bc" id="juros-bc">
+        <summary>Juros que cada banco praticou</summary><!-- texto 1 -->
+        <p>Aqui você vê o custo efetivo médio que cada banco praticou nos financiamentos de imóvel, segundo o Banco Central. Serve para ter uma ideia antes de conversar com o banco. Esses juros não entram no seu custo até as chaves.</p><!-- texto 1 -->
+        <!-- texto 2, sem a frase "Os seguros do imóvel não entram aqui" (pedido da Cecíl.IA: só cobre o DFI e não foi confirmada) -->
+        <p>O Banco Central chama esse número de custo efetivo médio que o banco praticou (juros e encargos). Segundo ele, são os juros dos contratos mais os encargos, que são impostos e outros custos da operação de crédito. O Banco Central junta os contratos que cada banco fez no mês e calcula a média.</p>
+        <p>É a média do que o banco praticou no mês, não uma oferta. A sua taxa pode ser outra. Ela depende da entrada, do prazo, das garantias e do seu histórico de crédito.</p><!-- texto 3 -->
+        <p>Nos financiamentos pós-fixados, o número mostra só a parte fixa dos juros. A TR ou o IPCA vêm por cima. Por isso, uma taxa pós-fixada não se compara direto com uma prefixada.</p><!-- texto 4 (só no topo; cada bloco pós-fixado já diz isso na linha de explicação) -->
+        <ul class="termos"><!-- texto 5 · termos -->
+          <li><strong>Taxas reguladas (SFH):</strong> contratos dentro do SFH (Sistema Financeiro da Habitação), o sistema de financiamento da casa própria que segue regras do governo, e contratos ligados a programas ou fundos do governo.</li>
+          <li><strong>Taxas de mercado:</strong> os outros financiamentos de imóvel, inclusive os do SFI (Sistema de Financiamento Imobiliário), que fica fora do SFH.</li>
+          <li><strong>Prefixado:</strong> a taxa é fixa desde a assinatura do contrato.</li>
+          <li><strong>Pós-fixado com TR:</strong> a taxa tem uma parte fixa e uma parte que acompanha um índice, a TR (Taxa Referencial). O número aqui mostra só a parte fixa.</li>
+          <li><strong>Pós-fixado com IPCA:</strong> a taxa tem uma parte fixa e uma parte que acompanha o IPCA, a inflação oficial. O número aqui mostra só a parte fixa.</li>
+        </ul>
+        <p class="juros-mes" id="juros-mes" hidden></p>
+        <p class="fonte-lida" id="juros-publica" hidden>O Banco Central publica os dados de cada mês depois que ele termina. Até sair o mês novo, aparece o mês de antes.</p><!-- texto 7 -->
+        <div id="juros-lista" aria-live="polite"></div>
+        <p>Nem todo banco aparece em todos os blocos. Fica de fora o banco que não fez contrato naquele tipo de financiamento no mês, ou que não mandou os dados a tempo ao Banco Central. Também deixamos de fora as linhas que vêm com taxa zerada, porque o Banco Central não explica o que elas querem dizer. Se o seu banco não está na lista, isso não quer dizer que ele não ofereça financiamento.</p><!-- texto 6 -->
+        <p class="fonte-lida">Fonte: Banco Central do Brasil. <!-- texto 9 -->
+          <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito" target="_blank" rel="noopener">Ver os dados no Banco Central</a></p>
+      </details>
+
+      <div class="cta-card">
+        <p>Agora veja quanto custa o seu.</p>
+        <button class="btn largo" type="button" id="duvidasCta">Calcular meu custo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE ===== -->
+  <section class="tela" id="tela-sobre" aria-labelledby="t-sobre">
+    <div class="wrap">
+      <h2 id="t-sobre" tabindex="-1">Sobre o Até as Chaves</h2>
+
+      <div class="bloco">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Para quem é</h3>
+        <p>Para quem está comprando o <strong>primeiro apartamento ou casa</strong> para morar e nunca passou por isso.</p>
+        <p>Se você não sabe bem o que perguntar, tudo bem. Aqui você vê, antes de assinar, o que também entra na conta.</p>
+      </div>
+
+      <div class="bloco">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Como funciona</h3>
+        <ol class="passos">
+          <li><strong>Conte sobre o imóvel.</strong> Valor, cidade e se ele é novo ou usado.</li>
+          <li><strong>Conte como você vai pagar.</strong> Entrada, se usa FGTS e se vai financiar.</li>
+          <li><strong>Veja o custo total.</strong> Item por item, e quanto precisa ter em dinheiro vivo.</li>
+        </ol>
+      </div>
+
+      <div class="bloco">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/></svg>O que o app não faz</h3>
+        <ul class="simples">
+          <li>Não simula a parcela do financiamento. Os juros que cada banco praticou aparecem em Dúvidas, como referência do Banco Central, sem dizer qual banco escolher.</li><!-- texto 10a -->
+          <li>Não serve para terrenos nem imóveis comerciais.</li>
+          <li>Não é cotação oficial, nem aconselhamento financeiro ou jurídico.</li>
+        </ul>
+      </div>
+
+      <div class="bloco">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sua privacidade</h3>
+        <p>O cálculo acontece no seu aparelho. Nada é enviado nem guardado. Ao fechar o app, as respostas e o resultado somem. Para mostrar os juros, o app só busca no Banco Central a lista pública de taxas, e nenhuma resposta sua vai junto.</p><!-- texto 10b: só a última frase é nova -->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="abas" aria-label="Abas do app">
+  <ul>
+    <li><button type="button" data-aba="inicio" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg><span>Início</span></button></li>
+    <li><button type="button" data-aba="analise">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 20v-6M11 20V8M15.5 20v-9M20 20V4.5"/></svg><span>Análise</span></button></li>
+    <li><button type="button" data-aba="duvidas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.8 2.3c-.9.5-1.3 1-1.3 2M12 17h.01"/></svg><span>Dúvidas</span></button></li>
+    <li><button type="button" data-aba="sobre">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg><span>Sobre</span></button></li>
+  </ul>
+</nav>
+
+<!-- Rodapé de assinatura, repetido no fim de cada tela -->
+<template id="tpl-rodape">
+  <div class="rodape">
+    <div class="linha-rod"><span class="esq">Até as Chaves</span><span class="dir">@ate.as.chaves</span></div>
+    <p>Valores de exemplo, em estimativa. O cálculo acontece no seu aparelho: nada é enviado nem guardado.</p>
+  </div>
+</template>
+
+<!-- WhatsApp: ainda não ativo. Quando houver número, coloque na aba Sobre:
+<a class="btn" href="https://wa.me/55DDDNUMERO">Falar no WhatsApp</a> -->
+
+<script>
+/* ============================================================
+   TAXAS DE EXEMPLO — troque aqui quando a tabela oficial estiver pronta.
+   Fonte dos números marcados "painel": regras da aba House Purchase
+   (ITBI SP: Prefeitura de SP, valores de 01/01/2026; Guarulhos:
+   Lei 8.425/2025). Os demais são exemplos sem fonte.
+   ============================================================ */
+const TAXAS = {
+  itbiSP: { limite: 725808, parteSFH: 120968, aliqSFH: 0.005, aliq: 0.03 }, // painel
+  itbiGuarulhos: 0.03,                    // painel
+  itbiMediaExemplo: 0.025,                // exemplo (Rio, Belo Horizonte e outras cidades)
+  cartorio: 0.02,                         // exemplo (painel: cerca de 2%)
+  descontoFinanciado: 0.5,                // painel: -50% em primeira residência financiada
+  certidoes: 800,                         // exemplo
+  limiteFinanciamento: 0.8,               // painel: banco financia até 80%
+  avaliacaoImovel: 841,                   // painel: tarifa que aparece nas simulações da Caixa
+  seguroMIPMes: 154.30 / 596000,          // painel: referência de simulação, por real financiado
+  seguroDFIMes: 41.27 / 596000,           // painel: referência de simulação, por real financiado
+  multaAlugueis: 3,                       // exemplo: multa estimada em nº de aluguéis
+  advogadoPct: 0.01,                      // exemplo: 1% do valor do imóvel
+  tarifaBancoPct: 0.01,                   // exemplo: 1% do valor financiado
+  // Faixas de exemplo [mínimo, máximo]; a conta usa o meio da faixa
+  saidaAluguel: { pintura: [1500, 2500], reparos: [800, 2200] },
+  mudanca: { frete: [800, 1600], montagem: [500, 1500], ligacoes: [300, 700] },
+  casaNova: { itens: [2000, 4000], reparos: [1000, 3000] }
+};
+
+const $ = (id) => document.getElementById(id);
+const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const brl2 = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 2 });
+const R = (n) => brl.format(Math.round(n));
+
+function el(tag, cls, texto) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (texto != null) e.textContent = texto;
+  return e;
+}
+
+/* ---------- Abas ---------- */
+const ABAS = ["inicio", "analise", "duvidas", "sobre"];
+let estado = "intro";   // intro | quiz | resultado (aba Início)
+
+function focoInicio() {
+  if (estado === "resultado") return $("t-res");
+  if (estado === "quiz") return $("t-perg");
+  return $("t-inicio");
+}
+function irPara(aba, opcoes) {
+  if (!ABAS.includes(aba)) aba = "inicio";
+  ABAS.forEach((a) => $("tela-" + a).classList.toggle("ativa", a === aba));
+  document.querySelectorAll("nav.abas button").forEach((b) => {
+    if (b.dataset.aba === aba) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  history.replaceState(null, "", "#" + aba);
+  window.scrollTo(0, 0);
+  if (!(opcoes && opcoes.semFoco)) {
+    const h = aba === "inicio" ? focoInicio() : $({ analise: "t-ana", duvidas: "t-duv", sobre: "t-sobre" }[aba]);
+    if (h) h.focus({ preventScroll: true });
+  }
+}
+document.querySelectorAll("[data-aba]").forEach((b) => b.addEventListener("click", () => irPara(b.dataset.aba)));
+
+/* Rodapé em cada tela */
+document.querySelectorAll(".tela .wrap").forEach((w) => w.append($("tpl-rodape").content.cloneNode(true)));
+
+/* ---------- Juros que cada banco praticou (Banco Central) ----------
+   Fonte: API pública do BC, serviço taxaJuros v2, recurso TaxasJurosMensalPorMes
+   (pesquisa aprovada: pesquisa-oficial/2026-11-28_juros-por-banco-v3.md).
+   Decisões da Bárbara (pendencias.md → Decidido, 2026-11-28): cartão na aba Dúvidas; bancos em ordem
+   alfabética, sem ranking (o campo Posicao não é usado); sempre o mês mais recente publicado, escrito
+   na tela; se o BC não responder, só um aviso com link; as 6 modalidades em blocos; linhas com taxa
+   0,00 ficam escondidas. As taxas aparecem como o BC publica (só troca o ponto pela vírgula). */
+const BC_JUROS = "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/TaxasJurosMensalPorMes";
+const BC_FILTRO = "startswith(Modalidade,'Financiamento imobiliário')";
+// ordem da v3; o bloco é achado pelo nome exato do BC; nome e explicação na tela: Clár.IA, texto 5 (tabela)
+const MODALIDADES_BC = [
+  ["Financiamento imobiliário com taxas de mercado - Prefixado", "Mercado · taxa fixa", "Fora do SFH. A taxa é a mesma do começo ao fim."],
+  ["Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em TR", "Mercado · parte fixa + TR", "Fora do SFH. A TR vem por cima do número."],
+  ["Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em IPCA", "Mercado · parte fixa + IPCA", "Fora do SFH. O IPCA vem por cima do número."],
+  ["Financiamento imobiliário com taxas reguladas - Prefixado", "SFH · taxa fixa", "Dentro do SFH ou de programa do governo. A taxa é a mesma do começo ao fim."],
+  ["Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR", "SFH · parte fixa + TR", "Dentro do SFH ou de programa do governo. A TR vem por cima do número."],
+  ["Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em IPCA", "SFH · parte fixa + IPCA", "Dentro do SFH ou de programa do governo. O IPCA vem por cima do número."]
+];
+const pct = (n) => Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+function nomeMes(anoMes) {
+  const [a, m] = anoMes.split("-").map(Number);
+  return new Date(a, m - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+}
+async function bcGet(params) {
+  const q = Object.entries(params).map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v)).join("&");
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(BC_JUROS + "?" + q, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error("BC " + r.status);
+    return (await r.json()).value || [];
+  } finally { clearTimeout(t); }
+}
+let jurosEstado = "nada";   // nada → carregando → ok | erro
+async function carregarJuros() {
+  if (jurosEstado === "carregando" || jurosEstado === "ok") return;
+  jurosEstado = "carregando";
+  const lista = $("juros-lista"), mes = $("juros-mes"), publica = $("juros-publica");
+  lista.replaceChildren(el("p", "fonte-lida", "Buscando os juros no Banco Central…"));   // texto 13
+  try {
+    // 1) o mês mais recente publicado para essas modalidades
+    const ult = await bcGet({ "$top": "1", "$filter": BC_FILTRO, "$orderby": "anoMes desc", "$select": "anoMes", "$format": "json" });
+    if (!ult.length) throw new Error("sem mês");
+    const anoMes = ult[0].anoMes;
+    // 2) todas as linhas desse mês
+    const linhas = await bcGet({ "$top": "1000", "$filter": "anoMes eq '" + anoMes + "' and " + BC_FILTRO,
+      "$select": "Modalidade,InstituicaoFinanceira,TaxaJurosAoMes,TaxaJurosAoAno", "$format": "json" });
+    if (!linhas.length) throw new Error("sem linhas");
+    mes.hidden = false; publica.hidden = false;
+    mes.textContent = "Dados de " + nomeMes(anoMes) + ".";   // texto 7
+    lista.replaceChildren();
+    MODALIDADES_BC.forEach(([nomeBC, nomeApp, explica]) => {
+      const bancos = linhas
+        .filter((l) => l.Modalidade === nomeBC)
+        .filter((l) => !(Number(l.TaxaJurosAoMes) === 0 && Number(l.TaxaJurosAoAno) === 0))   // 0,00 fica escondida (decisão)
+        .sort((x, y) => x.InstituicaoFinanceira.localeCompare(y.InstituicaoFinanceira, "pt-BR"));
+      const bloco = el("details", "mod");
+      const sum = el("summary");
+      sum.append(el("span", "mod-nome", nomeApp),
+        el("span", "mod-qtd", bancos.length + (bancos.length === 1 ? " banco" : " bancos")));
+      bloco.append(sum);
+      bloco.append(el("p", null, explica));
+      bloco.append(el("p", "fonte-lida", "Nome no Banco Central: " + nomeBC));   // texto 13
+      if (!bancos.length) bloco.append(el("p", "fonte-lida", "Neste mês, não há banco com dado para mostrar aqui."));   // texto 13
+      else {
+        bloco.append(el("p", "rot-col", "Custo efetivo médio (juros e encargos)"));   // texto 2, rótulo curto
+        const ul = el("ul", "bancos");
+        bancos.forEach((b) => {
+          const li = el("li");
+          const tx = el("span", "taxa", pct(b.TaxaJurosAoMes) + " ao mês");
+          tx.append(el("small", null, pct(b.TaxaJurosAoAno) + " ao ano"));
+          li.append(el("span", null, b.InstituicaoFinanceira), tx);
+          ul.append(li);
+        });
+        bloco.append(ul);
+      }
+      lista.append(bloco);
+    });
+    jurosEstado = "ok";
+  } catch (e) {
+    jurosEstado = "erro";
+    mes.hidden = true; publica.hidden = true;
+    const p = el("p", null, "Não deu para carregar os juros agora. Tente de novo mais tarde, ou veja direto no site do Banco Central. ");   // texto 8
+    const a = el("a", null, "Ver no site do Banco Central"); a.href = "https://www.bcb.gov.br/estatisticas/txjuros"; a.target = "_blank"; a.rel = "noopener";
+    p.append(a);
+    const b = el("button", "btn", "Tentar de novo"); b.type = "button";   // texto 13
+    b.addEventListener("click", carregarJuros);
+    lista.replaceChildren(p, b);
+  }
+}
+$("juros-bc").addEventListener("toggle", (ev) => { if (ev.target.open) carregarJuros(); });
+
+/* Esconde a barra de abas enquanto o teclado está aberto */
+document.addEventListener("focusin", (e) => { if (e.target.matches("input[type=text]")) document.body.classList.add("digitando"); });
+document.addEventListener("focusout", () => document.body.classList.remove("digitando"));
+
+/* ---------- Conta ---------- */
+function calcularITBI(cidade, preco, financiado) {
+  if (cidade === "sp") {
+    const t = TAXAS.itbiSP;
+    if (preco <= t.limite) {
+      const s = Math.min(financiado, t.parteSFH);
+      return { valor: s * t.aliqSFH + (preco - s) * t.aliq, fonte: "regra",
+               exp: "3% do valor, com 0,5% sobre a parte financiada de até " + R(t.parteSFH) + ". Fonte: Prefeitura de São Paulo, valores de 01/01/2026." };
+    }
+    return { valor: preco * t.aliq, fonte: "regra", exp: "3% do valor do imóvel. Fonte: Prefeitura de São Paulo, valores de 01/01/2026." };
+  }
+  if (cidade === "gru") return { valor: preco * TAXAS.itbiGuarulhos, fonte: "regra", exp: "3% do valor do imóvel. Fonte: Lei de Guarulhos 8.425/2025." };
+  return { valor: preco * TAXAS.itbiMediaExemplo, fonte: "estimativa", exp: "Taxa média de exemplo (2,5%). A regra da sua cidade pode ser outra." };
+}
+
+const NOMES_CIDADE = { sp: "São Paulo", gru: "Guarulhos", rj: "Rio de Janeiro", bh: "Belo Horizonte", outra: "outra cidade" };
+const FONTES = { regra: "Regra da cidade", referencia: "Referência", resposta: "Sua resposta", estimativa: "Estimativa", ajustado: "Ajustado por você" };
+const ETAPAS = [
+  ["docs", "Documentos e advogado", "Antes de assinar"],
+  ["banco", "Análise do banco", "Antes do contrato de financiamento"],
+  ["contrato", "Contrato e entrada", "Na assinatura"],
+  ["registro", "Imposto e registro", "Para o imóvel passar para o seu nome"],
+  ["mudanca", "Saída do aluguel e mudança", "Perto da entrega das chaves"],
+  ["lar", "Primeiros dias no lar novo", "Logo depois das chaves"]
+];
+const meio = (f) => (f[0] + f[1]) / 2;
+
+/* Recebe as respostas do quiz */
+function calcular(a) {
+  const preco = a.valor || 0;
+  const cidade = a.cidade;
+  const novo = a.estado === "novo";
+  const financia = a.fin === "sim";
+  const aluguel = a.aluguel === "sim";
+
+  if (!preco) return { erro: "Informe o valor do imóvel.", passo: "valor" };
+
+  let entrada = financia ? (a.entrada || 0) : preco;
+  if (financia) {
+    const minima = preco * (1 - TAXAS.limiteFinanciamento);
+    if (entrada < minima) return { erro: "Os bancos costumam financiar até 80%. Para esse imóvel, a entrada mínima seria " + R(minima) + ".", passo: "entrada" };
+    if (entrada > preco) return { erro: "A entrada não pode ser maior que o valor do imóvel.", passo: "entrada" };
+  }
+  let fgts = a.fgts === "sim" ? (a.fgtsval || 0) : 0;
+  let avisoFgts = "";
+  if (fgts > preco) fgts = preco;
+  if (fgts > entrada) {
+    // FGTS maior que a entrada informada: o excesso aumenta a entrada e diminui o financiamento
+    avisoFgts = financia
+      ? "Seu FGTS (" + R(fgts) + ") é maior que a entrada que você informou (" + R(entrada) + "). Por isso a entrada passa a ser " + R(fgts) + " e o financiamento diminui."
+      : "O FGTS não pode passar do valor do imóvel. Usamos " + R(fgts) + ".";
+    entrada = fgts;
+  }
+  const financiado = financia ? preco - entrada : 0;
+
+  // Escolhas feitas no resultado: valores ajustados, itens ligados/desligados e parcelas
+  const aj = a.ajustes || {}, lig = a.ligado || {}, parc = a.parcelas || {};
+  function item(k, n, def, o) {
+    o = o || {};
+    const ajustado = k in aj;
+    const ligado = o.opcional ? (k in lig ? lig[k] : o.ligadoPadrao !== false) : true;
+    return {
+      k, n, def, v: ajustado ? aj[k] : def, ajustado,
+      fonte: ajustado ? "ajustado" : (o.fonte || "estimativa"),
+      exp: ajustado ? "Valor ajustado por você. A estimativa era " + R(def) + "." : (o.exp || ""),
+      faixa: ajustado ? null : (o.faixa || null),
+      etapa: o.etapa, opcional: !!o.opcional, ligado,
+      parcelavel: !!o.parcelavel, parcelas: o.parcelavel && ligado ? (parc[k] || 1) : 1,
+      editavel: o.editavel !== false
+    };
+  }
+  const faixa = (k, n, f, o) => item(k, n, meio(f), Object.assign({ faixa: f }, o));
+
+  const grupos = [];
+
+  grupos.push({
+    titulo: financia ? "Entrada" : "Ao vendedor", vendedor: true,
+    nota: novo ? "Imóvel novo na planta: parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira." : "",
+    itens: [item("entrada", financia ? "Entrada" : "Valor do imóvel (à vista)", entrada,
+      { fonte: "resposta", etapa: "contrato", editavel: false, exp: financia ? "O valor de entrada que você informou. Com financiamento, a entrada vai para o banco, que paga o vendedor junto com o valor financiado." : "O valor do imóvel, pago de uma vez." })]
+  });
+
+  const itbi = calcularITBI(cidade, preco, financiado);
+  grupos.push({ titulo: "Impostos", itens: [item("itbi", "ITBI (imposto da prefeitura)", itbi.valor,
+    { fonte: itbi.fonte, exp: itbi.exp, etapa: "registro", editavel: false })] });
+
+  const fatorCart = financia ? 1 - TAXAS.descontoFinanciado : 1;
+  grupos.push({
+    titulo: "Cartório",
+    itens: [
+      item("cartorio", "Escritura e registro de imóveis", preco * TAXAS.cartorio * fatorCart, { etapa: "registro",
+        exp: financia ? "Cerca de 1% do valor: 2% com desconto de 50% para primeira residência financiada. Exemplo." : "Cerca de 2% do valor. Exemplo." }),
+      item("certidoes", "Certidões", TAXAS.certidoes, { etapa: "docs", exp: "Exemplo. Certidões do imóvel e dos vendedores, pedidas antes de assinar." })
+    ]
+  });
+
+  grupos.push({
+    titulo: "Advogado",
+    itens: [item("advogado", "Advogado (assessoria na compra)", preco * TAXAS.advogadoPct,
+      { opcional: true, parcelavel: true, etapa: "docs", exp: "Opcional. Exemplo: 1% do valor do imóvel. Confere documentos e contrato antes de você assinar." })]
+  });
+
+  if (financia) {
+    const seguroMes = financiado * (TAXAS.seguroMIPMes + TAXAS.seguroDFIMes);
+    grupos.push({
+      titulo: "Financiamento",
+      nota: "Os seguros MIP (morte e invalidez) e DFI (danos ao imóvel) vêm dentro da parcela. Eles não entram no dinheiro vivo e a calculadora não simula a parcela.",
+      itens: [
+        item("avaliacao", "Avaliação do imóvel", TAXAS.avaliacaoImovel, { fonte: "referencia", etapa: "banco", exp: "Tarifa que aparece nas simulações da Caixa." }),
+        item("tarifasBanco", "Tarifas do banco", financiado * TAXAS.tarifaBancoPct, { etapa: "banco", exp: "Exemplo: 1% do valor financiado (" + R(financiado) + ")." }),
+        { k: "seguros", n: "Seguros MIP e DFI", v: 0, fora: true, ligado: true, parcelas: 1, fonte: "referencia",
+          texto: "≈ " + brl2.format(seguroMes) + " por mês", exp: "Referência de simulação. Vem dentro da parcela." }
+      ]
+    });
+  }
+
+  if (aluguel) {
+    const s = TAXAS.saidaAluguel;
+    const alug = a.aluguelval || 0;   // aluguel + condomínio, por mês
+    grupos.push({
+      titulo: "Saída do aluguel",
+      itens: [
+        item("multa", "Multa rescisória", alug * TAXAS.multaAlugueis, { opcional: true, ligadoPadrao: a.multa === "sim", fonte: "resposta", etapa: "mudanca",
+          exp: "Estimativa de " + TAXAS.multaAlugueis + " meses do que você paga (" + R(alug) + "), um valor comum. Pela lei, a multa é proporcional ao tempo que falta no contrato. Confirme no seu contrato." }),
+        item("dobrado", "Aluguel dobrado na mudança", alug, { opcional: true, fonte: "resposta", etapa: "mudanca",
+          exp: "Um mês de aluguel e condomínio (" + R(alug) + ") do imóvel antigo, enquanto você já tem o novo." }),
+        faixa("pintura", "Pintura para devolver o imóvel", s.pintura, { opcional: true, parcelavel: true, etapa: "mudanca",
+          exp: "Exemplo. Muitos contratos pedem a devolução com a pintura nova." }),
+        faixa("reparosEntrega", "Reparos de entrega", s.reparos, { opcional: true, parcelavel: true, etapa: "mudanca", exp: "Exemplo." })
+      ]
+    });
+  }
+
+  const m = TAXAS.mudanca;
+  grupos.push({
+    titulo: "Mudança",
+    itens: [
+      faixa("frete", "Frete", m.frete, { opcional: true, parcelavel: true, etapa: "mudanca", exp: "Exemplo. Peça dois ou três orçamentos." }),
+      faixa("montagem", "Montagem de móveis", m.montagem, { opcional: true, parcelavel: true, etapa: "mudanca", exp: "Exemplo." }),
+      faixa("ligacoes", "Ligações de internet, luz e gás", m.ligacoes, { opcional: true, etapa: "mudanca", exp: "Exemplo." })
+    ]
+  });
+
+  const c = TAXAS.casaNova;
+  grupos.push({
+    titulo: "Início da vida no lar novo",
+    itens: [
+      faixa("itensCasa", "Itens básicos de casa", c.itens, { opcional: true, parcelavel: true, etapa: "lar", exp: "Exemplo." }),
+      faixa("reparosCasa", "Pequenos reparos", c.reparos, { opcional: true, parcelavel: true, etapa: "lar", exp: "Exemplo." })
+    ]
+  });
+
+  // Totais: "caixa" é o que sai do bolso de uma vez; parcelados viram conta mensal
+  const etapas = {};
+  ETAPAS.forEach(([id]) => { etapas[id] = 0; });
+  const parcelados = [];
+  let minExtra = 0, maxExtra = 0;
+  grupos.forEach((g) => {
+    g.total = 0; g.caixa = 0;
+    g.itens.forEach((i) => {
+      if (i.fora || !i.ligado) return;
+      g.total += i.v;
+      if (i.parcelas > 1) { parcelados.push(i); return; }
+      g.caixa += i.v;
+      if (!g.vendedor) {
+        minExtra += i.faixa ? i.faixa[0] : i.v;
+        maxExtra += i.faixa ? i.faixa[1] : i.v;
+        etapas[i.etapa] += i.v;
+      }
+    });
+  });
+  etapas.contrato += entrada - fgts;
+
+  const extrasCaixa = grupos.filter((g) => !g.vendedor).reduce((s, g) => s + g.caixa, 0);
+  const extrasTotal = grupos.filter((g) => !g.vendedor).reduce((s, g) => s + g.total, 0);
+  const custoTotal = preco + extrasTotal;
+  const vivo = Math.max(0, entrada - fgts + extrasCaixa);
+  const vivoMin = Math.max(0, entrada - fgts + minExtra);
+  const vivoMax = Math.max(0, entrada - fgts + maxExtra);
+  const porMes = parcelados.reduce((s, i) => s + i.v / i.parcelas, 0);
+
+  let poupanca = null;
+  if (typeof a.guardado === "number") {
+    const meses = Number(a.prazo || 0), mensal = a.guardames || 0;
+    const projetado = a.guardado + mensal * meses;
+    poupanca = { hoje: a.guardado, mensal, meses, projetado, dif: projetado - vivo };
+  }
+
+  return { preco, cidade, novo, entrada, financiado, fgts, avisoFgts, grupos, custoTotal, vivo, vivoMin, vivoMax,
+           parcelados, porMes, etapas, poupanca, financia };
+}
+
+
+/* ---------- Resultado ---------- */
+function mesAno(meses) {
+  if (!meses) return "agora";
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + meses);
+  return d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+}
+
+/* Casa de tijolos de vidro (com chaminé, porta e janela). Os tijolos cobrem a casa toda,
+   têm larguras variadas e meios tijolos nas pontas, como uma parede de verdade.
+   A casa inteira é a entrada mais os custos que saem do bolso. Os tijolos enchem de baixo
+   para cima, contados por área: primeiro o FGTS (verde claro, a fundação), depois a poupança
+   (verde escuro). O que fica vazio é o que falta inteirar. Ao abrir, caem um a um. */
+let idCasa = 0;
+function casaEnchendo(nivel, nivelFgts) {
+  nivelFgts = Math.max(0, Math.min(nivel, nivelFgts || 0));
+  const id = "casa-" + (++idCasa);
+  const pct = Math.round(nivel * 100);
+  const casa = "M8 42 L44 10 L57 21.6 V12 H66 V29.6 L80 42 V90 H8 Z";
+  const porta = [19, 62, 16, 28], janela = [47, 56, 22, 16];
+  const reduz = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // largura da casa em cada altura (telhado, chaminé e paredes), já juntando os trechos
+  const trechos = (y) => {
+    if (y >= 42) return [[8, 80]];
+    const d = (y - 10) * 36 / 32, iv = [[44 - d, 44 + d]];
+    if (y >= 12 && y <= 29.6) iv.push([57, 66]);
+    iv.sort((m, n) => m[0] - n[0]);
+    const out = [iv[0].slice()];
+    for (let k = 1; k < iv.length; k++) { const u = out[out.length - 1]; if (iv[k][0] <= u[1]) u[1] = Math.max(u[1], iv[k][1]); else out.push(iv[k].slice()); }
+    return out;
+  };
+  const visivel = (x0, x1, y) => trechos(y).reduce((s, [a, b]) => s + Math.max(0, Math.min(b, x1) - Math.max(a, x0)), 0);
+  const dentro = (x, y, w, hh, [rx, ry, rw, rh]) => x >= rx - .5 && x + w <= rx + rw + .5 && y >= ry - .5 && y + hh <= ry + rh + .5;
+
+  // monta as fileiras de baixo para cima: todos os tijolos do mesmo tamanho, e nas fileiras
+  // alternadas a parede começa e termina com meio tijolo (amarração de parede de verdade)
+  let semente = 11;
+  const sorteio = () => (semente = (semente * 9301 + 49297) % 233280) / 233280;
+  const larg = 12, alt = 6, base = 90, topo = 10;
+  const tijolos = [];
+  for (let r = 0; base - r * alt > topo; r++) {
+    const y = base - (r + 1) * alt, meio = y + alt / 2;
+    let x = 8;
+    if (r % 2) { tijolos.push({ x, y, w: larg / 2, r }); x += larg / 2; }   // meio tijolo no começo
+    while (x < 80 - .01) { const w = Math.min(larg, 80 - x); tijolos.push({ x, y, w, r }); x += w; }   // e no fim
+    tijolos.forEach((t) => { if (t.r === r) t.area = visivel(t.x, t.x + t.w, meio) * alt; });
+  }
+  const usados = tijolos.filter((t) => t.area > .5 && !dentro(t.x, t.y, t.w, alt, porta) && !dentro(t.x, t.y, t.w, alt, janela));
+  const total = usados.reduce((s, t) => s + t.area, 0);
+  let falta = total * nivel, faltaF = total * nivelFgts, ordem = 0, soma = 0, qtdCheios = 0;
+  usados.forEach((t) => { if (soma < falta) qtdCheios++; soma += t.area; });
+  const passo = Math.min(.07, 1.4 / Math.max(qtdCheios, 1));
+  const g = .55;   // argamassa entre os tijolos
+  const n2 = (v) => v.toFixed(2);
+  const vazio = (x, y, w, hh) => '<rect x="' + n2(x) + '" y="' + n2(y) + '" width="' + n2(w) + '" height="' + n2(hh) + '" rx=".7" fill="#FFFFFF" fill-opacity=".3" stroke="#FFFFFF" stroke-opacity=".75" stroke-width=".4"/>';
+  const desenhos = usados.map((t) => {
+    const frac = Math.max(0, Math.min(1, falta / t.area));
+    const fracF = Math.max(0, Math.min(frac, faltaF / t.area));   // parte deste tijolo que é FGTS
+    falta -= t.area; faltaF -= t.area;
+    const x = t.x + g, y = t.y + g, w = t.w - g * 2, hh = alt - g * 2;
+    if (frac <= 0) return [vazio(x, y, w, hh), ''];
+    const varia = Math.round(sorteio() * 9), luz = 31 + varia, luzF = 64 + varia, wf = w * frac, wF = w * fracF;
+    const anima = reduz ? '' : ' class="tijolo-cai" style="animation-delay:' + (ordem++ * passo).toFixed(2) + 's"';
+    // tijolo: cor com leve variação, luz no topo, sombra embaixo e no lado direito (chanfro).
+    // FGTS em verde claro; poupança em verde escuro; um tijolo pode ter os dois.
+    const corpo = (fracF > 0 ? '<rect x="' + n2(x) + '" y="' + n2(y) + '" width="' + n2(wF) + '" height="' + n2(hh) + '" rx=".7" fill="hsl(158 34% ' + luzF + '%)"/>' : '') +
+      (frac > fracF ? '<rect x="' + n2(x + wF) + '" y="' + n2(y) + '" width="' + n2(wf - wF) + '" height="' + n2(hh) + '" rx=".7" fill="hsl(162 36% ' + luz + '%)"/>' : '');
+    return [frac < 1 ? vazio(x, y, w, hh) : '', '<g' + anima + '>' + corpo +
+      '<rect x="' + n2(x + .5) + '" y="' + n2(y + .35) + '" width="' + n2(Math.max(0, wf - 1)) + '" height=".75" rx=".35" fill="#FFFFFF" fill-opacity=".38"/>' +
+      '<rect x="' + n2(x) + '" y="' + n2(y + hh - .8) + '" width="' + n2(wf) + '" height=".8" rx=".35" fill="#0E2A22" fill-opacity=".35"/>' +
+      (frac >= 1 ? '<rect x="' + n2(x + wf - .6) + '" y="' + n2(y + .4) + '" width=".6" height="' + n2(hh - .8) + '" fill="#0E2A22" fill-opacity=".22"/>' : '') +
+      '</g>'];
+  });
+  const vazios = desenhos.map((d) => d[0]).join(""), cheios = desenhos.map((d) => d[1]).join("");
+
+  const wrap = el("div", "casa");
+  wrap.setAttribute("role", "img");
+  // Rótulo do VoiceOver: texto da Chav.IA, mantido. A sugestão da Clár.IA (bloco 4 de textos/2026-11-28_casinha-fgts.md)
+  // era opcional e só entra se a Cecíl.IA ou a Bárbara pedirem.
+  wrap.setAttribute("aria-label", "Casa de tijolos " + pct + "% construída" +
+    (nivelFgts > 0 ? ": " + Math.round(nivelFgts * 100) + "% com o FGTS e o resto com a poupança" : " com a poupança"));
+  wrap.innerHTML =
+    '<svg viewBox="0 0 88 100" aria-hidden="true">' +
+    '<defs>' +
+      '<clipPath id="' + id + '-c"><path d="' + casa + '"/></clipPath>' +
+      '<linearGradient id="' + id + '-v" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".97"/><stop offset="1" stop-color="#ECE5DA" stop-opacity=".9"/></linearGradient>' +
+      '<linearGradient id="' + id + '-k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#CFE6F3" stop-opacity=".9"/><stop offset=".65" stop-color="#F3D9E6" stop-opacity=".8"/><stop offset="1" stop-color="#1F2A2E" stop-opacity=".35"/></linearGradient>' +
+      '<filter id="' + id + '-b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>' +
+      '<filter id="' + id + '-s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".8"/></filter>' +
+      // textura de tijolo: grãos claros e escuros só onde há tijolo
+      '<filter id="' + id + '-t" x="0" y="0" width="100%" height="100%">' +
+        '<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>' +
+        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 .05  0 0 0 0 .16  0 0 0 0 .13  0 0 0 1.3 -.78" result="escuro"/>' +
+        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -.9 .38" result="claro"/>' +
+        '<feComposite in="escuro" in2="SourceAlpha" operator="in" result="e"/>' +
+        '<feComposite in="claro" in2="SourceAlpha" operator="in" result="c"/>' +
+        '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="e"/><feMergeNode in="c"/></feMerge>' +
+      '</filter>' +
+    '</defs>' +
+    '<ellipse cx="44" cy="95" rx="32" ry="3.4" fill="#1F2A2E" opacity=".16" filter="url(#' + id + '-b)"/>' +
+    '<path d="' + casa + '" fill="url(#' + id + '-v)"/>' +
+    '<g clip-path="url(#' + id + '-c)">' + vazios + '<g filter="url(#' + id + '-t)">' + cheios + '</g>' +
+      '<path d="M14 46 L44 19 L56 30" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round" filter="url(#' + id + '-s)"/>' +
+    '</g>' +
+    '<rect x="19" y="62" width="16" height="28" rx="2.5" fill="#F7F3EC" fill-opacity=".9" stroke="#1F2A2E" stroke-opacity=".22" stroke-width=".7"/>' +
+    '<circle cx="31.5" cy="77" r="1" fill="#1F2A2E" fill-opacity=".4"/>' +
+    '<rect x="47" y="56" width="22" height="16" rx="2.5" fill="#F7F3EC" fill-opacity=".9" stroke="#1F2A2E" stroke-opacity=".22" stroke-width=".7"/>' +
+    '<path d="M58 56 V72 M47 64 H69" stroke="#1F2A2E" stroke-opacity=".2" stroke-width=".6"/>' +
+    '<path d="' + casa + '" fill="none" stroke="url(#' + id + '-k)" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '</svg>';
+  return wrap;
+}
+
+function mostrarResultado(r) {
+  const box = $("res-corpo");
+  box.replaceChildren();
+
+  // O resumo do Início cabe em uma tela; o detalhe fica na aba Análise
+  box.append(el("p", "contexto",
+    "Imóvel " + (r.novo ? "novo" : "usado") + " de " + R(r.preco) + " em " + NOMES_CIDADE[r.cidade] + ", " +
+    (r.financia ? "com financiamento." : "pago à vista.")));
+
+  // 1. Dinheiro vivo
+  const vivo = el("div", "vivo");
+  vivo.append(el("span", "rot", "Dinheiro vivo antes de entrar"));
+  vivo.append(el("span", "num", R(r.vivo)));
+  if (Math.round(r.vivoMax - r.vivoMin) > 0) {
+    vivo.append(el("span", "faixa-vivo", "Pode ficar entre " + R(r.vivoMin) + " e " + R(r.vivoMax) + "."));
+  }
+  box.append(vivo);
+
+  // 2. Falta ou sobra, com a casa que vai se enchendo
+  if (r.poupanca) {
+    const p = r.poupanca;
+    const card = el("div", "poupanca");
+    // A casa é a entrada mais os custos do bolso (= dinheiro vivo + FGTS, porque o FGTS só entra na entrada).
+    // Ela enche primeiro com o FGTS e depois com a poupança; o "Faltam"/"Sobram" não muda.
+    const alvo = r.vivo + r.fgts;
+    const nivelPote = alvo > 0 ? Math.max(0, Math.min(1, (r.fgts + p.projetado) / alvo)) : 1;
+    const nivelFgts = alvo > 0 ? Math.max(0, Math.min(1, r.fgts / alvo)) : 0;
+    const cenaPote = casaEnchendo(nivelPote, nivelFgts);
+    const txt = el("div", "pote-txt");
+    // textos da casinha: Clár.IA, textos/2026-11-28_casinha-fgts.md (versão curta da linha 1)
+    txt.append(el("p", "pote-pct", (r.fgts ? "Seu FGTS e sua poupança cobrem " : "Sua poupança cobre ") + Math.round(nivelPote * 100) + "%"));
+    const d = Math.round(p.dif);
+    txt.append(el("p", "saldo", d < 0 ? "Faltam " + R(-d) : d > 0 ? "Sobram " + R(d) : "Dá certinho"));
+    txt.append(el("p", "pote-det", (p.meses ? "Até " + mesAno(p.meses) : "Hoje") + ", cerca de " + R(p.projetado) + " guardados" +
+      (r.fgts ? ", mais " + R(r.fgts) + " do seu FGTS para a entrada." : ".") +   // texto 2 da casinha
+      (d < 0 && p.meses ? " Faltaria guardar mais " + R(-d / p.meses) + " por mês." : "")));
+    if (r.fgts) {
+      const leg = el("p", "pote-leg");
+      leg.append(el("span", "leg-fgts", "FGTS"), el("span", "leg-poup", "Poupança"));   // texto 3 da casinha (igual)
+      txt.append(leg);
+    }
+    card.append(txt, cenaPote);
+    box.append(card);
+  }
+
+  // Daqui para baixo, tudo vai para a aba Análise
+  const resumoInicio = box;
+  {
+  const box = $("ana-corpo");
+  box.replaceChildren();
+  $("ana-vazio").hidden = true;
+  $("ana-cheio").hidden = false;
+  const topo = el("div", "ana-topo");
+  topo.append(el("span", "rot", "Dinheiro vivo"), el("span", "num", R(r.vivo)));
+  topo.append(el("span", "ana-ctx", resumoInicio.querySelector(".contexto").textContent));
+  box.append(topo);
+
+  // Duas partes: "Por item" e "Quando sai do bolso"
+  const sub = el("div", "ana-sub");
+  sub.setAttribute("role", "tablist");
+  sub.setAttribute("aria-label", "Partes da análise");
+  const pItens = el("div", "ana-painel"); pItens.id = "ana-itens"; pItens.setAttribute("role", "tabpanel");
+  const pQuando = el("div", "ana-painel"); pQuando.id = "ana-quando"; pQuando.setAttribute("role", "tabpanel");
+  const partes = [["itens", "Por item", pItens], ["quando", "Quando sai do bolso", pQuando]];
+  partes.forEach(([id, txt, painel]) => {
+    const b = el("button", "ana-sub-op", txt); b.type = "button"; b.id = "sub-" + id;
+    b.setAttribute("role", "tab"); b.setAttribute("aria-controls", painel.id);
+    b.setAttribute("aria-selected", String(subAna === id));
+    painel.setAttribute("aria-labelledby", b.id);
+    painel.hidden = subAna !== id;
+    b.addEventListener("click", () => {
+      subAna = id;
+      partes.forEach(([id2, , p2]) => { p2.hidden = id2 !== id; $("sub-" + id2).setAttribute("aria-selected", String(id2 === id)); });
+      const y = topo.getBoundingClientRect().top + window.scrollY - 8;
+      if (window.scrollY > y) window.scrollTo(0, y);
+    });
+    sub.append(b);
+  });
+  box.append(sub, pItens, pQuando);
+
+  // 3. A conta, linha por linha, com a barra de composição
+  const fatias = [{ nome: r.fgts ? "Entrada em dinheiro" : (r.financia ? "Entrada" : "Valor do imóvel"), v: r.entrada - r.fgts }];
+  r.grupos.forEach((g) => { if (!g.vendedor && g.caixa > 0) fatias.push({ nome: g.titulo, v: g.caixa }); });
+  fatias.forEach((f, i) => { f.cor = tomEntre("#1F4D41", "#B3D1C5", fatias.length > 1 ? i / (fatias.length - 1) : 0); });
+  const corDe = (nome) => (fatias.find((f) => f.nome === nome) || {}).cor;
+
+  // Uma seção só: a barra mostra a composição, os grupos abrem item por item e a conta fecha no dinheiro vivo
+  const sec = el("div", "secao");
+  sec.append(el("h3", "h-item", "Para onde vai o seu dinheiro"));
+  const barra = el("div", "composicao");
+  barra.setAttribute("role", "img");
+  barra.setAttribute("aria-label", "Composição do dinheiro vivo: " + fatias.map((f) => f.nome + " " + Math.round(f.v / Math.max(r.vivo, 1) * 100) + "%").join(", "));
+  fatias.forEach((f) => { if (f.v > 0) { const s = el("span"); s.style.flexGrow = String(f.v); s.style.background = f.cor; barra.append(s); } });
+  sec.append(barra);
+  sec.append(el("p", "dica-edicao", "O dinheiro vivo é o que sai do seu bolso: fica de fora o que o banco financia, o FGTS e o que você parcelar. Toque em um grupo para ver os itens. Toque em um valor com lápis para trocar a estimativa pelo real. No ⓘ você vê a origem. Em alguns itens dá para escolher entre à vista e parcelado."));
+  r.grupos.forEach((g) => {
+    const s = el("details", "grupo");
+    if (gruposAbertos.has(g.titulo)) s.open = true;
+    s.addEventListener("toggle", () => { if (s.open) gruposAbertos.add(g.titulo); else gruposAbertos.delete(g.titulo); });
+    const sm = el("summary");
+    const nome = el("span", "g-nome");
+    const cor = g.vendedor ? (r.entrada - r.fgts > 0 ? fatias[0].cor : null) : corDe(g.titulo);
+    if (cor) { const pt = el("span", "ponto"); pt.style.background = cor; pt.setAttribute("aria-hidden", "true"); nome.append(pt); }
+    nome.append(document.createTextNode(g.titulo));
+    const n = g.itens.filter((i) => !i.fora).length;
+    let qtd = n + (n === 1 ? " item" : " itens");
+    if (g.vendedor && r.fgts) qtd += " · " + R(r.fgts) + " do FGTS";
+    if (g.total > g.caixa) qtd += " · " + R(g.total - g.caixa) + " parcelado";
+    nome.append(el("span", "g-qtd", qtd));
+    sm.append(nome, el("span", "g-total", g.total ? R(g.total) : "R$ 0"));
+    s.append(sm);
+    if (g.nota) s.append(el("p", "nota", g.nota));
+    const lista = el("ul");
+    g.itens.forEach((i) => lista.append(itemNaTela(i)));
+    s.append(lista);
+    sec.append(s);
+  });
+  const conta = el("ul", "conta");
+  const linha = (op, nome, valor, cls) => {
+    const li = el("li", cls || "");
+    li.append(el("span", "op", op), el("span", "", nome), el("span", "val", R(valor)));
+    conta.append(li);
+  };
+  const soma = r.grupos.reduce((t, g) => t + g.total, 0);
+  const parcelado = soma - r.fgts - r.vivo;
+  if (r.fgts || parcelado > 0.5) {
+    linha("", "Soma dos grupos", soma);
+    if (r.fgts) linha("−", "FGTS", r.fgts);
+    if (parcelado > 0.5) linha("−", "Parcelados (viram contas mensais)", parcelado);
+  }
+  linha("=", "Dinheiro vivo", r.vivo, "total");
+  sec.append(conta);
+  pItens.append(sec);
+  pItens.append(el("p", "rodape-res", "Custo total até as chaves: " + R(r.custoTotal) + "." +
+    (r.financia ? " O banco financia " + R(r.financiado) + "." : "") +
+    (r.parcelados.length ? " As parcelas por mês aparecem em “Quando sai do bolso”." : "")));
+  if (r.avisoFgts) pItens.append(el("p", "rodape-res", r.avisoFgts));
+
+  // 4. Parcelados (aparecem em "Quando sai do bolso", depois da linha do tempo)
+  let parceladosSec = null;
+  if (r.parcelados.length) {
+    const sec = el("div", "parcelados");
+    sec.append(el("h3", "", "Parcelados: " + R(r.porMes) + " por mês"));
+    sec.append(el("p", "", "Estes saem do dinheiro vivo e viram contas mensais. A primeira parcela pode cair antes das chaves."));
+    const ul = el("ul", "conta");
+    r.parcelados.forEach((i) => {
+      const li = el("li");
+      li.append(el("span", "op", ""), el("span", "", i.n + " (" + i.parcelas + "x)"), el("span", "val", R(i.v / i.parcelas) + "/mês"));
+      ul.append(li);
+    });
+    sec.append(ul);
+    parceladosSec = sec;
+  }
+
+  // 5. Linha do tempo
+  const secEt = el("h3", "h-item", "Quando cada valor sai do bolso"); pQuando.append(secEt);
+  const ol = el("ol", "etapas");
+  ETAPAS.forEach(([id, nome, quando]) => {
+    const v = r.etapas[id];
+    if (!(v > 0)) return;
+    const li = el("li");
+    const topo = el("div", "etapa-topo");
+    topo.append(el("span", "etapa-nome", nome), el("span", "val", R(v)));
+    li.append(topo, el("span", "etapa-quando", quando));
+    ol.append(li);
+  });
+  pQuando.append(ol);
+  pQuando.append(el("p", "rodape-res", "A ordem pode mudar de um caso para outro. Confirme as datas com o corretor, o banco e o cartório."));
+  if (parceladosSec) pQuando.append(parceladosSec);
+
+  box.append(el("p", "rodape-res", "Valores de exemplo, em estimativa. Não é cotação oficial nem aconselhamento financeiro ou jurídico."));
+  }
+  const mexeu = Object.keys(resp.ajustes).length + Object.keys(resp.ligado).length + Object.keys(resp.parcelas).length;
+  $("limparAj").hidden = mexeu === 0;
+}
+
+let idInfo = 0;
+let subAna = "itens";                // parte da Análise que está aberta: "itens" ou "quando"
+const gruposAbertos = new Set();   // grupos abertos continuam abertos quando a conta é refeita
+const infoAbertos = new Set();     // idem para os painéis ⓘ
+function tomEntre(a, b, t) {
+  const h = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
+  const A = h(a), B = h(b);
+  return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")";
+}
+function itemNaTela(i) {
+  const li = el("li");
+  if (!i.ligado) li.classList.add("desligado");
+
+  const topo = el("div", "item-top");
+  topo.append(el("span", "item-nome", i.n));
+  if (i.fora) {
+    topo.append(el("span", "v", i.texto));
+  } else if (i.editavel && i.ligado) {
+    const b = el("button", "valor-edit"); b.type = "button"; b.dataset.k = i.k; b.dataset.foco = i.k + "-valor";
+    b.setAttribute("aria-label", "Editar " + i.n + ", hoje " + R(i.v));
+    b.append(document.createTextNode(R(i.v)));
+    const lap = el("span", "lapis"); lap.setAttribute("aria-hidden", "true");
+    lap.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>';
+    b.append(lap);
+    b.addEventListener("click", () => editarValor(li, i));
+    topo.append(b);
+  } else {
+    topo.append(el("span", "v", R(i.v)));
+  }
+  li.append(topo);
+
+  const meta = el("div", "item-meta");
+  meta.append(el("span", "fonte fonte-" + i.fonte, FONTES[i.fonte]));
+  let exp = null;
+  const temParc = i.parcelavel && i.ligado;
+  if (i.exp) {
+    const id = "info-" + (++idInfo);
+    const bi = el("button", "info", "i"); bi.type = "button";
+    bi.setAttribute("aria-label", "Detalhes de " + i.n);
+    exp = el("div", "painel"); exp.id = id;
+    exp.hidden = !infoAbertos.has(i.k);
+    bi.setAttribute("aria-expanded", String(!exp.hidden)); bi.setAttribute("aria-controls", id);
+    if (i.exp) exp.append(el("p", "", i.exp));
+    bi.addEventListener("click", () => {
+      exp.hidden = !exp.hidden;
+      bi.setAttribute("aria-expanded", String(!exp.hidden));
+      if (exp.hidden) infoAbertos.delete(i.k); else infoAbertos.add(i.k);
+    });
+    meta.append(bi);
+  }
+  if (i.faixa && i.ligado) meta.append(el("span", "faixa", R(i.faixa[0]) + " a " + R(i.faixa[1])));
+  if (i.opcional) {
+    const sw = el("button", "sw"); sw.type = "button"; sw.setAttribute("role", "switch");
+    sw.setAttribute("aria-checked", String(i.ligado)); sw.dataset.foco = i.k + "-sw";
+    sw.setAttribute("aria-label", i.n + " na conta");
+    sw.append(el("span", "trilho"), el("span", "", i.ligado ? "Na conta" : "Fora da conta"));
+    sw.addEventListener("click", () => { resp.ligado[i.k] = !i.ligado; atualizarResultado(i.k, "sw"); });
+    meta.append(sw);
+  }
+  li.append(meta);
+  if (temParc) li.append(comoPagar(i));
+  if (exp) li.append(exp);
+  return li;
+}
+
+// "Como pagar": À vista ou Parcelado; se parcelado, a pessoa escolhe em quantas vezes
+const PARC_MIN = 2, PARC_MAX = 24, PARC_PADRAO = 3;
+function comoPagar(i) {
+  const box = el("div", "pagar");
+  const grupo = el("div", "pagar-opcoes");
+  grupo.setAttribute("role", "radiogroup");
+  grupo.setAttribute("aria-label", "Como pagar " + i.n);
+  const definir = (n, tipo) => {
+    if (n <= 1) delete resp.parcelas[i.k]; else resp.parcelas[i.k] = n;
+    atualizarResultado(i.k, tipo);
+  };
+  [["avista", "À vista", 1], ["parcelado", "Parcelado", Math.max(PARC_MIN, i.parcelas > 1 ? i.parcelas : PARC_PADRAO)]].forEach(([tipo, txt, n]) => {
+    const b = el("button", "pagar-op", txt); b.type = "button";
+    const marcado = tipo === "avista" ? i.parcelas <= 1 : i.parcelas > 1;
+    b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(marcado));
+    b.dataset.foco = i.k + "-" + tipo;
+    b.addEventListener("click", () => { if (!marcado) definir(n, tipo); });
+    grupo.append(b);
+  });
+  box.append(el("span", "pagar-rot", "Como pagar"), grupo);
+  if (i.parcelas > 1) {
+    const linhaVezes = el("div", "vezes");
+    const menos = el("button", "vezes-btn", "−"); menos.type = "button";
+    menos.setAttribute("aria-label", "Menos parcelas"); menos.dataset.foco = i.k + "-menos";
+    menos.disabled = i.parcelas <= PARC_MIN;
+    menos.addEventListener("click", () => definir(i.parcelas - 1, "menos"));
+    const campo = el("input", "vezes-num"); campo.type = "number"; campo.inputMode = "numeric";
+    campo.min = String(PARC_MIN); campo.max = String(PARC_MAX); campo.value = String(i.parcelas);
+    campo.setAttribute("aria-label", "Número de parcelas de " + i.n); campo.dataset.foco = i.k + "-num";
+    campo.addEventListener("change", () => {
+      const n = Math.round(Number(campo.value));
+      definir(Math.min(PARC_MAX, Math.max(PARC_MIN, n || PARC_MIN)), "num");
+    });
+    const mais = el("button", "vezes-btn", "+"); mais.type = "button";
+    mais.setAttribute("aria-label", "Mais parcelas"); mais.dataset.foco = i.k + "-mais";
+    mais.disabled = i.parcelas >= PARC_MAX;
+    mais.addEventListener("click", () => definir(i.parcelas + 1, "mais"));
+    linhaVezes.append(menos, campo, el("span", "vezes-x", "x"), mais,
+      el("span", "vezes-valor", "de " + R(i.v / i.parcelas) + " por mês"));
+    box.append(linhaVezes);
+  }
+  return box;
+}
+
+/* ---------- Quiz ---------- */
+const resp = { ajustes: {}, ligado: {}, parcelas: {} };   // tudo só na memória
+let ultimo = null;                                         // último resultado calculado
+
+const PASSOS = [
+  { id: "valor", tipo: "dinheiro", titulo: "Quanto custa o imóvel?",
+    dica: "Use o valor combinado com o vendedor.", placeholder: "R$ 500.000" },
+  { id: "cidade", tipo: "escolha", titulo: "Em que cidade ele fica?",
+    dica: "Para as cidades fora da lista, usamos uma taxa média e avisamos que é estimativa.",
+    opcoes: [["sp", "São Paulo"], ["gru", "Guarulhos"], ["rj", "Rio de Janeiro"], ["bh", "Belo Horizonte"], ["outra", "Outra cidade"]] },
+  { id: "estado", tipo: "escolha", titulo: "O imóvel é novo ou usado?",
+    opcoes: [["usado", "Usado"], ["novo", "Novo", "Na planta ou recém-construído"]] },
+  { id: "fin", tipo: "escolha", titulo: "Você vai financiar?",
+    opcoes: [["sim", "Sim, vou financiar", "O banco paga o restante do valor"], ["nao", "Não, vou pagar à vista"]] },
+  { id: "entrada", tipo: "dinheiro", quando: (a) => a.fin === "sim", titulo: "Qual será o valor da entrada?",
+    dica: (a) => "Os bancos costumam financiar até 80% do imóvel. Para este imóvel, a entrada mínima é de " + R(a.valor * (1 - TAXAS.limiteFinanciamento)) + ".",
+    placeholder: "R$ 100.000", chips: [20, 30, 40] },
+  { id: "fgts", tipo: "escolha", titulo: "Vai usar FGTS na entrada?",
+    opcoes: [["nao", "Não"], ["sim", "Sim"]] },
+  { id: "fgtsval", tipo: "dinheiro", quando: (a) => a.fgts === "sim", titulo: "Quanto do FGTS você vai usar?",
+    dica: "O FGTS entra na entrada. Se for maior que a entrada que você informou, a entrada aumenta e o financiamento diminui.", placeholder: "R$ 40.000" },
+  { id: "aluguel", tipo: "escolha", titulo: "Hoje você mora de aluguel?",
+    dica: "Se sim, incluímos aluguel dobrado na mudança, pintura e reparos de entrega.",
+    opcoes: [["sim", "Sim"], ["nao", "Não"]] },
+  { id: "aluguelval", tipo: "dinheiro", quando: (a) => a.aluguel === "sim", titulo: "Quanto você paga por mês de aluguel e condomínio juntos?",
+    dica: "Some os dois. Se não paga condomínio, informe só o aluguel.", placeholder: "R$ 3.100" },
+  { id: "multa", tipo: "escolha", quando: (a) => a.aluguel === "sim", titulo: "Vai pagar multa para sair do aluguel?",
+    dica: "Nem sempre há multa. Por exemplo, se o contrato já passou do prazo mínimo ou termina perto da mudança.",
+    opcoes: [["nao", "Não, sem multa"], ["sim", "Sim, vai ter multa"]] },
+  { id: "guardado", tipo: "dinheiro", titulo: "Quanto você já tem guardado para a compra?",
+    dica: "Sem contar o FGTS. É opcional: serve para mostrar quanto falta ou sobra.", placeholder: "R$ 50.000",
+    zero: "Ainda não tenho nada guardado", pular: "Pular esta parte" },
+  { id: "guardames", tipo: "dinheiro", quando: (a) => typeof a.guardado === "number", titulo: "Quanto consegue guardar por mês até a compra?",
+    placeholder: "R$ 2.000", zero: "Não consigo guardar por mês" },
+  { id: "prazo", tipo: "escolha", quando: (a) => typeof a.guardado === "number", titulo: "Quando você pretende comprar?",
+    opcoes: [["0", "Já, nos próximos dias"], ["3", "Em 3 meses"], ["6", "Em 6 meses"], ["12", "Em 1 ano"], ["24", "Em 2 anos"]] }
+];
+
+let atual = "valor";
+const ativos = () => PASSOS.filter((p) => !p.quando || p.quando(resp));
+const lerDinheiro = (inp) => Number(inp.value.replace(/\D/g, "")) || 0;
+
+function mostrarEstado(novo) {
+  estado = novo;
+  $("intro").hidden = novo !== "intro";
+  $("quiz").hidden = novo !== "quiz";
+  $("resultado").hidden = novo !== "resultado";
+  $("tela-inicio").classList.toggle("modo-res", novo === "resultado");
+}
+
+function irAoPasso(id, erro) {
+  atual = id;
+  renderPasso(erro);
+  window.scrollTo(0, 0);
+  $("t-perg").focus({ preventScroll: true });
+}
+
+function avancar() {
+  const lista = ativos();
+  const i = lista.findIndex((p) => p.id === atual);
+  if (i < lista.length - 1) { irAoPasso(lista[i + 1].id); return; }
+  const r = calcular(resp);
+  if (r.erro) { irAoPasso(r.passo, r.erro); return; }
+  ultimo = r;
+  mostrarResultado(r);
+  mostrarEstado("resultado");
+  window.scrollTo(0, 0);
+  $("t-res").focus({ preventScroll: true });
+}
+
+function voltar() {
+  const lista = ativos();
+  const i = lista.findIndex((p) => p.id === atual);
+  if (i > 0) { irAoPasso(lista[i - 1].id); return; }
+  mostrarEstado("intro");   // no primeiro passo, "Voltar" leva à abertura
+  window.scrollTo(0, 0);
+}
+
+function renderPasso(erroInicial) {
+  const lista = ativos();
+  const i = lista.findIndex((p) => p.id === atual);
+  const p = lista[i];
+  const box = $("quiz");
+  box.replaceChildren();
+
+  const topo = el("div", "quiz-topo");
+  const vt = el("button", "voltar-topo"); vt.type = "button";
+  vt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  vt.append(document.createTextNode("Voltar"));
+  vt.addEventListener("click", voltar);
+  topo.append(vt, el("span", "", "Pergunta " + (i + 1) + " de " + lista.length));
+  box.append(topo);
+  const prog = el("div", "prog"); prog.setAttribute("role", "presentation");
+  const barra = el("i"); barra.style.width = (((i + 1) / lista.length) * 100) + "%";
+  prog.append(barra); box.append(prog);
+
+  const q = el("div", "pergunta");
+  const h = el("h2", "", p.titulo); h.id = "t-perg"; h.tabIndex = -1;
+  q.append(h);
+  const dica = typeof p.dica === "function" ? p.dica(resp) : p.dica;
+  if (dica) q.append(el("p", "dica", dica));
+
+  if (p.tipo === "escolha") {
+    const grade = el("div", "escolhas");
+    p.opcoes.forEach(([valor, rotulo, sub]) => {
+      const b = el("button", "escolha");
+      b.type = "button";
+      b.setAttribute("aria-pressed", resp[p.id] === valor ? "true" : "false");
+      const txt = el("span", "txt", rotulo);
+      if (sub) txt.append(el("small", "", sub));
+      b.append(txt);
+      b.addEventListener("click", () => { resp[p.id] = valor; avancar(); });
+      grade.append(b);
+    });
+    q.append(grade);
+  } else {
+    const form = el("form"); form.noValidate = true;
+    const lab = el("label", "", p.titulo); lab.htmlFor = "campo"; lab.style.cssText = "position:absolute;left:-9999px";
+    const inp = el("input"); inp.id = "campo"; inp.type = "text"; inp.inputMode = "numeric"; inp.autocomplete = "off";
+    inp.placeholder = p.placeholder || "";
+    if (typeof resp[p.id] === "number" && resp[p.id] > 0) inp.value = "R$ " + resp[p.id].toLocaleString("pt-BR");
+    inp.addEventListener("input", () => { const n = lerDinheiro(inp); inp.value = n ? "R$ " + n.toLocaleString("pt-BR") : ""; });
+    form.append(lab, inp);
+
+    if (p.zero || p.pular) {
+      const z = el("div", "chips");
+      if (p.zero) {
+        const bz = el("button", "chip", p.zero); bz.type = "button";
+        bz.addEventListener("click", () => { resp[p.id] = 0; avancar(); });
+        z.append(bz);
+      }
+      if (p.pular) {
+        const bp = el("button", "chip", p.pular); bp.type = "button";
+        bp.addEventListener("click", () => { resp[p.id] = "pular"; avancar(); });
+        z.append(bp);
+      }
+      form.append(z);
+    }
+
+    if (p.chips) {
+      const chips = el("div", "chips");
+      p.chips.forEach((pc) => {
+        const c = el("button", "chip", pc + "% do valor"); c.type = "button";
+        c.addEventListener("click", () => { const n = Math.round(resp.valor * pc / 100); inp.value = "R$ " + n.toLocaleString("pt-BR"); });
+        chips.append(c);
+      });
+      form.append(chips);
+    }
+
+    const erro = el("p", "erro"); erro.id = "erro-q"; erro.setAttribute("role", "alert");
+    if (erroInicial) erro.textContent = erroInicial;
+    form.append(erro);
+
+    const acoes = el("div", "quiz-acoes");
+    const ok = el("button", "btn largo", "Continuar"); ok.type = "submit";
+    acoes.append(ok); form.append(acoes);
+
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const n = lerDinheiro(inp);
+      if (!n) { erro.textContent = "Digite um valor para continuar."; return; }
+      if (p.id === "entrada") {
+        const minima = resp.valor * (1 - TAXAS.limiteFinanciamento);
+        if (n < minima) { erro.textContent = "Os bancos costumam financiar até 80%. A entrada mínima seria " + R(minima) + "."; return; }
+        if (n > resp.valor) { erro.textContent = "A entrada não pode ser maior que o valor do imóvel."; return; }
+      }
+      resp[p.id] = n;
+      inp.blur();
+      avancar();
+    });
+    q.append(form);
+  }
+  box.append(q);
+}
+
+function comecar() {
+  // a análise antiga sai de cena até haver um resultado novo
+  $("ana-vazio").hidden = false;
+  $("ana-cheio").hidden = true;
+  subAna = "itens";
+  mostrarEstado("quiz");
+  irAoPasso("valor");
+}
+$("comecar").addEventListener("click", comecar);
+$("verAnalise").addEventListener("click", () => irPara("analise"));
+$("anaComecar").addEventListener("click", () => { irPara("inicio"); if (estado !== "quiz") comecar(); });
+$("duvidasCta").addEventListener("click", () => { irPara("inicio"); if (estado === "intro") comecar(); });
+$("refazer").addEventListener("click", comecar);
+
+/* ---------- Editar um valor tocando nele ---------- */
+function atualizarResultado(k, tipo) {
+  const y = window.scrollY;
+  ultimo = calcular(resp);
+  mostrarResultado(ultimo);
+  window.scrollTo(0, y);
+  const alvo = k && document.querySelector('[data-foco="' + k + "-" + (tipo || "valor") + '"]');
+  if (alvo) alvo.focus({ preventScroll: true });
+}
+
+function editarValor(li, i) {
+  if (li.classList.contains("editando")) return;
+  const botao = li.querySelector(".valor-edit");
+  botao.hidden = true;
+  li.classList.add("editando");
+
+  const form = el("form", "edita"); form.noValidate = true;
+  const inp = el("input"); inp.type = "text"; inp.inputMode = "numeric"; inp.autocomplete = "off";
+  inp.setAttribute("aria-label", "Novo valor para " + i.n);
+  inp.placeholder = R(i.def);
+  inp.value = "R$ " + Math.round(i.v).toLocaleString("pt-BR");
+  inp.addEventListener("input", () => {
+    const d = inp.value.replace(/\D/g, "");
+    inp.value = d === "" ? "" : "R$ " + Number(d).toLocaleString("pt-BR");   // "R$ 0" vale zero; vazio volta à estimativa
+  });
+  const ok = el("button", "btn", "Salvar"); ok.type = "submit";
+  const cancelar = el("button", "link", "Cancelar"); cancelar.type = "button";
+  form.append(inp, ok, cancelar);
+  if (i.k in resp.ajustes) {
+    const est = el("button", "link", "Usar estimativa (" + R(i.def) + ")"); est.type = "button";
+    est.addEventListener("click", () => { delete resp.ajustes[i.k]; atualizarResultado(i.k); });
+    form.append(est);
+  }
+  li.querySelector(".item-top").after(form);
+  inp.focus(); inp.select();
+
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const d = inp.value.replace(/\D/g, "");
+    if (d === "") delete resp.ajustes[i.k]; else resp.ajustes[i.k] = Number(d);
+    inp.blur();
+    atualizarResultado(i.k);
+  });
+  cancelar.addEventListener("click", () => {
+    form.remove(); li.classList.remove("editando"); botao.hidden = false; botao.focus({ preventScroll: true });
+  });
+  inp.addEventListener("keydown", (ev) => { if (ev.key === "Escape") cancelar.click(); });
+}
+$("limparAj").addEventListener("click", () => { resp.ajustes = {}; resp.ligado = {}; resp.parcelas = {}; atualizarResultado(null); });
+
+mostrarEstado("intro");
+irPara((location.hash || "#inicio").slice(1), { semFoco: true });
+</script>
+</body>
+</html>
