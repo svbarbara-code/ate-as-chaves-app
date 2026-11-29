@@ -206,6 +206,10 @@
   /* Consórcio (2026-11-29): aviso abaixo das opções e selo do campo da taxa */
   .aviso-quiz { margin: 14px 0 0; padding: 12px 14px; border-left: 4px solid var(--texto); background: var(--cartao); }
   .grupo li .v.quebra { white-space: normal; text-align: right; max-width: 60%; }
+  .conta-armada { margin: 0 0 10px; font-size: 1.0625rem; }
+  .conta-linha { display: flex; justify-content: space-between; padding: 4px 18px; font-variant-numeric: tabular-nums; }
+  .conta-traco { border-top: 1.5px solid var(--texto, #1F2A2E); margin: 6px 0 8px; opacity: .6; }
+  .conta-igual { padding: 0 18px; font-weight: 600; }
   .campo-selo { margin: 10px 0 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   /* Leilão (proposta, 2026-11-29) */
   .avisos-leilao { border-left: 4px solid var(--linha); padding: 2px 0 2px 12px; margin: 0 0 12px; }
@@ -1227,6 +1231,9 @@ const vendaOnline = (a) => formaDe(a) === "online" || formaDe(a) === "direta";  
 const precoDe = (a) => (leilaoCaixa(a) && a.lance ? a.lance : a.valor) || 0;
 // Consórcio (2026-11-29): só no caminho direto. No leilão da Caixa a opção não aparece, e a conta ignora um "consorcio" antigo.
 const consorcioDe = (a) => a.fin === "consorcio" && !leilaoCaixa(a);
+// Pergunta "guardado": sugestão = entrada informada menos o FGTS (só com financiamento, quando a entrada foi perguntada).
+const guardadoSugerido = (a) => a.fin === "sim" && typeof a.entrada === "number"
+  ? Math.max(0, a.entrada - (a.fgts === "sim" && typeof a.fgtsval === "number" ? a.fgtsval : 0)) : 0;
 
 // ITBI no leilão público: base = lance. Textos: Clár.IA, textos/2026-11-29_leilao-v3.md, 6a, 6b e 6c (iguais na v6).
 // Nas outras formas de venda, a regra da compra comum (calcularITBI) com a frase do 6d (v6) no fim do ⓘ.
@@ -1529,15 +1536,12 @@ function calcular(a) {
   });
 
   if (financia) {
-    const seguroMes = financiado * (TAXAS.seguroMIPMes + TAXAS.seguroDFIMes);
+    // Seguros MIP e DFI saíram (pedido da Bárbara, 2026-11-29 18:18): são pagos na parcela, depois das chaves.
     grupos.push({
-      titulo: "Financiamento",
-      nota: "Os seguros MIP (morte e invalidez) e DFI (danos ao imóvel) vêm dentro da parcela. Eles não entram no dinheiro vivo e a calculadora não simula a parcela.",
+      titulo: "Custos do financiamento",   // nome escolhido pela Bárbara em 2026-11-29 (retorno de teste: "Financiamento" confundia)
       itens: [
         item("avaliacao", "Avaliação do imóvel", TAXAS.avaliacaoImovel, { fonte: "referencia", etapa: "banco", exp: comGRU(gru, "Tarifa que aparece nas simulações da Caixa.", "avaliacao") }),
-        item("tarifasBanco", "Tarifas do banco", financiado * TAXAS.tarifaBancoPct, { etapa: "banco", exp: "Exemplo: 1% do valor financiado (" + R(financiado) + ")." }),
-        { k: "seguros", n: "Seguros MIP e DFI", v: 0, fora: true, ligado: true, parcelas: 1, fonte: "referencia",
-          texto: "≈ " + brl2.format(seguroMes) + " por mês", exp: "Referência de simulação. Vem dentro da parcela." }
+        item("tarifasBanco", "Tarifas do banco", financiado * TAXAS.tarifaBancoPct, { etapa: "banco", exp: "Exemplo: 1% do valor financiado (" + R(financiado) + ")." })
       ]
     });
   }
@@ -2232,8 +2236,16 @@ const PASSOS = [
   { id: "multa", tipo: "escolha", quando: (a) => a.aluguel === "sim", titulo: "Vai pagar multa para sair do aluguel?",
     dica: "Nem sempre há multa. Por exemplo, se o contrato já passou do prazo mínimo ou termina perto da mudança.",
     opcoes: [["nao", "Não, sem multa"], ["sim", "Sim, vai ter multa"]] },
+  // Retorno de teste (2026-11-29): quem já tinha informado a entrada deixava em branco, achando que ela já contava.
+  // Decisão da Bárbara (cartão): o campo já vem preenchido com a entrada, sem o FGTS, e a pessoa ajusta.
   { id: "guardado", tipo: "dinheiro", titulo: "Quanto você já tem guardado para a compra?",
-    dica: "Sem contar o FGTS. É opcional: serve para mostrar quanto falta ou sobra.", placeholder: "R$ 50.000",
+    dica: (a) => guardadoSugerido(a) > 0
+      ? "Começamos com a conta da sua entrada, sem o FGTS. Troque o resultado pelo valor que você tem hoje. É opcional: serve para mostrar quanto falta ou sobra."
+      : "Conte tudo o que já juntou, sem o FGTS. É opcional: serve para mostrar quanto falta ou sobra.",
+    placeholder: "R$ 50.000", preenche: (a) => guardadoSugerido(a),
+    // Pedido da Bárbara (18:14): a entrada e o FGTS já preenchidos acima do campo, como uma conta; o campo é o resultado
+    conta: (a) => guardadoSugerido(a) > 0
+      ? [["Entrada", R(a.entrada)]].concat(a.fgts === "sim" && a.fgtsval > 0 ? [["− FGTS", R(a.fgtsval)]] : []) : null,
     zero: "Ainda não tenho nada guardado", pular: "Pular esta parte" },
   { id: "guardames", tipo: "dinheiro", quando: (a) => typeof a.guardado === "number", titulo: "Quanto consegue guardar por mês até a compra?",
     placeholder: "R$ 2.000", zero: "Não consigo guardar por mês" },
@@ -2423,6 +2435,13 @@ function renderPasso(erroInicial) {
       if (m2) { inp.value = inp.value.replace(/[^0-9.,]/g, ""); return; }   // a área não é reformatada enquanto a pessoa digita
       const n = lerDinheiro(inp); inp.value = n ? fmtCampo(n) : "";
     });
+    const conta = p.conta ? p.conta(resp) : null;
+    if (conta) {   // conta armada: linhas acima do campo, traço, e o campo como resultado ("= Guardado hoje")
+      const c = el("div", "conta-armada"); c.setAttribute("aria-hidden", "true");
+      conta.forEach(([n, v]) => { const l = el("div", "conta-linha"); l.append(el("span", "", n), el("span", "", v)); c.append(l); });
+      c.append(el("div", "conta-traco"), el("div", "conta-igual", "= Guardado hoje"));
+      form.append(c);
+    }
     form.append(lab, inp);
 
     if (p.zero || p.pular || p.outro) {
