@@ -746,7 +746,7 @@
    ============================================================ */
 const TAXAS = {
   itbiSP: { limite: 725808, parteSFH: 120968, aliqSFH: 0.005, aliq: 0.03 }, // painel
-  itbiGuarulhos: 0.03,                    // painel
+  itbiGuarulhos: 0.03,                    // GRU-IMP-001 (3,0% do valor do imóvel, Lei 8.425/2025, art. 10)
   itbiMediaExemplo: 0.025,                // exemplo (Rio, Belo Horizonte e outras cidades)
   cartorio: 0.02,                         // exemplo (painel: cerca de 2%)
   descontoFinanciado: 0.5,                // painel: -50% em primeira residência financiada
@@ -766,6 +766,9 @@ const TAXAS = {
   saidaAluguel: { pintura: [1500, 2500], reparos: [800, 2200] },
   mudanca: { frete: [800, 1600], montagem: [500, 1500], ligacoes: [300, 700] },
   casaNova: { itens: [2000, 4000], reparos: [1000, 3000] },
+  // Guarulhos (cidade "gru"): linhas aprovadas, cópia exportacoes/2026-11-29_depois-guarulhos-v2.csv
+  advogadoGRU: [0.010, 0.020],            // GRU-CAR-010: 1,0% a 2,0% do valor do imóvel (ESTIMATIVA)
+  freteGRU: [400, 1500],                  // GRU-MUD-001: R$ 400 a R$ 1.500 por mudança local (ESTIMATIVA)
   // Compra em leilão da Caixa (proposta, 2026-11-29; Chav.IA). Linhas liberadas pela Vitór.IA em
   // verificacao/2026-11-29_leilao-caixa-v2.md; números de pesquisa-oficial/2026-11-29_leilao-caixa-v2.csv
   // e pesquisa-mercado/2026-11-29_leilao-caixa.csv. Todas aguardam o sim da Bárbara (planilha com 0 linhas).
@@ -778,6 +781,22 @@ const TAXAS = {
     // venda online, conforme o anúncio). O valor é a resposta da pessoa; o app não cria número · aguarda o sim da Bárbara (planilha com 0 linhas)
   }
 };
+
+/* Textos de Guarulhos (só cidade "gru"): Clár.IA, textos/2026-11-29_guarulhos-v2.md e
+   textos/2026-11-29_assessoria-juridica.md, copiados sem mudar. Cada um com o id da linha. */
+const TEXTOS_GRU = {
+  itbi: "Em Guarulhos, o ITBI é de 3,0% do valor do imóvel. A conta usa o valor que você declara na compra. Se ele for menor que o valor venal (o valor que a prefeitura usa para o imóvel), a prefeitura pode usar o venal. É um valor oficial, da lei da prefeitura de Guarulhos (Lei nº 8.425, de 15 de dezembro de 2025, art. 10). A lei não traz desconto para primeiro imóvel.",   // GRU-IMP-001, blocos 4 e 5
+  escritura: "A escritura é o documento feito no cartório de notas que formaliza a compra. Num imóvel financiado, o contrato do banco pode fazer o papel da escritura. O valor sai de uma tabela oficial e depende da faixa de valor do imóvel. Em Guarulhos, vai de R$ 352,36 a R$ 64.802,03. Na escritura de imóvel com FGTS ou de interesse social, a tabela traz um valor fixo de R$ 428,04. O ISS (imposto municipal sobre o serviço) não está somado aqui.",   // GRU-CAR-001, blocos 2 e 4 (só texto: a conta segue o exemplo)
+  advogado: "Um advogado confere os documentos do imóvel e do vendedor, e lê o contrato antes de você assinar. É opcional: você decide se quer contratar. Se contratar, o valor sai do seu bolso, na fase do contrato. Ele não entra no financiamento. Isso é uma estimativa. Para você se planejar, o app considera de 1,0% a 2,0% do valor do imóvel. O preço de verdade é combinado direto com o advogado.",   // GRU-CAR-010, blocos 2, 3 e 4
+  avaliacao: "No Banco do Brasil, sem FGTS, a avaliação custa R$ 1.311,84. Cada banco cobra um valor próprio. No Banco do Brasil, nas linhas de financiamento com recursos do FGTS (o Fundo de Garantia), a avaliação é de 1,5% do valor financiado. A tabela lista essas linhas como FGTS, PMCMV, Pró-Cotista e Classe Média, que são nomes de linhas de crédito do banco. Valor financiado é o quanto o banco empresta, não o preço do imóvel.",   // GRU-FIN-001 e GRU-FIN-009, bloco 4 de cada (só texto: o quiz não pergunta o banco)
+  multa: "A regra vem da Lei do Inquilinato (a lei dos aluguéis), art. 4º. O valor não vem de tabela: cada contrato tem o seu. A lei também dispensa a multa quando a saída é por transferência de trabalho feita pelo empregador, com aviso de 30 dias.",   // GRU-ALU-001, bloco 5 (só texto)
+  dobrado: "Isso é uma estimativa, e depende do seu aluguel e da data das chaves. No contrato por prazo indeterminado (sem data para acabar), a lei pede aviso por escrito com pelo menos trinta dias. Sem o aviso, o dono pode cobrar um mês de aluguel e encargos.",   // GRU-ALU-002, bloco 4 (só texto)
+  pintura: "Isso varia. Em Guarulhos, a pintura gel fica entre R$ 6 e R$ 21 por m² (metro quadrado de parede). Outros reparos não entram nesta faixa.",   // GRU-ALU-003, bloco 4 (só texto: o quiz não pergunta os m²)
+  frete: "Isso varia. Para uma mudança local, fica entre R$ 400 e R$ 1.500. Mudanças simples, em caminhão pequeno e sem ajudantes, ficam perto do menor valor. É uma estimativa de mercado, de uma plataforma de serviços (GetNinjas). A faixa é nacional. A página não tem data; foi consultada em 29 de novembro de 2026.",   // GRU-MUD-001, blocos 4 e 5
+  montagem: "Isso varia. Em Guarulhos, fica entre R$ 54 e R$ 170 por móvel. Uma cadeira fica perto do menor valor, e um armário, perto do maior. O total depende de quantos móveis você tem.",   // GRU-MUD-002, bloco 4 (só texto: o quiz não pergunta quantos móveis)
+  reparosCasa: "Isso varia. Em Guarulhos, fica entre R$ 42 e R$ 190 por serviço. Instalar uma TV fica perto do menor valor; instalar uma fechadura biométrica, perto do maior. O total depende de quantos reparos você precisa."   // GRU-LAR-002, bloco 4 (só texto: o quiz não pergunta quantos reparos)
+};
+const comGRU = (gru, base, k) => gru ? base + " " + TEXTOS_GRU[k] : base;   // Guarulhos: o texto da linha vem depois do texto de exemplo
 
 const $ = (id) => document.getElementById(id);
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
@@ -948,7 +967,7 @@ function calcularITBI(cidade, preco, financiado) {
     }
     return { valor: preco * t.aliq, fonte: "regra", exp: "3% do valor do imóvel. Fonte: Prefeitura de São Paulo, valores de 01/01/2026." };
   }
-  if (cidade === "gru") return { valor: preco * TAXAS.itbiGuarulhos, fonte: "regra", exp: "3% do valor do imóvel. Fonte: Lei de Guarulhos 8.425/2025." };
+  if (cidade === "gru") return { valor: preco * TAXAS.itbiGuarulhos, fonte: "regra", exp: TEXTOS_GRU.itbi };   // GRU-IMP-001
   return { valor: preco * TAXAS.itbiMediaExemplo, fonte: "estimativa", exp: "Taxa média de exemplo (2,5%). A regra da sua cidade pode ser outra." };
 }
 
@@ -986,6 +1005,7 @@ function calcular(a) {
   const financia = a.fin === "sim";
   const consorcio = consorcioDe(a);   // nunca junto com o leilão (as duas trilhas não aparecem ao mesmo tempo)
   const aluguel = a.aluguel === "sim";
+  const gru = cidade === "gru";   // linhas aprovadas de Guarulhos (TAXAS.*GRU e TEXTOS_GRU)
 
   if (!preco) return { erro: "Informe o valor do imóvel.", passo: "valor" };
 
@@ -1115,16 +1135,19 @@ function calcular(a) {
     titulo: "Cartório",
     itens: [
       item("cartorio", "Escritura e registro de imóveis", preco * TAXAS.cartorio * fatorCart, { etapa: "registro",
-        exp: financia ? "Cerca de 1% do valor: 2% com desconto de 50% para primeira residência financiada. Exemplo."
+        exp: comGRU(gru, financia ? "Cerca de 1% do valor: 2% com desconto de 50% para primeira residência financiada. Exemplo."
           : consorcio ? "Cerca de 2% do valor. Exemplo. O desconto de 50% da primeira residência é para compra financiada pelo SFH (Sistema Financeiro da Habitação), por isso não entra na conta do consórcio."   // Clár.IA 2i · decisão 13
-          : "Cerca de 2% do valor. Exemplo." }),
+          : "Cerca de 2% do valor. Exemplo.", "escritura") }),
       item("certidoes", "Certidões", TAXAS.certidoes, { etapa: "docs", exp: "Exemplo. Certidões do imóvel e dos vendedores, pedidas antes de assinar." })
     ]
   });
 
   grupos.push({
     titulo: "Advogado",
-    itens: [item("advogado", "Advogado (assessoria na compra)", preco * TAXAS.advogadoPct,
+    itens: [gru
+      ? faixa("advogado", "Advogado (assessoria na compra)", TAXAS.advogadoGRU.map((p) => preco * p),   // GRU-CAR-010
+        { opcional: true, parcelavel: true, etapa: "docs", exp: TEXTOS_GRU.advogado })
+      : item("advogado", "Advogado (assessoria na compra)", preco * TAXAS.advogadoPct,
       { opcional: true, parcelavel: true, etapa: "docs", exp: "Opcional. Exemplo: 1% do valor do imóvel. Confere documentos e contrato antes de você assinar." })]
   });
 
@@ -1134,7 +1157,7 @@ function calcular(a) {
       titulo: "Financiamento",
       nota: "Os seguros MIP (morte e invalidez) e DFI (danos ao imóvel) vêm dentro da parcela. Eles não entram no dinheiro vivo e a calculadora não simula a parcela.",
       itens: [
-        item("avaliacao", "Avaliação do imóvel", TAXAS.avaliacaoImovel, { fonte: "referencia", etapa: "banco", exp: "Tarifa que aparece nas simulações da Caixa." }),
+        item("avaliacao", "Avaliação do imóvel", TAXAS.avaliacaoImovel, { fonte: "referencia", etapa: "banco", exp: comGRU(gru, "Tarifa que aparece nas simulações da Caixa.", "avaliacao") }),
         item("tarifasBanco", "Tarifas do banco", financiado * TAXAS.tarifaBancoPct, { etapa: "banco", exp: "Exemplo: 1% do valor financiado (" + R(financiado) + ")." }),
         { k: "seguros", n: "Seguros MIP e DFI", v: 0, fora: true, ligado: true, parcelas: 1, fonte: "referencia",
           texto: "≈ " + brl2.format(seguroMes) + " por mês", exp: "Referência de simulação. Vem dentro da parcela." }
@@ -1188,11 +1211,11 @@ function calcular(a) {
       titulo: "Saída do aluguel",
       itens: [
         item("multa", "Multa rescisória", alug * TAXAS.multaAlugueis, { opcional: true, ligadoPadrao: a.multa === "sim", fonte: "resposta", etapa: "mudanca",
-          exp: "Estimativa de " + TAXAS.multaAlugueis + " meses do que você paga (" + R(alug) + "), um valor comum. Pela lei, a multa é proporcional ao tempo que falta no contrato. Confirme no seu contrato." }),
+          exp: comGRU(gru, "Estimativa de " + TAXAS.multaAlugueis + " meses do que você paga (" + R(alug) + "), um valor comum. Pela lei, a multa é proporcional ao tempo que falta no contrato. Confirme no seu contrato.", "multa") }),
         item("dobrado", "Aluguel dobrado na mudança", alug, { opcional: true, fonte: "resposta", etapa: "mudanca",
-          exp: "Um mês de aluguel e condomínio (" + R(alug) + ") do imóvel antigo, enquanto você já tem o novo." }),
+          exp: comGRU(gru, "Um mês de aluguel e condomínio (" + R(alug) + ") do imóvel antigo, enquanto você já tem o novo.", "dobrado") }),
         faixa("pintura", "Pintura para devolver o imóvel", s.pintura, { opcional: true, parcelavel: true, etapa: "mudanca",
-          exp: "Exemplo. Muitos contratos pedem a devolução com a pintura nova." }),
+          exp: comGRU(gru, "Exemplo. Muitos contratos pedem a devolução com a pintura nova.", "pintura") }),
         faixa("reparosEntrega", "Reparos de entrega", s.reparos, { opcional: true, parcelavel: true, etapa: "mudanca", exp: "Exemplo." })
       ]
     });
@@ -1202,8 +1225,9 @@ function calcular(a) {
   grupos.push({
     titulo: "Mudança",
     itens: [
-      faixa("frete", "Frete", m.frete, { opcional: true, parcelavel: true, etapa: "mudanca", exp: "Exemplo. Peça dois ou três orçamentos." }),
-      faixa("montagem", "Montagem de móveis", m.montagem, { opcional: true, parcelavel: true, etapa: "mudanca", exp: "Exemplo." }),
+      faixa("frete", "Frete", gru ? TAXAS.freteGRU : m.frete, { opcional: true, parcelavel: true, etapa: "mudanca",   // GRU-MUD-001 em Guarulhos
+        exp: gru ? TEXTOS_GRU.frete : "Exemplo. Peça dois ou três orçamentos." }),
+      faixa("montagem", "Montagem de móveis", m.montagem, { opcional: true, parcelavel: true, etapa: "mudanca", exp: comGRU(gru, "Exemplo.", "montagem") }),
       faixa("ligacoes", "Ligações de internet, luz e gás", m.ligacoes, { opcional: true, etapa: "mudanca", exp: "Exemplo." })
     ]
   });
@@ -1214,7 +1238,7 @@ function calcular(a) {
     itens: [
       faixa("itensCasa", "Itens básicos de casa", c.itens, { opcional: true, parcelavel: true, etapa: "lar", exp: "Exemplo." }),
       faixa("reparosCasa", leilao ? "Reparos" : "Pequenos reparos", c.reparos, { opcional: true, parcelavel: true, etapa: "lar",   // valor: exemplo de hoje (GRU-LEI-103 fora)
-        exp: leilao ? "No leilão, o imóvel é vendido no estado em que se encontra: do jeito que está, sem conserto antes da venda. Por isso os reparos podem ser maiores que num imóvel comum. O valor aqui é só um exemplo. Toque nele para trocar pelo seu orçamento." : "Exemplo." })
+        exp: comGRU(gru, leilao ? "No leilão, o imóvel é vendido no estado em que se encontra: do jeito que está, sem conserto antes da venda. Por isso os reparos podem ser maiores que num imóvel comum. O valor aqui é só um exemplo. Toque nele para trocar pelo seu orçamento." : "Exemplo.", "reparosCasa") })
     ]
   });
 
