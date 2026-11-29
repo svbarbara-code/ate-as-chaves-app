@@ -170,6 +170,7 @@
   .vezes-valor { font-size: 1rem; opacity: .85; }
   .grupo li.desligado .item-top { opacity: .5; }
   .grupo li.desligado .item-top .v { text-decoration: line-through; }
+  .grupo li.desligado .item-top .v.v-texto { text-decoration: none; }
   .faixa-vivo { display: block; margin: -2px 0 8px; font-weight: 600; }
   .poupanca { border: 1.5px solid var(--texto); border-radius: 10px; padding: 16px 18px 4px; margin: 0 0 22px; }
   .poupanca::after { content: ""; display: block; clear: both; }
@@ -572,7 +573,7 @@
       </details>
       <details>
         <summary>Funciona para a minha cidade?</summary>
-        <p>Para Guarulhos, São Paulo, Rio de Janeiro e Belo Horizonte, a conta usa uma regra por cidade. Para as outras, usa uma taxa média e avisa que é estimativa. O Até as Chaves não serve para terrenos nem imóveis comerciais.</p>
+        <p>Com financiamento ou à vista, o ITBI (o imposto que a prefeitura cobra na compra) segue a regra da cidade em Guarulhos e em São Paulo. No Rio de Janeiro, em Belo Horizonte e nas outras cidades, o app usa uma taxa média de exemplo e avisa que é estimativa. Em Guarulhos, alguns itens já usam faixas aprovadas na nossa tabela de custos, como o advogado e o frete. O ⓘ de cada item diz de onde vem o valor. O Até as Chaves não serve para terrenos nem imóveis comerciais.</p> <!-- texto B v4 · textos/2026-11-29_prioridade-1-testes-v4.md (Clár.IA) -->
       </details>
 
       <!-- Comprar em leilão (proposta, 2026-11-29): texto 14 da Clár.IA, textos/2026-11-29_leilao-v2.md. Sem número, de propósito.
@@ -982,6 +983,7 @@ function calcularITBIConsorcio(cidade, preco) {
 }
 
 const NOMES_CIDADE = { sp: "São Paulo", gru: "Guarulhos", rj: "Rio de Janeiro", bh: "Belo Horizonte", outra: "outra cidade" };
+const NA_CIDADE = { sp: "em São Paulo", gru: "em Guarulhos", rj: "no Rio de Janeiro", bh: "em Belo Horizonte", outra: "em outra cidade" }; // texto C · textos/2026-11-29_prioridade-1-testes.md (Clár.IA)
 const FONTES = { regra: "Regra da cidade", referencia: "Referência", resposta: "Sua resposta", estimativa: "Estimativa", ajustado: "Ajustado por você", conferir: "A conferir" };   // "A conferir": itens do leilão sem valor (proposta)
 const ETAPAS = [
   ["docs", "Documentos e advogado", "Antes de assinar"],
@@ -1056,7 +1058,7 @@ function calcular(a) {
       fonte: ajustado ? "ajustado" : (o.fonte || "estimativa"),
       exp: ajustado ? "Valor ajustado por você. A estimativa era " + R(def) + "." : (o.exp || ""),
       faixa: ajustado ? null : (o.faixa || null),
-      etapa: o.etapa, opcional: !!o.opcional, ligado,
+      etapa: o.etapa, opcional: !!o.opcional, ligado, textoDesligado: o.textoDesligado || null,
       parcelavel: !!o.parcelavel, parcelas: o.parcelavel && ligado ? (parc[k] || 1) : 1,
       editavel: o.editavel !== false
     };
@@ -1073,7 +1075,7 @@ function calcular(a) {
     itensV.push({ k: "pagoCarta", n: "Parte paga pela carta", v: 0, fora: true, ligado: true, parcelas: 1, fonte: "resposta",
       texto: R(cons.pagoCarta), exp: "A parte do preço que a carta de crédito paga ao vendedor. Ela não sai do seu bolso, por isso fica fora da soma." });   // Clár.IA v3, 3a
     const notasV = [];
-    if (novo) notasV.push("Imóvel novo na planta: parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira.");
+    if (novo) notasV.push("Se o imóvel for na planta, parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira.");   // texto A · textos/2026-11-29_prioridade-1-testes.md (Clár.IA)
     // Carta maior que o preço: Clár.IA v3, 5b (versão com os 10%, escolha da Cecíl.IA). A conta não usa a sobra.
     if (cons.disponivel > preco) notasV.push("A carta é maior que o preço. Pelas regras do Banco Central, a sobra pode pagar o ITBI (o imposto da prefeitura sobre a compra), o cartório e as tarifas, até 10% da carta, se você quiser. Isso vale para grupos formados a partir de 1º de julho de 2024: confirme no seu contrato. Esta conta não usa a sobra.");
     grupos.push({ titulo: "Ao vendedor", vendedor: true,
@@ -1082,7 +1084,7 @@ function calcular(a) {
   } else
   grupos.push({
     titulo: financia ? "Entrada" : "Ao vendedor", vendedor: true,
-    nota: novo ? "Imóvel novo na planta: parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira." : "",
+    nota: novo && financia ? "Se o imóvel for na planta, parte da entrada pode ser paga em parcelas durante a obra. Aqui mostramos a entrada inteira." : "", // texto A · textos/2026-11-29_prioridade-1-testes.md (Clár.IA)
     itens: [item("entrada", financia ? "Entrada" : "Valor do imóvel (à vista)", entrada,
       { fonte: "resposta", etapa: "contrato", editavel: false, exp: financia ? "O valor de entrada que você informou. Com financiamento, a entrada vai para o banco, que paga o vendedor junto com o valor financiado." : "O valor do imóvel, pago de uma vez." })]
   });
@@ -1211,6 +1213,7 @@ function calcular(a) {
       titulo: "Saída do aluguel",
       itens: [
         item("multa", "Multa rescisória", alug * TAXAS.multaAlugueis, { opcional: true, ligadoPadrao: a.multa === "sim", fonte: "resposta", etapa: "mudanca",
+          textoDesligado: "Sem multa", // texto D · textos/2026-11-29_prioridade-1-testes.md (Clár.IA)
           exp: comGRU(gru, "Estimativa de " + TAXAS.multaAlugueis + " meses do que você paga (" + R(alug) + "), um valor comum. Pela lei, a multa é proporcional ao tempo que falta no contrato. Confirme no seu contrato.", "multa") }),
         item("dobrado", "Aluguel dobrado na mudança", alug, { opcional: true, fonte: "resposta", etapa: "mudanca",
           exp: comGRU(gru, "Um mês de aluguel e condomínio (" + R(alug) + ") do imóvel antigo, enquanto você já tem o novo.", "dobrado") }),
@@ -1402,7 +1405,7 @@ function mostrarResultado(r) {
 
   // O resumo do Início cabe em uma tela; o detalhe fica na aba Análise
   box.append(el("p", "contexto",
-    "Imóvel " + (r.novo ? "novo" : "usado") + " de " + R(r.preco) + " em " + NOMES_CIDADE[r.cidade] + ", " +
+    "Imóvel " + (r.novo ? "novo" : "usado") + " de " + R(r.preco) + " " + NA_CIDADE[r.cidade] + ", " +
     (r.financia ? "com financiamento." : r.consorcio ? "com consórcio." : "pago à vista.")));
   // Cota ainda não contemplada: Clár.IA, textos/2026-11-29_consorcio-v2.md, 5a na versão DEPENDE (decisões 2 e 7)
   if (r.consorcio && !r.cons.contemplada) box.append(el("p", "rodape-res", "Esta conta começa na contemplação. A data não depende de você."));
@@ -1617,6 +1620,8 @@ function itemNaTela(i) {
     b.append(lap);
     b.addEventListener("click", () => editarValor(li, i));
     topo.append(b);
+  } else if (!i.ligado && i.textoDesligado) {
+    topo.append(el("span", "v v-texto", i.textoDesligado)); // texto D: no lugar do valor riscado
   } else {
     topo.append(el("span", "v", R(i.v)));
   }
