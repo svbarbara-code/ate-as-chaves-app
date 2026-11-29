@@ -237,7 +237,7 @@
   #nl-badge-frame { bottom: calc(var(--barra) + 1px + env(safe-area-inset-bottom, 0px)) !important; }
   body.digitando #nl-badge-frame { bottom: env(safe-area-inset-bottom, 0px) !important; }
   /* Com o selo no ar, mais espaço no fim da página (altura do quadro do selo, 64 px, + folga),
-     para o aviso do rodapé terminar acima do selo. Só quando o selo existe (:has). Pedido da Bárbara, 2026-11-28. */
+     para o aviso do rodapé terminar acima do selo. Só quando o selo existe (:has). Pedido da Bárbara, 2026-11-29. */
   body:has(#nl-badge-frame) { padding-bottom: calc(var(--barra) + 72px + env(safe-area-inset-bottom)); }
   nav.abas ul { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; grid-template-columns: repeat(4, 1fr); }
   nav.abas button {
@@ -603,8 +603,9 @@
         <p class="fonte-lida" id="juros-publica" hidden>O Banco Central publica os dados de cada mês depois que ele termina. Até sair o mês novo, aparece o mês de antes.</p><!-- texto 7 -->
         <div id="juros-lista" aria-live="polite"></div>
         <p>Nem todo banco aparece em todos os blocos. Fica de fora o banco que não fez contrato naquele tipo de financiamento no mês, ou que não mandou os dados a tempo ao Banco Central. Também deixamos de fora as linhas que vêm com taxa zerada, porque o Banco Central não explica o que elas querem dizer. Se o seu banco não está na lista, isso não quer dizer que ele não ofereça financiamento.</p><!-- texto 6 -->
-        <p class="fonte-lida">Fonte: Banco Central do Brasil. <!-- texto 9 -->
-          <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito" target="_blank" rel="noopener">Ver os dados no Banco Central</a></p>
+        <p class="fonte-lida">Fonte: Banco Central do Brasil, conjunto de dados <!-- texto 9 · textos/2026-11-29_juros-v3.md (Clár.IA; Revisora: OK PARA MOSTRAR, revisoes/2026-11-29_juros-encargos-e-odbl.md). Aviso que a licença ODbL pede (seção 4.3); nome da licença só como nome próprio (decisão da Bárbara, 2026-11-29). -->
+          <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito" target="_blank" rel="noopener">Taxas de juros de operações de crédito por instituição financeira &ndash; Médias dos últimos 5 dias</a>. Aqui aparecem as médias mensais desse conjunto. Os dados são abertos e seguem a licença
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a>.</p>
       </details>
 
       <div class="cta-card">
