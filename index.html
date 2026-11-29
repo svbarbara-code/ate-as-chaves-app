@@ -196,6 +196,10 @@
   .regras-fgts summary { font-weight: 700; }
   .regras-fgts ul { padding-left: 20px; margin: 0 0 10px; }
   .regras-fgts li { margin-bottom: 8px; }
+  .regras-fgts ol.perguntas-construtora { padding-left: 22px; margin: 0 0 10px; }   /* O que perguntar à construtora (2026-11-29) */
+  .grupo .exemplo-planta { margin: 10px 0 0; font-size: 1rem; }   /* "Ver um exemplo" do grupo da compra na planta */
+  .grupo .exemplo-planta summary { font-weight: 600; cursor: pointer; }
+  .grupo .exemplo-planta p { margin: 8px 0 0; }
   .regras-fgts .fonte-lida { font-size: 1rem; opacity: .85; }
   .regras-fgts a { color: var(--texto); font-weight: 600; }
   .rodape-res { font-size: 1rem; }
@@ -242,14 +246,6 @@
     padding-bottom: env(safe-area-inset-bottom);
   }
   body.digitando nav.abas { display: none; }
-  /* Selo "Powered by Netlify" (o Netlify injeta no plano gratuito, fixo embaixo à direita).
-     Pedido da Bárbara, 2026-11-28 (opção 2 de app/2026-11-28_selo-netlify-proposta.md):
-     subir o selo para logo acima da barra de abas, no mesmo canto. Não esconde nada. */
-  #nl-badge-frame { bottom: calc(var(--barra) + 1px + env(safe-area-inset-bottom, 0px)) !important; }
-  body.digitando #nl-badge-frame { bottom: env(safe-area-inset-bottom, 0px) !important; }
-  /* Com o selo no ar, mais espaço no fim da página (altura do quadro do selo, 64 px, + folga),
-     para o aviso do rodapé terminar acima do selo. Só quando o selo existe (:has). Pedido da Bárbara, 2026-11-29. */
-  body:has(#nl-badge-frame) { padding-bottom: calc(var(--barra) + 72px + env(safe-area-inset-bottom)); }
   nav.abas ul { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; grid-template-columns: repeat(4, 1fr); }
   nav.abas button {
     width: 100%; height: var(--barra); border: 0; background: transparent; color: var(--texto);
@@ -603,6 +599,25 @@
         <p class="fonte-lida">Isto é um resumo para você se planejar, não aconselhamento jurídico. Na dúvida sobre um edital, quem responde é um advogado.</p>
       </details>
 
+      <!-- Compra na planta (2026-11-29): Clár.IA, textos/2026-11-29_perguntar-construtora-v3.md (APROVADO, com 20% e 30% na tela).
+           Ids por trás das perguntas (não vão para a tela): 1 BHZ-VEN-001 · 2 BHZ-VEN-009 e 001 (inciso V) · 3 BHZ-VEN-009 ·
+           4 BHZ-VEN-009 · 5 BHZ-VEN-008 e 001 (inciso VII) · 6 BHZ-VEN-002 (SAC) e 006 (Price) · 7 BHZ-VEN-002, 006 e 001 (inciso IV) ·
+           fecho BHZ-VEN-007. -->
+      <details class="regras-fgts" id="perguntar-construtora">
+        <summary>O que perguntar à construtora</summary>
+        <p>Na planta, você compra o apartamento antes de ele ficar pronto. Durante a obra, você paga à construtora uma entrada e parcelas. Nas chaves, o banco paga a parte que ele financia. Estas perguntas ajudam a ver o custo até as chaves antes de assinar.</p>
+        <ol class="perguntas-construtora">
+          <li><strong>Posso ver o quadro-resumo antes de assinar?</strong><br>O quadro-resumo é o resumo que abre o contrato, e a lei manda que ele mostre a entrada, o valor e a data de cada parcela, o índice de correção e os juros, se houver.</li>
+          <li><strong>Qual índice corrige as parcelas e o saldo?</strong><br>O contrato diz qual. Corrigir é atualizar o valor pelo índice: se o índice sobe, a parcela sobe. Na planta, costuma ser o INCC (um índice que mede quanto sobe o custo de construir).</li>
+          <li><strong>De quanto em quanto tempo as parcelas são corrigidas?</strong><br>A lei liga isso ao prazo: em contrato de 36 meses ou mais, aceita correção todo mês; em contrato de menos de 36 meses, prevê correção uma vez por ano, contada da assinatura.</li>
+          <li><strong>O saldo que fica para o banco também é corrigido até as chaves?</strong><br>Se for, a correção desse saldo aparece nas chaves. Ela sai do seu bolso se o banco não cobrir.</li>
+          <li><strong>O contrato cobra juros antes das chaves? Se cobra, qual é a taxa?</strong><br>Esses juros, chamados de "juros no pé", vêm além da correção, só existem se estiverem no contrato, e o quadro-resumo tem de mostrar a taxa.</li>
+          <li><strong>Quanto eu pago à construtora até as chaves, somando entrada e parcelas?</strong><br>A Caixa financia até 80% do valor que o banco avaliar no SAC (parcelas do banco que começam maiores e vão caindo) e até 70% na Price (parcelas iguais). É o limite que aparece na página da Caixa atualizada em outubro de 2026. Então, na Caixa, você paga pelo menos 20% no SAC ou pelo menos 30% na Price antes do banco. Na compra na planta e em outros bancos, o limite pode ser outro. O banco diz qual vale para você.</li>
+          <li><strong>Tem alguma parcela para pagar nas chaves? De quanto?</strong><br>O mínimo antes do banco sai do seu bolso na entrada e nas parcelas da obra. A parte que elas não cobrem, se houver, fica para uma parcela nas chaves, também do seu bolso. O quadro-resumo mostra o valor e a data de cada uma.</li>
+        </ol>
+        <p class="fonte-lida">O INCC muda todo mês, e ninguém sabe o dos próximos meses. Por isso o app mostra o efeito dele como estimativa. As respostas que valem são as do seu contrato. Este texto não é aconselhamento jurídico nem financeiro.</p>
+      </details>
+
       <details class="regras-fgts">
         <summary>Regras do FGTS para comprar o imóvel</summary>
         <p>Para usar o FGTS na compra, em geral é preciso:</p>
@@ -652,13 +667,13 @@
         <!-- texto 2, sem a frase "Os seguros do imóvel não entram aqui" (pedido da Cecíl.IA: só cobre o DFI e não foi confirmada) -->
         <p>O Banco Central chama esse número de custo efetivo médio que o banco praticou (juros e encargos). Segundo ele, são os juros dos contratos mais os encargos, que são impostos e outros custos da operação de crédito. O Banco Central junta os contratos que cada banco fez no mês e calcula a média.</p>
         <p>É a média do que o banco praticou no mês, não uma oferta. A sua taxa pode ser outra. Ela depende da entrada, do prazo, das garantias e do seu histórico de crédito.</p><!-- texto 3 -->
-        <p>Nos financiamentos pós-fixados, o número mostra só a parte fixa dos juros. A TR ou o IPCA vêm por cima. Por isso, uma taxa pós-fixada não se compara direto com uma prefixada.</p><!-- texto 4 (só no topo; cada bloco pós-fixado já diz isso na linha de explicação) -->
+        <p>Nos financiamentos pós-fixados, o número não inclui a TR nem o IPCA. Eles vêm por cima. Por isso, uma taxa pós-fixada não se compara direto com uma prefixada.</p><!-- texto 4 v5 · textos/2026-11-29_juros-v5.md (Clár.IA, aprovado em 2026-11-29) (só no topo; cada bloco pós-fixado já diz isso na linha de explicação) -->
         <ul class="termos"><!-- texto 5 · termos -->
           <li><strong>Taxas reguladas (SFH):</strong> contratos dentro do SFH (Sistema Financeiro da Habitação), o sistema de financiamento da casa própria que segue regras do governo, e contratos ligados a programas ou fundos do governo.</li>
           <li><strong>Taxas de mercado:</strong> os outros financiamentos de imóvel, inclusive os do SFI (Sistema de Financiamento Imobiliário), que fica fora do SFH.</li>
           <li><strong>Prefixado:</strong> a taxa é fixa desde a assinatura do contrato.</li>
-          <li><strong>Pós-fixado com TR:</strong> a taxa tem uma parte fixa e uma parte que acompanha um índice, a TR (Taxa Referencial). O número aqui mostra só a parte fixa.</li>
-          <li><strong>Pós-fixado com IPCA:</strong> a taxa tem uma parte fixa e uma parte que acompanha o IPCA, a inflação oficial. O número aqui mostra só a parte fixa.</li>
+          <li><strong>Pós-fixado com TR:</strong> a taxa tem uma parte fixa e uma parte que acompanha um índice, a TR (Taxa Referencial). O número aqui não inclui a TR, que vem por cima.</li><!-- texto 5 v5 · textos/2026-11-29_juros-v5.md -->
+          <li><strong>Pós-fixado com IPCA:</strong> a taxa tem uma parte fixa e uma parte que acompanha o IPCA, a inflação oficial. O número aqui não inclui o IPCA, que vem por cima.</li><!-- texto 5 v5 · textos/2026-11-29_juros-v5.md -->
         </ul>
         <p class="juros-mes" id="juros-mes" hidden></p>
         <p class="fonte-lida" id="juros-publica" hidden>O Banco Central publica os dados de cada mês depois que ele termina. Até sair o mês novo, aparece o mês de antes.</p><!-- texto 7 -->
@@ -770,6 +785,14 @@ const TAXAS = {
   // Guarulhos (cidade "gru"): linhas aprovadas, cópia exportacoes/2026-11-29_depois-guarulhos-v2.csv
   advogadoGRU: [0.010, 0.020],            // GRU-CAR-010: 1,0% a 2,0% do valor do imóvel (ESTIMATIVA)
   freteGRU: [400, 1500],                  // GRU-MUD-001: R$ 400 a R$ 1.500 por mudança local (ESTIMATIVA)
+  // Belo Horizonte, compra na planta (2026-11-29): linhas gravadas, pesquisa-mercado/2026-11-29_bh-na-planta-v7.csv.
+  bhPlanta: {
+    incc12m: 0.0677,      // BHZ-VEN-007 (ESTIMATIVA, válida até 2026-12-25): FGV, INCC-M de novembro de 2026, 6,77% em 12 meses (na planilha 6,8%, 1 casa; a observação da linha diz que as contas do Caso 2 usam 6,77%, e o aviso aprovado da Clár.IA cita 6,77%). Muda todo mês.
+    mensalDesde: 36,      // BHZ-VEN-009 (regra, sem valor): correção mensal só em contrato de 36 meses ou mais (Lei 10.931/2004, art. 46); abaixo disso, uma vez por ano, contada da assinatura (Lei 10.192/2001, art. 2º)
+    cotaSAC: 20,          // BHZ-VEN-002 (ESTIMATIVA): pelo menos 20% antes do banco no SAC (Caixa). Só texto: a conta usa o limite de 80% que o app já usa
+    cotaPrice: 30         // BHZ-VEN-006 (ESTIMATIVA): pelo menos 30% antes do banco na Price (Caixa). Só texto
+    // BHZ-VEN-001 e BHZ-VEN-008: linhas de regra, "depende do contrato": aparecem como explicação, sem somar (decisão da Bárbara)
+  },
   // Compra em leilão da Caixa (proposta, 2026-11-29; Chav.IA). Linhas liberadas pela Vitór.IA em
   // verificacao/2026-11-29_leilao-caixa-v2.md; números de pesquisa-oficial/2026-11-29_leilao-caixa-v2.csv
   // e pesquisa-mercado/2026-11-29_leilao-caixa.csv. Todas aguardam o sim da Bárbara (planilha com 0 linhas).
@@ -798,6 +821,47 @@ const TEXTOS_GRU = {
   reparosCasa: "Isso varia. Em Guarulhos, fica entre R$ 42 e R$ 190 por serviço. Instalar uma TV fica perto do menor valor; instalar uma fechadura biométrica, perto do maior. O total depende de quantos reparos você precisa."   // GRU-LAR-002, bloco 4 (só texto: o quiz não pergunta quantos reparos)
 };
 const comGRU = (gru, base, k) => gru ? base + " " + TEXTOS_GRU[k] : base;   // Guarulhos: o texto da linha vem depois do texto de exemplo
+
+/* Belo Horizonte, compra na planta: Clár.IA, textos/2026-11-29_bh-na-planta-v4.md, só o texto da tela, copiado sem mudar
+   (blocos 1, 2, 3a, 3b, 4, 5, 6 e 7). Cada um com o id da linha. */
+const TEXTOS_BH_PLANTA = {
+  abertura: [   // bloco 1, abertura
+    "Na planta, você compra o apartamento antes de ele ficar pronto. Durante a obra, você paga à construtora uma entrada e parcelas. Nas chaves, o banco paga a parte que ele financia, e você passa a pagar o banco.",
+    "A parcela da obra é só uma parte do custo. Se o contrato prever, o que falta pagar à construtora é corrigido por um índice até as chaves. Na planta, costuma ser o INCC (um índice que mede quanto sobe o custo de construir). Isso também entra na conta. O app põe o INCC na conta como estimativa. O índice muda todo mês, então o valor também pode mudar.",
+    "Tudo o que o banco não cobrir sai do seu bolso até as chaves. Por isso este grupo separa o que é dinheiro vivo do que vai para o financiamento."],
+  exemplo: [   // bloco 1, exemplo (abre ao tocar em "Ver um exemplo"); números de simulacoes/2026-11-29_caso-2-bh-na-planta.md (Júl.IA, 36 meses)
+    "Um exemplo, só para ilustrar. Imóvel de R$ 500.000, obra de 36 meses, entrada de R$ 50.000 e R$ 50.000 em parcelas à construtora. O banco financia R$ 400.000 nas chaves. Se o INCC seguir como nos últimos 12 meses, o saldo de R$ 400.000 vira cerca de R$ 486.860 nas chaves. A diferença, cerca de R$ 86.860, também sai do bolso. No app, a entrada fica no grupo “Entrada”. Este grupo mostra R$ 92.266: a correção das parcelas (R$ 5.402) e a do saldo (R$ 86.864). Somando os dois grupos, ficam R$ 192.266 de dinheiro vivo pagos à construtora até as chaves, sem ITBI, cartório e banco.",
+    "O seu caso vai ser outro. O valor muda com o contrato, com o INCC dos próximos meses e com a avaliação do banco. Se o banco avaliar o imóvel por um valor maior nas chaves, a diferença pode ser menor."],
+  quadro: [   // BHZ-VEN-001, bloco 2
+    "O quadro-resumo é o resumo que abre o contrato com a construtora. A lei manda que ele mostre a entrada, o valor e a data de cada parcela, o índice que corrige o preço e os juros, se houver.",
+    "Ele não tem custo. É nele que você vê o que sai do seu bolso durante a obra e o que fica para o banco nas chaves.",
+    "Regra da lei (Lei 4.591/1964, art. 35-A, incluído pela Lei 13.786/2018). Vale para todo o Brasil. O valor de cada parte é o seu contrato que define."],
+  sac: [   // BHZ-VEN-002, bloco 3a
+    "No SAC (parcelas do banco que começam maiores e vão caindo), a Caixa financia até 80% do valor do imóvel. O resto você paga à construtora até as chaves: pelo menos 20%. Na Price, o mínimo é outro (veja o item ao lado).",
+    "Sai do bolso, do contrato até as chaves: na entrada, nas parcelas da obra e, se faltar, numa parcela nas chaves.",
+    "É o mínimo, não o valor certo. Você paga mais se o banco financiar menos ou se a avaliação do imóvel vier abaixo do preço, porque a conta do banco vale sobre a avaliação.",
+    "Estimativa, a partir de notícia da Caixa (Caixa Notícias, publicada em 09/12/2025 e atualizada em 28/10/2026). Vale só para a Caixa. Outros bancos podem ter outros limites."],
+  price: [   // BHZ-VEN-006, bloco 3b
+    "Na Price (parcelas do banco iguais do começo ao fim), a Caixa financia até 70% do valor do imóvel. O resto você paga à construtora até as chaves: pelo menos 30%. No SAC, o mínimo é outro (veja o item ao lado).",
+    "Sai do bolso, do contrato até as chaves: na entrada, nas parcelas da obra e, se faltar, numa parcela nas chaves.",
+    "É o mínimo, não o valor certo. Você paga mais se o banco financiar menos ou se a avaliação do imóvel vier abaixo do preço, porque a conta do banco vale sobre a avaliação.",
+    "Estimativa, a partir de notícia da Caixa (Caixa Notícias, publicada em 09/12/2025 e atualizada em 28/10/2026). Vale só para a Caixa. Outros bancos podem ter outros limites."],
+  correcao: [   // BHZ-VEN-009, bloco 4
+    "Durante a obra, as parcelas e o saldo que falta pagar à construtora costumam ser corrigidos por um índice. O contrato diz qual. Na planta, costuma ser o INCC (um índice que mede quanto sobe o custo de construir).",
+    "Em contrato de 36 meses ou mais, a lei aceita correção todo mês. Em contrato de menos de 36 meses, a lei prevê correção uma vez por ano, contada da assinatura. Confira o que diz o seu quadro-resumo.",
+    "Depende. A correção das parcelas sai do bolso, mês a mês, durante a obra. A correção do saldo aparece nas chaves: sai do bolso se o banco não cobrir.",
+    "Regra da lei (Lei 10.931/2004, art. 46; Lei 10.192/2001, art. 2º; Lei 9.069/1995, art. 28). O índice e as datas são o seu contrato que define."],
+  incc: [   // BHZ-VEN-007, bloco 5
+    "O INCC (Índice Nacional de Custo da Construção) mede quanto sobe o custo de construir. A FGV publica um número novo todo mês. Em novembro de 2026, ele subiu 0,30% no mês e 6,77% em 12 meses (6,8%, arredondado).",
+    "O INCC não é uma conta à parte. Quando o contrato usa o INCC, ele faz as parcelas e o saldo subirem até as chaves. A parte das parcelas sai do bolso durante a obra. A parte do saldo sai do bolso nas chaves, se o banco não cobrir.",
+    "FGV, INCC-M de novembro de 2026, publicado em 25/11/2026. É um índice nacional, não só de BH. É estimativa: ninguém sabe o INCC dos próximos meses."],
+  juros: [   // BHZ-VEN-008, bloco 6
+    "Alguns contratos cobram juros durante a obra, antes de você receber as chaves, além da correção pelo índice. Isso é chamado de \"juros no pé\". Só existe se estiver escrito no contrato, e o quadro-resumo tem de mostrar a taxa.",
+    "Depende do contrato. Sem essa cláusula, não há esse custo. Com ela, os juros saem do bolso, nas parcelas da obra.",
+    "Em 2012, o Superior Tribunal de Justiça (STJ) decidiu que essa cobrança não é abusiva em compra na planta (Informativo 0499, EREsp 670.117-PB). A taxa, se houver, é o seu contrato que define. Fica como estimativa porque decisão de tribunal não é lei nem tarifa."],
+  avisoCurto: "Estimativa: supõe que o INCC siga como nos últimos 12 meses. O índice muda todo mês.",   // bloco 7, texto curto
+  aviso: "O app põe o INCC na conta como estimativa. O índice muda todo mês: a FGV publica um número novo a cada mês. Aqui, a conta supõe que ele siga como nos últimos 12 meses (6,77%, segundo a FGV em novembro de 2026). Ninguém sabe o INCC dos próximos meses. Se ele subir mais, o valor sobe. Se subir menos, o valor cai. Por isso este número é uma estimativa, não uma cotação nem uma promessa. O índice e as datas de correção são os do seu contrato: confira no quadro-resumo."   // bloco 7, aviso do ⓘ
+};
 
 const $ = (id) => document.getElementById(id);
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
@@ -995,7 +1059,12 @@ const ETAPAS = [
 ];
 // Só no consórcio, antes das 6 etapas de sempre (texto da etapa: Chav.IA, OK da Clár.IA na v3)
 const ETAPA_CONTEMPLACAO = ["contemplacao", "Contemplação", "Quando a sua cota é contemplada"];
-const etapasDo = (consorcio) => consorcio ? [ETAPA_CONTEMPLACAO].concat(ETAPAS) : ETAPAS;
+// Só na compra na planta em BH (textos/2026-11-29_app-bh-planta-textos-v3.md, Clár.IA): parcelas da obra e diferença nas chaves
+const ETAPAS_PLANTA = [["obra", "Parcelas da obra", "Durante a obra, até as chaves"], ["chaves", "Nas chaves", "Quando o banco paga à construtora"]];
+const etapasDo = (consorcio, planta) => consorcio ? [ETAPA_CONTEMPLACAO].concat(ETAPAS)
+  : planta ? ETAPAS.slice(0, 3).concat(ETAPAS_PLANTA, ETAPAS.slice(3)) : ETAPAS;
+// Compra na planta em Belo Horizonte, com financiamento nas chaves (provisório: só BH tem linhas; só no caminho direto)
+const plantaBH = (a) => a.cidade === "bh" && a.estado === "novo" && a.compra === "direto" && a.fin === "sim";
 const meio = (f) => (f[0] + f[1]) / 2;
 
 /* Recebe as respostas do quiz */
@@ -1047,6 +1116,25 @@ function calcular(a) {
   }
   const financiado = financia ? preco - entrada : 0;
 
+  // Compra na planta em BH (2026-11-29): o INCC corrige as parcelas da obra e o saldo até as chaves (Caso 2, Júl.IA,
+  // simulacoes/2026-11-29_caso-2-bh-na-planta.md). Regra da correção: BHZ-VEN-009 (mensal com 36 meses ou mais; anual abaixo disso).
+  // Índice: BHZ-VEN-007. O banco paga o que financia; a diferença do saldo corrigido sai do bolso nas chaves (avaliação = preço).
+  let planta = null;
+  if (plantaBH(a) && a.planta === "planta") {
+    const t = TAXAS.bhPlanta, n = Number(a.obra) || 36, P = a.parcobra || 0;
+    if (P > entrada) return { erro: "As parcelas da obra não podem passar da entrada.", passo: "parcobra" };
+    let corrParc = 0, fSaldo;
+    if (n >= t.mensalDesde) {
+      const im = Math.pow(1 + t.incc12m, 1 / 12) - 1;   // taxa mensal equivalente
+      for (let k = 1; k <= n; k++) corrParc += P / n * (Math.pow(1 + im, k) - 1);
+      fSaldo = Math.pow(1 + im, n);
+    } else {
+      for (let k = 1; k <= n; k++) corrParc += P / n * (Math.pow(1 + t.incc12m, Math.floor((k - 1) / 12)) - 1);
+      fSaldo = Math.pow(1 + t.incc12m, Math.floor(n / 12));
+    }
+    planta = { n, parcelas: P, assinatura: entrada - P, corrParc, difChaves: financiado * (fSaldo - 1) };
+  }
+
   // Escolhas feitas no resultado: valores ajustados, itens ligados/desligados e parcelas
   const aj = a.ajustes || {}, lig = a.ligado || {}, parc = a.parcelas || {};
   function item(k, n, def, o) {
@@ -1081,6 +1169,14 @@ function calcular(a) {
     grupos.push({ titulo: "Ao vendedor", vendedor: true,
       nota: notasV.join(" "),
       itens: itensV });
+  } else if (planta) {
+    // Entrada dividida em assinatura e parcelas da obra (nomes e ⓘ: textos/2026-11-29_app-bh-planta-textos-v2.md, Clár.IA). Sem o texto A,
+    // porque aqui as parcelas da obra aparecem.
+    const itensE = [item("entrada", "Entrada na assinatura", planta.assinatura, { fonte: "resposta", etapa: "contrato", editavel: false,
+      exp: "A parte da entrada que você paga à construtora na assinatura do contrato." })];
+    if (planta.parcelas > 0) itensE.push(item("parcobra", "Parcelas da obra", planta.parcelas, { fonte: "resposta", etapa: "obra", editavel: false,
+      exp: "A soma das parcelas que você paga à construtora durante a obra, pelo valor de cada uma que está no contrato. A correção pelo INCC aparece no grupo “Ao vendedor · compra na planta”." }));
+    grupos.push({ titulo: "Entrada", vendedor: true, itens: itensE });
   } else
   grupos.push({
     titulo: financia ? "Entrada" : "Ao vendedor", vendedor: true,
@@ -1088,6 +1184,27 @@ function calcular(a) {
     itens: [item("entrada", financia ? "Entrada" : "Valor do imóvel (à vista)", entrada,
       { fonte: "resposta", etapa: "contrato", editavel: false, exp: financia ? "O valor de entrada que você informou. Com financiamento, a entrada vai para o banco, que paga o vendedor junto com o valor financiado." : "O valor do imóvel, pago de uma vez." })]
   });
+
+  // Grupo "Ao vendedor · compra na planta" (BH): textos da Clár.IA, textos/2026-11-29_bh-na-planta-v4.md. Não é grupo do vendedor
+  // na conta, para a correção pelo INCC somar no dinheiro vivo. As linhas de regra sem número aparecem como explicação, fora da soma.
+  if (planta) {
+    const TB = TEXTOS_BH_PLANTA;
+    const expl = (k, n, texto, fonte, exp) => ({ k, n, v: 0, fora: true, ligado: true, parcelas: 1, fonte, texto, exp });
+    const itensP = [];
+    if (planta.parcelas > 0) itensP.push(item("inccParcelas", "Correção das parcelas pelo INCC", planta.corrParc, { fonte: "estimativa", etapa: "obra",   // BHZ-VEN-007 + BHZ-VEN-009
+      exp: [TB.avisoCurto, "A correção das parcelas sai do bolso, mês a mês, durante a obra.", TB.aviso] }));
+    if (planta.difChaves > 0) itensP.push(item("inccSaldo", "Correção do saldo nas chaves", planta.difChaves, { fonte: "estimativa", etapa: "chaves",   // BHZ-VEN-007 + BHZ-VEN-009 + BHZ-VEN-002
+      exp: [TB.avisoCurto, "A correção do saldo aparece nas chaves: sai do bolso se o banco não cobrir.", TB.aviso] }));
+    itensP.push(
+      expl("bhQuadro", "Peça o quadro-resumo", "Do seu contrato", null, TB.quadro),                          // BHZ-VEN-001 (regra, sem somar)
+      expl("bhSAC", "Mínimo antes do banco: SAC", "Pelo menos " + TAXAS.bhPlanta.cotaSAC + "%", "estimativa", TB.sac),        // BHZ-VEN-002
+      expl("bhPrice", "Mínimo antes do banco: Price", "Pelo menos " + TAXAS.bhPlanta.cotaPrice + "%", "estimativa", TB.price), // BHZ-VEN-006
+      expl("bhCorrecao", "Parcelas sobem com o índice", "Do seu contrato", null, TB.correcao),               // BHZ-VEN-009 (regra, sem somar)
+      expl("bhIncc", "INCC dos últimos 12 meses", "6,77% em 12 meses", "estimativa", TB.incc),               // BHZ-VEN-007
+      expl("bhJuros", "Juros antes das chaves", "Do seu contrato", null, TB.juros)                           // BHZ-VEN-008 (regra, sem somar)
+    );
+    grupos.push({ titulo: "Ao vendedor · compra na planta", nota: TB.abertura, exemplo: TB.exemplo, itens: itensP });
+  }
 
   // Grupo "Leilão" (proposta da Cecíl.IA, provisório): só no caminho de leilão da Caixa. NÃO é grupo do vendedor,
   // para os itens somarem no dinheiro vivo (PRECISO DE da Júl.IA, simulacoes/2026-11-29_leilao-guarulhos.md, estranheza 1).
@@ -1247,7 +1364,7 @@ function calcular(a) {
 
   // Totais: "caixa" é o que sai do bolso de uma vez; parcelados viram conta mensal
   const etapas = {};
-  etapasDo(consorcio).forEach(([id]) => { etapas[id] = 0; });
+  etapasDo(consorcio, !!planta).forEach(([id]) => { etapas[id] = 0; });
   const parcelados = [];
   let minExtra = 0, maxExtra = 0;
   grupos.forEach((g) => {
@@ -1264,7 +1381,11 @@ function calcular(a) {
       }
     });
   });
-  etapas.contrato += entrada - fgts;
+  if (planta) {   // a entrada sai em duas etapas; o FGTS entra primeiro na parte da assinatura
+    const fA = Math.min(fgts, planta.assinatura);
+    etapas.contrato += planta.assinatura - fA;
+    etapas.obra += planta.parcelas - (fgts - fA);
+  } else etapas.contrato += entrada - fgts;
 
   const extrasCaixa = grupos.filter((g) => !g.vendedor).reduce((s, g) => s + g.caixa, 0);
   const extrasTotal = grupos.filter((g) => !g.vendedor).reduce((s, g) => s + g.total, 0);
@@ -1282,7 +1403,7 @@ function calcular(a) {
   }
 
   return { preco, cidade, novo, entrada, financiado, fgts, avisoFgts, grupos, custoTotal, vivo, vivoMin, vivoMax,
-           parcelados, porMes, etapas, poupanca, financia, leilao, ocupado, dividasAConferir, consorcio, cons };
+           parcelados, porMes, etapas, poupanca, financia, leilao, ocupado, dividasAConferir, consorcio, cons, planta };
 }
 
 
@@ -1405,7 +1526,7 @@ function mostrarResultado(r) {
 
   // O resumo do Início cabe em uma tela; o detalhe fica na aba Análise
   box.append(el("p", "contexto",
-    "Imóvel " + (r.novo ? "novo" : "usado") + " de " + R(r.preco) + " " + NA_CIDADE[r.cidade] + ", " +
+    "Imóvel " + (r.planta ? "na planta" : r.novo ? "novo" : "usado") + " de " + R(r.preco) + " " + NA_CIDADE[r.cidade] + ", " +
     (r.financia ? "com financiamento." : r.consorcio ? "com consórcio." : "pago à vista.")));
   // Cota ainda não contemplada: Clár.IA, textos/2026-11-29_consorcio-v2.md, 5a na versão DEPENDE (decisões 2 e 7)
   if (r.consorcio && !r.cons.contemplada) box.append(el("p", "rodape-res", "Esta conta começa na contemplação. A data não depende de você."));
@@ -1527,7 +1648,13 @@ function mostrarResultado(r) {
     const soFora = r.consorcio && g.itens.length > 0 && g.itens.every((i) => i.fora);
     sm.append(nome, el("span", "g-total", soFora ? "Fora da soma" : g.total ? R(g.total) : "R$ 0"));
     s.append(sm);
-    if (g.nota) s.append(el("p", "nota", g.nota));
+    if (g.nota) (Array.isArray(g.nota) ? g.nota : [g.nota]).forEach((t) => s.append(el("p", "nota", t)));
+    if (g.exemplo) {   // compra na planta: "Ver um exemplo" (Clár.IA, bloco 1)
+      const ex = el("details", "exemplo-planta");
+      ex.append(el("summary", "", "Ver um exemplo"));
+      g.exemplo.forEach((t) => ex.append(el("p", "", t)));
+      s.append(ex);
+    }
     const lista = el("ul");
     g.itens.forEach((i) => lista.append(itemNaTela(i)));
     s.append(lista);
@@ -1575,7 +1702,7 @@ function mostrarResultado(r) {
   // 5. Linha do tempo
   const secEt = el("h3", "h-item", "Quando cada valor sai do bolso"); pQuando.append(secEt);
   const ol = el("ol", "etapas");
-  etapasDo(r.consorcio).forEach(([id, nome, quando]) => {
+  etapasDo(r.consorcio, !!r.planta).forEach(([id, nome, quando]) => {
     const v = r.etapas[id];
     if (!(v > 0)) return;
     const li = el("li");
@@ -1769,9 +1896,19 @@ const PASSOS = [
   { id: "parcpagas", tipo: "dinheiro", quando: consorcioDe, titulo: "Quanto você já pagou de parcelas do consórcio?",
     dica: "É opcional. O valor aparece no resultado, mas fica fora da soma, porque esse dinheiro já saiu do seu bolso.", placeholder: "R$ 20.000",
     zero: "Ainda não paguei nenhuma", pular: "Pular esta parte" },
+  // Compra na planta em BH (2026-11-29, provisório): textos das 3 perguntas revistos pela Clár.IA, textos/2026-11-29_app-bh-planta-textos-v2.md.
+  { id: "planta", tipo: "escolha", quando: plantaBH, titulo: "O imóvel está pronto ou na planta?",
+    dica: "Na planta, as parcelas e o que falta pagar costumam ser corrigidos até as chaves por um índice, em geral o INCC (um índice que mede quanto sobe o custo de construir). A conta soma isso como estimativa.",
+    opcoes: [["pronto", "Pronto", "A obra já terminou"], ["planta", "Na planta", "Você paga à construtora durante a obra"]] },
+  { id: "obra", tipo: "escolha", quando: (a) => plantaBH(a) && a.planta === "planta", titulo: "Quantos meses vão da assinatura até as chaves?",
+    dica: "A data das chaves está no contrato. A conta usa esse prazo para corrigir pelo INCC as parcelas e o que falta pagar.",
+    opcoes: [["12", "12 meses"], ["24", "24 meses"], ["36", "36 meses"], ["48", "48 meses"]] },
   { id: "entrada", tipo: "dinheiro", quando: (a) => a.fin === "sim", titulo: "Qual será o valor da entrada?",
     dica: (a) => "Os bancos costumam financiar até 80% do imóvel. Para este imóvel, a entrada mínima é de " + R(precoDe(a) * (1 - TAXAS.limiteFinanciamento)) + ".",
     placeholder: "R$ 100.000", chips: [20, 30, 40] },
+  { id: "parcobra", tipo: "dinheiro", quando: (a) => plantaBH(a) && a.planta === "planta", titulo: "Quanto da entrada você paga à construtora em parcelas durante a obra?",
+    dica: "Some o valor de cada parcela que está no contrato, sem a correção do índice. O quadro-resumo mostra cada uma. O resto da entrada você paga na assinatura.", placeholder: "R$ 50.000",
+    zero: "Nada, pago a entrada toda na assinatura" },
   { id: "fgts", tipo: "escolha", quando: (a) => !consorcioDe(a), titulo: "Vai usar FGTS na entrada?", dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_FIN : "",   // no consórcio, a pergunta sai (decisão 12)
     opcoes: [["nao", "Não"], ["sim", "Sim"]] },
   { id: "fgtsval", tipo: "dinheiro", quando: (a) => a.fgts === "sim" && !consorcioDe(a), titulo: "Quanto do FGTS você vai usar?",
