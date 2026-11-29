@@ -1567,7 +1567,7 @@ function calcular(a) {
       texto: R(cons.embutido), exp: "O valor que você informou sai da própria carta, que fica menor. Não sai do seu bolso, mas pode aumentar a diferença entre a carta e o preço. O limite está no seu contrato." });
     itensC.push(
       doContrato("fundoReserva", "Fundo de reserva", "Uma reserva do grupo para despesas que o contrato prevê, como a cobrança de quem deixou de pagar. Nem todo grupo tem: se o seu tiver, ela vem na parcela, e o percentual está no contrato."),
-      doContrato("seguroCons", "Seguro (se houver)", "Alguns contratos de consórcio incluem um seguro, que aparece separado na parcela. O tipo de seguro e o valor estão no seu contrato. Não é o MIP nem o DFI (seguros de morte e invalidez e de danos ao imóvel), que são do financiamento do banco."),
+      // "Seguro (se houver)" saiu (cartão da Bárbara, 2026-11-29 18:21): é pago na parcela, depois das chaves, como o MIP e o DFI.
       doContrato("adesao", "Taxa de adesão", "Uma parte da taxa de administração cobrada já na assinatura do consórcio. Nem todo contrato cobra, e ela é descontada do total da taxa, não é um custo a mais: o valor está no seu contrato." +
         (cons.contemplada ? " Se o seu contrato cobra, ela foi paga na assinatura." : "")),
       doContrato("tarifasAdm", "Tarifas da administradora", "A administradora pode cobrar tarifas que estejam no contrato, por exemplo para analisar o imóvel antes de liberar a carta. Os valores estão na tabela de tarifas da administradora."),
