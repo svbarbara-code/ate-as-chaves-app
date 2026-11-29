@@ -410,6 +410,116 @@
   nav.abas button svg { width: 52px; height: 30px; padding: 3px 13px; border-radius: 15px; box-sizing: border-box; }
   nav.abas button[aria-current="page"] svg { background: var(--linha); }
   nav.abas button[aria-current="page"] span { border-bottom: 0; padding-bottom: 0; }
+
+  /* ===================== Pacote 2 visual, parte 1 (2026-11-29, Chav.IA) =====================
+     Proposta inspirada no 21st.dev, escolhida pela Bárbara (Pacote 2). Só desenho: nenhum número, conta ou texto de item muda.
+     Quiz com ícones e progresso em segmentos · Análise com seletor deslizante e lista única · Dúvidas num só estilo, em grupos,
+     com busca · números com dígitos de largura fixa · dinheiro vivo com fundo verde claro · marca da aba que desliza · casinha em traço. */
+  :root { --destaque-claro: #E3EEE9; --trilho: #EFEAE1; }
+  .num, .v, .val, .g-total, .saldo, .faixa, .faixa-vivo, .valor-edit, .taxa, .vezes-num, .vezes-valor, .etapa-topo, .pote-pct, .pote-det,
+  ul.conta, .leg-vivo { font-variant-numeric: tabular-nums; }
+
+  /* Quiz: progresso em segmentos, uma por pergunta */
+  .prog-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-bottom: 28px; }
+  .prog-seg i { display: block; height: 5px; border-radius: 3px; background: var(--linha); transition: background-color .3s ease; }
+  .prog-seg i.feito { background: var(--texto); }
+  .prog-seg i.agora { background: var(--destaque); }
+  /* Quiz: opções com ícone e círculo de seleção */
+  .escolha { justify-content: flex-start; gap: 14px; }
+  .escolha::after { display: none; }
+  .escolha .txt { flex: 1; min-width: 0; }
+  .escolha .ic { flex: none; width: 40px; height: 40px; border-radius: 11px; background: var(--trilho); display: grid; place-items: center; }
+  .escolha .ic svg { width: 22px; height: 22px; fill: none; stroke: var(--texto); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .escolha .radio { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #6F7A76; background: var(--cartao); transition: border-width .15s ease, border-color .15s ease; }
+  .escolha[aria-pressed="true"] { background: var(--cartao); color: var(--texto); border-color: var(--destaque); box-shadow: 0 0 0 3px var(--destaque-claro), var(--sombra); }
+  .escolha[aria-pressed="true"] .ic { background: var(--destaque-claro); }
+  .escolha[aria-pressed="true"] .ic svg { stroke: var(--destaque); }
+  .escolha[aria-pressed="true"] .radio { border: 7px solid var(--destaque); }
+
+  /* Resultado e Análise: dinheiro vivo com fundo verde claro, sem a faixa lateral */
+  .vivo, #resultado .vivo { background: var(--destaque-claro); border: 1px solid #C9DDD4; border-left-width: 1px; }
+  .ana-topo { background: var(--destaque-claro); border: 1px solid #C9DDD4; border-left-width: 1px; }
+
+  /* Análise: instrução curta com "Como ler" */
+  .dica-curta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 0 0 14px; }
+  .dica-curta .link { min-height: 44px; padding: 8px 0; }
+  .dica-curta + .dica-edicao { margin-top: -6px; }
+  /* Análise: seletor com a parte escolhida que desliza */
+  .ana-sub { position: relative; background: var(--trilho); border-color: transparent; }
+  .ana-sub-marca { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: 999px; background: var(--cartao);
+    box-shadow: 0 1px 3px rgba(31,42,46,.18); transition: transform .25s ease; }
+  .ana-sub.em-quando .ana-sub-marca { transform: translateX(calc(100% + 4px)); }
+  .ana-sub-op { position: relative; z-index: 1; }
+  .ana-sub-op[aria-selected="true"] { background: transparent; color: var(--texto); }
+  /* Análise: os grupos numa lista só, com uma barrinha da parte de cada um no dinheiro vivo */
+  .lista-grupos { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); margin: 0 0 14px; }
+  .lista-grupos details.grupo { background: none; border: 0; border-bottom: 1px solid var(--linha); border-radius: 0; box-shadow: none; margin: 0; }
+  .lista-grupos details.grupo:first-of-type { border-top: 0; }
+  .lista-grupos details.grupo:last-child { border-bottom: 0; }
+  details.grupo > summary { flex-wrap: wrap; row-gap: 8px; }
+  .g-barra { order: 5; flex: 0 0 100%; height: 4px; border-radius: 2px; background: var(--trilho); overflow: hidden; }
+  .g-barra i { display: block; height: 100%; border-radius: 2px; }
+
+  /* Dúvidas: um só estilo, em grupos, com busca */
+  .busca-duv { margin: 0 0 18px; }
+  .busca-duv input { width: 100%; min-height: 48px; padding: 10px 14px; font: 400 1.0625rem "Source Sans 3", system-ui, sans-serif; color: var(--texto);
+    background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; -webkit-appearance: none; appearance: none; }
+  .busca-duv input::placeholder { color: #66716D; opacity: 1; }
+  .busca-duv input:focus { border-color: var(--texto); outline: none; box-shadow: 0 0 0 3px rgba(31,42,46,.12); }
+  .so-leitor { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .grupo-duv { font: 600 .9375rem/1.2 "Source Sans 3", system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; opacity: .8; margin: 22px 0 8px; }
+  .grupo-duv:first-of-type { margin-top: 0; }
+  .acordeao { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); }
+  #tela-duvidas .acordeao > details, #tela-duvidas .acordeao > details.regras-fgts {
+    background: none; border: 0; border-bottom: 1px solid var(--linha); border-radius: 0; box-shadow: none; margin: 0; padding: 0 16px; }
+  #tela-duvidas .acordeao > details:last-child { border-bottom: 0; }
+  #tela-duvidas .acordeao > details.ultima-visivel { border-bottom: 0; }   /* v2: com a busca, a última pergunta que sobra fica sem a linha de baixo */
+  .busca-duv input::-webkit-search-cancel-button { filter: grayscale(1); opacity: .6; }   /* v2: o X de limpar em cinza, como no iPhone */
+  #tela-duvidas .acordeao > details > summary { font-weight: 600; }
+  #tela-duvidas .acordeao > details > summary::after { content: ""; width: 9px; height: 9px; border: 0; border-radius: 0; background: none;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: -4px 4px 0 0; opacity: .6; transition: transform .2s ease; }
+  #tela-duvidas .acordeao > details[open] > summary::after { content: ""; transform: rotate(-135deg); margin-top: 4px; }
+  #tela-duvidas .acordeao > details[open] > summary { border-bottom: 1px solid var(--linha); margin-bottom: 10px; }
+  .busca-vazia { margin: 4px 0 0; }
+
+  /* Barra de abas: a marca da aba ativa desliza de uma aba para a outra */
+  nav.abas ul { position: relative; }
+  nav.abas li { position: relative; z-index: 1; }
+  .abas-marca { position: absolute; z-index: 0; left: 0; top: 0; width: 52px; height: 30px; border-radius: 15px; background: var(--linha); pointer-events: none; opacity: 0; }
+  .abas-marca.pronta { opacity: 1; transition: transform .3s cubic-bezier(.3,.7,.3,1); }
+  nav.abas.com-marca button[aria-current="page"] svg { background: transparent; }
+  @media (prefers-reduced-motion: reduce) { .ana-sub-marca, .abas-marca.pronta, .prog-seg i, .escolha .radio, #tela-duvidas .acordeao > details > summary::after { transition: none !important; } }
+
+  /* ===================== Pacote 2 visual, parte 2 (2026-11-29, Chav.IA) =====================
+     O dinheiro vivo se abre em partes (barra + legenda com valor e %), com o número que sobe uma vez; e o ⓘ abre numa folha que sobe da base. */
+  .vivo-barra { display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; margin: 12px 0 10px; }
+  .vivo-barra span { display: block; min-width: 3px; transition: opacity .2s ease; }
+  ul.leg-vivo { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  ul.leg-vivo li { display: grid; grid-template-columns: 12px 1fr auto 3.2em; gap: 8px; align-items: center; min-height: 28px;
+    font: 400 1rem/1.2 "Source Sans 3", system-ui, sans-serif; font-variant-numeric: tabular-nums; }   /* v2: lista simples, sem toque (Revisora, P2-1) */
+  ul.leg-vivo .cor { width: 12px; height: 12px; border-radius: 3px; }
+  ul.leg-vivo .lv { white-space: nowrap; }
+  ul.leg-vivo .lp { text-align: right; opacity: .8; }
+
+  /* Folha que sobe da base (ⓘ) */
+  .folha-fundo { position: fixed; inset: 0; z-index: 30; background: rgba(31,42,46,.38); opacity: 0; transition: opacity .2s ease; }
+  .folha { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; max-width: 720px; margin: 0 auto; max-height: 82vh; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--cartao); border-radius: 20px 20px 0 0; box-shadow: 0 -10px 30px -12px rgba(31,42,46,.35);
+    padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .28s cubic-bezier(.2,.8,.3,1); }
+  .folha.aberta { transform: none; }
+  .folha-fundo.aberta { opacity: 1; }
+  .folha-alca { display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--linha); margin: 0 auto 12px; }
+  .folha-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .folha h3 { margin: 4px 0 4px; font-size: 1.25rem; }
+  .folha-valor { font: 700 1.6rem/1.15 "Bricolage Grotesque", sans-serif; font-variant-numeric: tabular-nums; margin: 0 0 10px; }
+  .folha-fechar { flex: none; width: 44px; height: 44px; margin: -4px -10px 0 0; border: 0; border-radius: 50%; background: none; color: var(--texto); cursor: pointer; display: grid; place-items: center; }
+  .folha-fechar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .folha-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 12px; }
+  .folha-corpo p { margin: 0 0 10px; font-size: 1.0625rem; }
+  .folha-corpo p:last-child { margin-bottom: 0; }
+  body.com-folha { overflow: hidden; }
+  .info[aria-expanded="true"] { background: var(--texto); color: var(--fundo); }
+  @media (prefers-reduced-motion: reduce) { .folha, .folha-fundo, .vivo-barra span { transition: none !important; } }
 </style>
 
 <!-- ===== Moldura de iPhone no computador (pedido da Bárbara, 2026-11-28; Chav.IA) =====
@@ -551,6 +661,14 @@
   <section class="tela" id="tela-duvidas" aria-labelledby="t-duv">
     <div class="wrap">
       <h2 id="t-duv" tabindex="-1">Perguntas frequentes</h2>
+      <!-- Pacote 2 visual (2026-11-29, Chav.IA): busca opcional e as perguntas num só estilo, em dois grupos. O texto de cada pergunta não muda. -->
+      <div class="busca-duv">
+        <label class="so-leitor" for="buscaDuv">Buscar nas perguntas</label>
+        <input type="search" id="buscaDuv" placeholder="Buscar: ITBI, FGTS, leilão…" autocomplete="off" enterkeyhint="search">
+      </div>
+      <p class="busca-vazia" id="buscaVazia" role="status" hidden>Nenhuma pergunta com essa palavra.</p>
+      <h3 class="grupo-duv" id="gd-basico">O básico</h3>
+      <div class="acordeao" aria-labelledby="gd-basico">
       <details>
         <summary>O que é o ITBI?</summary>
         <p>É um imposto da prefeitura, cobrado quando o imóvel muda de dono. O valor depende da cidade. Ele não está na parcela do financiamento, mas está na conta.</p>
@@ -571,7 +689,10 @@
         <summary>Funciona para a minha cidade?</summary>
         <p>Com financiamento ou à vista, o ITBI (o imposto que a prefeitura cobra na compra) segue a regra da cidade em Guarulhos e em São Paulo. No Rio de Janeiro, em Belo Horizonte e nas outras cidades, o app usa uma taxa média de exemplo e avisa que é estimativa. Em Guarulhos, alguns itens já usam faixas aprovadas na nossa tabela de custos, como o advogado e o frete. O ⓘ de cada item diz de onde vem o valor. O Até as Chaves não serve para terrenos nem imóveis comerciais.</p> <!-- texto B v4 · textos/2026-11-29_prioridade-1-testes-v4.md (Clár.IA) -->
       </details>
+      </div>
 
+      <h3 class="grupo-duv" id="gd-formas">Formas de comprar</h3>
+      <div class="acordeao" aria-labelledby="gd-formas">
       <!-- Comprar em leilão (proposta, 2026-11-29): texto 14 da Clár.IA, textos/2026-11-29_leilao-v2.md. Sem número, de propósito.
            Ids por trás das frases: GRU-LEI-001, 002, 004, SAO-LEI-001, GRU-LEI-005 a 008, GRU-LEI-102. -->
       <details class="regras-fgts" id="leilao-duv">
@@ -637,7 +758,7 @@
       <!-- Consórcio (2026-11-29, sobre a versão do leilão). Textos: Clár.IA, textos/2026-11-29_consorcio-v2.md, bloco 4,
            com 2 ajustes pedidos pela Revisora/Cecíl.IA: "em geral, as tarifas do contrato" (O6v2) e o item ITBI só com
            "Continua." (observação da Clár.IA no bloco 4: a frase "Em São Paulo..." sai enquanto a linha de SP espera).
-           20,8% = NAC-FIN-M01 (decisão 5; gravada na planilha em 2026-11-29) · 217 meses = NAC-FIN-M02, só observação da M01 (decisão 6). -->
+           20,8% = BRA-FIN-M01 (decisão 5; gravada na planilha em 2026-11-29) · 217 meses = NAC-FIN-M02, só observação da M01 (decisão 6). -->
       <details class="regras-fgts" id="cartao-consorcio">
         <summary>Consórcio ou financiamento: o que muda na conta</summary>
         <p>No financiamento, o banco paga parte do imóvel e você devolve em parcelas. No consórcio, você entra num grupo que junta dinheiro todo mês. Quando a sua cota é contemplada, por sorteio ou por lance, você recebe a carta de crédito para comprar o imóvel.</p>
@@ -683,6 +804,7 @@
           <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito" target="_blank" rel="noopener">Taxas de juros de operações de crédito por instituição financeira &ndash; Médias dos últimos 5 dias</a>. Aqui aparecem as médias mensais desse conjunto. Os dados são abertos e seguem a licença
           <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a>.</p>
       </details>
+      </div>
 
       <div class="cta-card">
         <p>Agora veja quanto custa o seu.</p>
@@ -742,6 +864,19 @@
   </ul>
 </nav>
 
+<!-- Pacote 2 visual (2026-11-29): folha que sobe da base com a origem de um valor (ⓘ). O conteúdo é o mesmo texto do ⓘ de sempre. -->
+<div class="folha-fundo" id="folhaFundo" hidden></div>
+<div class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="folhaTit" hidden>
+  <span class="folha-alca" aria-hidden="true"></span>
+  <div class="folha-topo">
+    <h3 id="folhaTit" tabindex="-1"></h3>
+    <button type="button" class="folha-fechar" id="folhaFechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <p class="folha-valor" id="folhaValor" hidden></p>
+  <div class="folha-meta" id="folhaMeta" hidden></div>
+  <div class="folha-corpo" id="folhaCorpo"></div>
+</div>
+
 <!-- Rodapé de assinatura, repetido no fim de cada tela -->
 <template id="tpl-rodape">
   <div class="rodape">
@@ -776,7 +911,7 @@ const TAXAS = {
   tarifaBancoPct: 0.01,                   // exemplo: 1% do valor financiado
   // Consórcio (2026-11-29). Só a taxa de administração tem número (decisões 5 e 6 da Bárbara,
   // registro/2026-11-29_decisoes-consorcio.md).
-  consorcioTaxaAdm: 20.8,                 // NAC-FIN-M01 (gravada na planilha em 2026-11-29) · BCB, Panorama do Sistema de Consórcios, data-base dez/2024 (verificacao/2026-11-29_consorcio.md: OK) · % do plano inteiro
+  consorcioTaxaAdm: 20.8,                 // BRA-FIN-M01 (gravada na planilha em 2026-11-29) · BCB, Panorama do Sistema de Consórcios, data-base dez/2024 (verificacao/2026-11-29_consorcio.md: OK) · % do plano inteiro
   consorcioPrazoMeses: 217,               // NAC-FIN-M02 · mesma fonte · só observação da M01 (decisão 6): aparece só no texto do ⓘ da taxa, não entra em conta (P1 da Revisora)
   // Faixas de exemplo [mínimo, máximo]; a conta usa o meio da faixa
   saidaAluguel: { pintura: [1500, 2500], reparos: [800, 2200] },
@@ -886,11 +1021,13 @@ function focoInicio() {
 }
 function irPara(aba, opcoes) {
   if (!ABAS.includes(aba)) aba = "inicio";
+  if (!$("folha").hidden) fecharFolha();
   ABAS.forEach((a) => $("tela-" + a).classList.toggle("ativa", a === aba));
   document.querySelectorAll("nav.abas button").forEach((b) => {
     if (b.dataset.aba === aba) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   history.replaceState(null, "", "#" + aba);
+  moverMarcaAba();
   window.scrollTo(0, 0);
   if (!(opcoes && opcoes.semFoco)) {
     const h = aba === "inicio" ? focoInicio() : $({ analise: "t-ana", duvidas: "t-duv", sobre: "t-sobre" }[aba]);
@@ -898,6 +1035,81 @@ function irPara(aba, opcoes) {
   }
 }
 document.querySelectorAll("[data-aba]").forEach((b) => b.addEventListener("click", () => irPara(b.dataset.aba)));
+
+/* Pacote 2 visual (2026-11-29): a marca da aba ativa é uma peça só, que desliza até o ícone da aba escolhida */
+const marcaAba = el("span", "abas-marca"); marcaAba.setAttribute("aria-hidden", "true");
+document.querySelector("nav.abas ul").prepend(marcaAba);
+document.querySelector("nav.abas").classList.add("com-marca");
+function moverMarcaAba() {
+  const b = document.querySelector('nav.abas button[aria-current="page"] svg');
+  if (!b || !b.getClientRects().length) return;
+  const ul = marcaAba.parentElement.getBoundingClientRect(), r = b.getBoundingClientRect();
+  marcaAba.style.transform = "translate(" + (r.left - ul.left) + "px," + (r.top - ul.top) + "px)";
+  if (!marcaAba.classList.contains("pronta")) requestAnimationFrame(() => marcaAba.classList.add("pronta"));
+}
+window.addEventListener("resize", () => { marcaAba.classList.remove("pronta"); moverMarcaAba(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { marcaAba.classList.remove("pronta"); moverMarcaAba(); });
+
+/* Pacote 2 visual (2026-11-29): busca opcional em Dúvidas. Filtra as perguntas pelo que a pessoa digita, sem acento e sem maiúscula. */
+const semAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function filtrarDuvidas() {
+  const q = semAcento($("buscaDuv").value.trim());
+  let total = 0;
+  document.querySelectorAll("#tela-duvidas .acordeao").forEach((ac) => {
+    let n = 0;
+    let ultima = null;
+    ac.querySelectorAll(":scope > details").forEach((d) => {
+      const ok = !q || semAcento(d.textContent).includes(q);
+      d.hidden = !ok; d.classList.remove("ultima-visivel"); if (ok) { n++; ultima = d; }
+    });
+    if (ultima) ultima.classList.add("ultima-visivel");
+    ac.hidden = n === 0;
+    const h = $(ac.getAttribute("aria-labelledby")); if (h) h.hidden = n === 0;
+    total += n;
+  });
+  $("buscaVazia").hidden = total > 0;
+}
+$("buscaDuv").addEventListener("input", filtrarDuvidas);
+/* Pacote 2 visual, parte 2 (2026-11-29): a folha do ⓘ. Abre por cima de tudo, fecha com um toque fora, no X ou com Esc,
+   e devolve o foco ao ⓘ que a abriu. Mostra o mesmo texto do ⓘ de antes, com o selo e a faixa do item. */
+let folhaOrigem = null;
+function abrirFolha(origem, titulo, valor, meta, paragrafos) {
+  folhaOrigem = origem;
+  $("folhaTit").textContent = titulo;
+  $("folhaValor").hidden = !valor; $("folhaValor").textContent = valor || "";
+  $("folhaMeta").replaceChildren(...meta); $("folhaMeta").hidden = !meta.length;
+  $("folhaCorpo").replaceChildren(...paragrafos.map((t) => el("p", "", t)));
+  const f = $("folha"), fundo = $("folhaFundo");
+  f.hidden = false; fundo.hidden = false; f.scrollTop = 0;
+  document.body.classList.add("com-folha");
+  if (origem) origem.setAttribute("aria-expanded", "true");
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.classList.add("aberta"); fundo.classList.add("aberta"); }));
+  $("folhaTit").focus({ preventScroll: true });
+}
+function fecharFolha() {
+  const f = $("folha"), fundo = $("folhaFundo");
+  if (f.hidden) return;
+  f.classList.remove("aberta"); fundo.classList.remove("aberta");
+  document.body.classList.remove("com-folha");
+  const reduz = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  setTimeout(() => { if (!f.classList.contains("aberta")) { f.hidden = true; fundo.hidden = true; } }, reduz ? 0 : 280);
+  if (folhaOrigem) { folhaOrigem.setAttribute("aria-expanded", "false"); if (document.contains(folhaOrigem)) folhaOrigem.focus({ preventScroll: true }); }
+  folhaOrigem = null;
+}
+$("folhaFechar").addEventListener("click", fecharFolha);
+$("folhaFundo").addEventListener("click", fecharFolha);
+document.addEventListener("keydown", (ev) => {
+  if ($("folha").hidden) return;
+  if (ev.key === "Escape") { ev.preventDefault(); fecharFolha(); return; }
+  if (ev.key === "Tab") {   // o foco fica dentro da folha enquanto ela está aberta
+    const focaveis = [...$("folha").querySelectorAll("a[href], button:not([disabled])")];
+    if (!focaveis.length) return;
+    const pri = focaveis[0], ult = focaveis[focaveis.length - 1];
+    if (ev.shiftKey && (document.activeElement === pri || document.activeElement === $("folhaTit"))) { ev.preventDefault(); ult.focus(); }
+    else if (!ev.shiftKey && document.activeElement === ult) { ev.preventDefault(); pri.focus(); }
+  }
+});
+function limparBusca() { if ($("buscaDuv").value) { $("buscaDuv").value = ""; filtrarDuvidas(); } }
 
 /* Rodapé em cada tela */
 document.querySelectorAll(".tela .wrap").forEach((w) => w.append($("tpl-rodape").content.cloneNode(true)));
@@ -994,7 +1206,7 @@ async function carregarJuros() {
 $("juros-bc").addEventListener("toggle", (ev) => { if (ev.target.open) carregarJuros(); });
 
 /* Esconde a barra de abas enquanto o teclado está aberto */
-document.addEventListener("focusin", (e) => { if (e.target.matches("input[type=text]")) document.body.classList.add("digitando"); });
+document.addEventListener("focusin", (e) => { if (e.target.matches("input[type=text], input[type=search]")) document.body.classList.add("digitando"); });
 document.addEventListener("focusout", () => document.body.classList.remove("digitando"));
 
 /* ---------- Conta ---------- */
@@ -1288,7 +1500,7 @@ function calcular(a) {
     // Grupo Financiamento com o título "Consórcio" (decisão 3). Sem tarifa de 1% do banco, sem avaliação do banco e sem MIP/DFI.
     // Textos: Clár.IA, textos/2026-11-29_consorcio-v2.md: nota 3a versão DEPENDE (decisão 7), com a variante
     // "não entram nesta soma" (o app não soma essas parcelas); itens 2a a 2f e 2j (decisões 8 e 12).
-    const taxaTotal = cons.carta * cons.taxa / 100;                       // NAC-FIN-M01 (ou o número do contrato)
+    const taxaTotal = cons.carta * cons.taxa / 100;                       // BRA-FIN-M01 (ou o número do contrato)
     const doContrato = (k, n, exp) => ({ k, n, v: 0, fora: true, ligado: true, parcelas: 1, fonte: null, texto: "Do seu contrato", exp });
     const itensC = [
       { k: "taxaAdm", n: "Taxa de administração", v: 0, fora: true, ligado: true, parcelas: 1, quebra: true,   // textos: Clár.IA v3, bloco 4 (P1)
@@ -1461,7 +1673,9 @@ function casaEnchendo(nivel, nivelFgts) {
   const passo = Math.min(.07, 1.4 / Math.max(qtdCheios, 1));
   const g = .55;   // argamassa entre os tijolos
   const n2 = (v) => v.toFixed(2);
-  const vazio = (x, y, w, hh) => '<rect x="' + n2(x) + '" y="' + n2(y) + '" width="' + n2(w) + '" height="' + n2(hh) + '" rx=".7" fill="#FFFFFF" fill-opacity=".3" stroke="#FFFFFF" stroke-opacity=".75" stroke-width=".4"/>';
+  // Pacote 2 visual (2026-11-29): casinha em traço limpo, como os ícones das abas. A conta dos tijolos não muda: só saem o vidro,
+  // a textura, o brilho e o contorno colorido. Tijolo vazio = só o contorno, na cor das linhas divisórias.
+  const vazio = (x, y, w, hh) => '<rect x="' + n2(x) + '" y="' + n2(y) + '" width="' + n2(w) + '" height="' + n2(hh) + '" rx=".7" fill="none" stroke="#DCD5C8" stroke-width=".5"/>';
   const desenhos = usados.map((t) => {
     const frac = Math.max(0, Math.min(1, falta / t.area));
     const fracF = Math.max(0, Math.min(frac, faltaF / t.area));   // parte deste tijolo que é FGTS
@@ -1474,11 +1688,7 @@ function casaEnchendo(nivel, nivelFgts) {
     // FGTS em verde claro; poupança em verde escuro; um tijolo pode ter os dois.
     const corpo = (fracF > 0 ? '<rect x="' + n2(x) + '" y="' + n2(y) + '" width="' + n2(wF) + '" height="' + n2(hh) + '" rx=".7" fill="hsl(158 34% ' + luzF + '%)"/>' : '') +
       (frac > fracF ? '<rect x="' + n2(x + wF) + '" y="' + n2(y) + '" width="' + n2(wf - wF) + '" height="' + n2(hh) + '" rx=".7" fill="hsl(162 36% ' + luz + '%)"/>' : '');
-    return [frac < 1 ? vazio(x, y, w, hh) : '', '<g' + anima + '>' + corpo +
-      '<rect x="' + n2(x + .5) + '" y="' + n2(y + .35) + '" width="' + n2(Math.max(0, wf - 1)) + '" height=".75" rx=".35" fill="#FFFFFF" fill-opacity=".38"/>' +
-      '<rect x="' + n2(x) + '" y="' + n2(y + hh - .8) + '" width="' + n2(wf) + '" height=".8" rx=".35" fill="#0E2A22" fill-opacity=".35"/>' +
-      (frac >= 1 ? '<rect x="' + n2(x + wf - .6) + '" y="' + n2(y + .4) + '" width=".6" height="' + n2(hh - .8) + '" fill="#0E2A22" fill-opacity=".22"/>' : '') +
-      '</g>'];
+    return [frac < 1 ? vazio(x, y, w, hh) : '', '<g' + anima + '>' + corpo + '</g>'];
   });
   const vazios = desenhos.map((d) => d[0]).join(""), cheios = desenhos.map((d) => d[1]).join("");
 
@@ -1490,32 +1700,15 @@ function casaEnchendo(nivel, nivelFgts) {
     (nivelFgts > 0 ? ": " + Math.round(nivelFgts * 100) + "% com o FGTS e o resto com a poupança" : " com a poupança"));
   wrap.innerHTML =
     '<svg viewBox="0 0 88 100" aria-hidden="true">' +
-    '<defs>' +
-      '<clipPath id="' + id + '-c"><path d="' + casa + '"/></clipPath>' +
-      '<linearGradient id="' + id + '-v" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".97"/><stop offset="1" stop-color="#ECE5DA" stop-opacity=".9"/></linearGradient>' +
-      '<linearGradient id="' + id + '-k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#CFE6F3" stop-opacity=".9"/><stop offset=".65" stop-color="#F3D9E6" stop-opacity=".8"/><stop offset="1" stop-color="#1F2A2E" stop-opacity=".35"/></linearGradient>' +
-      '<filter id="' + id + '-b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>' +
-      '<filter id="' + id + '-s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".8"/></filter>' +
-      // textura de tijolo: grãos claros e escuros só onde há tijolo
-      '<filter id="' + id + '-t" x="0" y="0" width="100%" height="100%">' +
-        '<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>' +
-        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 .05  0 0 0 0 .16  0 0 0 0 .13  0 0 0 1.3 -.78" result="escuro"/>' +
-        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -.9 .38" result="claro"/>' +
-        '<feComposite in="escuro" in2="SourceAlpha" operator="in" result="e"/>' +
-        '<feComposite in="claro" in2="SourceAlpha" operator="in" result="c"/>' +
-        '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="e"/><feMergeNode in="c"/></feMerge>' +
-      '</filter>' +
-    '</defs>' +
-    '<ellipse cx="44" cy="95" rx="32" ry="3.4" fill="#1F2A2E" opacity=".16" filter="url(#' + id + '-b)"/>' +
-    '<path d="' + casa + '" fill="url(#' + id + '-v)"/>' +
-    '<g clip-path="url(#' + id + '-c)">' + vazios + '<g filter="url(#' + id + '-t)">' + cheios + '</g>' +
-      '<path d="M14 46 L44 19 L56 30" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round" filter="url(#' + id + '-s)"/>' +
-    '</g>' +
-    '<rect x="19" y="62" width="16" height="28" rx="2.5" fill="#F7F3EC" fill-opacity=".9" stroke="#1F2A2E" stroke-opacity=".22" stroke-width=".7"/>' +
-    '<circle cx="31.5" cy="77" r="1" fill="#1F2A2E" fill-opacity=".4"/>' +
-    '<rect x="47" y="56" width="22" height="16" rx="2.5" fill="#F7F3EC" fill-opacity=".9" stroke="#1F2A2E" stroke-opacity=".22" stroke-width=".7"/>' +
-    '<path d="M58 56 V72 M47 64 H69" stroke="#1F2A2E" stroke-opacity=".2" stroke-width=".6"/>' +
-    '<path d="' + casa + '" fill="none" stroke="url(#' + id + '-k)" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '<defs><clipPath id="' + id + '-c"><path d="' + casa + '"/></clipPath></defs>' +
+    '<path d="M6 92.5 H82" stroke="#DCD5C8" stroke-width="1.4" stroke-linecap="round"/>' +
+    '<path d="' + casa + '" fill="#FBF9F5"/>' +
+    '<g clip-path="url(#' + id + '-c)">' + vazios + cheios + '</g>' +
+    '<rect x="19" y="62" width="16" height="28" rx="2.5" fill="#F7F3EC" stroke="#1F2A2E" stroke-width="1.4"/>' +
+    '<circle cx="31.5" cy="77" r="1.1" fill="#1F2A2E"/>' +
+    '<rect x="47" y="56" width="22" height="16" rx="2.5" fill="#F7F3EC" stroke="#1F2A2E" stroke-width="1.4"/>' +
+    '<path d="M58 56 V72 M47 64 H69" stroke="#1F2A2E" stroke-width="1"/>' +
+    '<path d="' + casa + '" fill="none" stroke="#1F2A2E" stroke-width="1.8" stroke-linejoin="round"/>' +
     '</svg>';
   return wrap;
 }
@@ -1541,14 +1734,52 @@ function mostrarResultado(r) {
     box.append(av);
   }
 
+  // Partes do dinheiro vivo (a mesma conta da barra de composição da Análise)
+  const fatias = [{ nome: r.fgts ? "Entrada em dinheiro" : (r.financia ? "Entrada" : r.consorcio ? "Diferença entre a carta e o preço" : "Valor do imóvel"), v: r.entrada - r.fgts }];
+  r.grupos.forEach((g) => { if (!g.vendedor && g.caixa > 0) fatias.push({ nome: g.titulo, v: g.caixa }); });
+  fatias.forEach((f, i) => { f.cor = tomEntre("#1F4D41", "#B3D1C5", fatias.length > 1 ? i / (fatias.length - 1) : 0); });
+  const corDe = (nome) => (fatias.find((f) => f.nome === nome) || {}).cor;
+
   // 1. Dinheiro vivo
   const vivo = el("div", "vivo");
   vivo.append(el("span", "rot", "Dinheiro vivo antes de entrar"));
-  vivo.append(el("span", "num", R(r.vivo)));
+  const numVivo = el("span", "num", R(r.vivo));
+  vivo.append(numVivo);
   if (Math.round(r.vivoMax - r.vivoMin) > 0) {
     vivo.append(el("span", "faixa-vivo", "Pode ficar entre " + R(r.vivoMin) + " e " + R(r.vivoMax) + "."));
   }
+  // Pacote 2 visual, parte 2 (2026-11-29): o número se abre em partes, com valor e porcentagem.
+  const partesVivo = fatias.filter((f) => f.v > 0);
+  if (r.vivo > 0 && partesVivo.length > 1) {
+    const barraV = el("div", "vivo-barra"); barraV.setAttribute("aria-hidden", "true");
+    const leg = el("ul", "leg-vivo"); leg.setAttribute("aria-label", "Partes do dinheiro vivo");
+    // v2 (Revisora, P2-2): porcentagens arredondadas pelo maior resto, para somarem 100%. Só a tela; os valores em reais não mudam.
+    const brutos = partesVivo.map((f) => f.v / r.vivo * 100), pcts = brutos.map(Math.floor);
+    let faltam = 100 - pcts.reduce((a, b) => a + b, 0);
+    brutos.map((b, k) => [b - Math.floor(b), k]).sort((x, y) => y[0] - x[0]).forEach(([, k]) => { if (faltam > 0) { pcts[k]++; faltam--; } });
+    partesVivo.forEach((f, k) => {
+      const s = el("span"); s.style.flexGrow = String(f.v); s.style.background = f.cor; barraV.append(s);
+      const cor = el("span", "cor"); cor.style.background = f.cor; cor.setAttribute("aria-hidden", "true");
+      const li = el("li"); li.append(cor, el("span", "", f.nome), el("span", "lv", R(f.v)), el("span", "lp", pcts[k] + "%")); leg.append(li);
+    });
+    vivo.append(barraV, leg);
+  }
   box.append(vivo);
+  // O número sobe de zero até o total em meio segundo, uma vez por resultado. Com "reduzir movimento", aparece parado.
+  if (!vivoContado) {
+    vivoContado = true;
+    const reduzV = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (!reduzV && r.vivo > 0) {
+      const t0 = performance.now(), dur = 550, alvo = r.vivo;
+      numVivo.textContent = R(0);
+      const passoV = (t) => {
+        const x = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - x, 3);
+        numVivo.textContent = x < 1 ? R(alvo * e) : R(alvo);
+        if (x < 1 && numVivo.isConnected) requestAnimationFrame(passoV);
+      };
+      requestAnimationFrame(passoV);
+    }
+  }
 
   // 2. Falta ou sobra, com a casa que vai se enchendo
   if (r.poupanca) {
@@ -1596,6 +1827,10 @@ function mostrarResultado(r) {
   const pItens = el("div", "ana-painel"); pItens.id = "ana-itens"; pItens.setAttribute("role", "tabpanel");
   const pQuando = el("div", "ana-painel"); pQuando.id = "ana-quando"; pQuando.setAttribute("role", "tabpanel");
   const partes = [["itens", "Por item", pItens], ["quando", "Quando sai do bolso", pQuando]];
+  // Pacote 2 visual (2026-11-29): a parte escolhida é uma peça que desliza de um lado para o outro
+  const marcaSub = el("span", "ana-sub-marca"); marcaSub.setAttribute("aria-hidden", "true");
+  sub.append(marcaSub);
+  sub.classList.toggle("em-quando", subAna === "quando");
   partes.forEach(([id, txt, painel]) => {
     const b = el("button", "ana-sub-op", txt); b.type = "button"; b.id = "sub-" + id;
     b.setAttribute("role", "tab"); b.setAttribute("aria-controls", painel.id);
@@ -1605,6 +1840,7 @@ function mostrarResultado(r) {
     b.addEventListener("click", () => {
       subAna = id;
       partes.forEach(([id2, , p2]) => { p2.hidden = id2 !== id; $("sub-" + id2).setAttribute("aria-selected", String(id2 === id)); });
+      sub.classList.toggle("em-quando", id === "quando");
       const y = topo.getBoundingClientRect().top + window.scrollY - 8;
       if (window.scrollY > y) window.scrollTo(0, y);
     });
@@ -1612,11 +1848,7 @@ function mostrarResultado(r) {
   });
   box.append(sub, pItens, pQuando);
 
-  // 3. A conta, linha por linha, com a barra de composição
-  const fatias = [{ nome: r.fgts ? "Entrada em dinheiro" : (r.financia ? "Entrada" : r.consorcio ? "Diferença entre a carta e o preço" : "Valor do imóvel"), v: r.entrada - r.fgts }];
-  r.grupos.forEach((g) => { if (!g.vendedor && g.caixa > 0) fatias.push({ nome: g.titulo, v: g.caixa }); });
-  fatias.forEach((f, i) => { f.cor = tomEntre("#1F4D41", "#B3D1C5", fatias.length > 1 ? i / (fatias.length - 1) : 0); });
-  const corDe = (nome) => (fatias.find((f) => f.nome === nome) || {}).cor;
+  // 3. A conta, linha por linha, com a barra de composição (as partes, "fatias", são calculadas lá em cima, no cartão do dinheiro vivo)
 
   // Uma seção só: a barra mostra a composição, os grupos abrem item por item e a conta fecha no dinheiro vivo
   const sec = el("div", "secao");
@@ -1626,9 +1858,23 @@ function mostrarResultado(r) {
   barra.setAttribute("aria-label", "Composição do dinheiro vivo: " + fatias.map((f) => f.nome + " " + Math.round(f.v / Math.max(r.vivo, 1) * 100) + "%").join(", "));
   fatias.forEach((f) => { if (f.v > 0) { const s = el("span"); s.style.flexGrow = String(f.v); s.style.background = f.cor; barra.append(s); } });
   sec.append(barra);
-  sec.append(el("p", "dica-edicao", (r.consorcio   // consórcio: Clár.IA, textos/2026-11-29_consorcio-v3.md, 2a
+  // Pacote 2 visual (2026-11-29): fica à vista só a frase do lápis (copiada do texto de sempre); o texto inteiro abre em "Como ler"
+  const dicaCurta = el("div", "dica-curta");
+  dicaCurta.append(el("span", "", "Toque em um valor com lápis para trocar a estimativa pelo real."));
+  const comoLer = el("button", "link", "Como ler"); comoLer.type = "button";
+  comoLer.setAttribute("aria-expanded", String(comoLerAberto)); comoLer.setAttribute("aria-controls", "dica-edicao");
+  dicaCurta.append(comoLer);
+  sec.append(dicaCurta);
+  const dicaInteira = el("p", "dica-edicao"); dicaInteira.id = "dica-edicao"; dicaInteira.hidden = !comoLerAberto;
+  comoLer.addEventListener("click", () => {
+    comoLerAberto = !comoLerAberto; dicaInteira.hidden = !comoLerAberto; comoLer.setAttribute("aria-expanded", String(comoLerAberto));
+  });
+  sec.append(dicaInteira);
+  dicaInteira.append(document.createTextNode((r.consorcio   // consórcio: Clár.IA, textos/2026-11-29_consorcio-v3.md, 2a
     ? "O dinheiro vivo é o que sai do seu bolso: fica de fora o que a carta de crédito paga e o que você parcelar. As parcelas do consórcio aparecem à parte, fora da soma. "
     : "O dinheiro vivo é o que sai do seu bolso: fica de fora o que o banco financia, o FGTS e o que você parcelar. ") + "Toque em um grupo para ver os itens. Toque em um valor com lápis para trocar a estimativa pelo real. No ⓘ você vê a origem. Em alguns itens dá para escolher entre à vista e parcelado."));
+  const listaGrupos = el("div", "lista-grupos");   // Pacote 2 visual: os grupos numa lista só
+  sec.append(listaGrupos);
   r.grupos.forEach((g) => {
     const s = el("details", "grupo");
     if (gruposAbertos.has(g.titulo)) s.open = true;
@@ -1647,6 +1893,13 @@ function mostrarResultado(r) {
     // Vale também para "Ao vendedor" quando a carta é maior que o preço (só "Parte paga pela carta"; observação da Revisora)
     const soFora = r.consorcio && g.itens.length > 0 && g.itens.every((i) => i.fora);
     sm.append(nome, el("span", "g-total", soFora ? "Fora da soma" : g.total ? R(g.total) : "R$ 0"));
+    // Pacote 2 visual: barrinha com a parte do grupo no dinheiro vivo (a mesma conta da barra de composição; só desenho)
+    const parteVivo = g.vendedor ? r.entrada - r.fgts : g.caixa;
+    if (cor && parteVivo > 0 && r.vivo > 0) {
+      const gb = el("span", "g-barra"); gb.setAttribute("aria-hidden", "true");
+      const gi = el("i"); gi.style.width = Math.min(100, parteVivo / r.vivo * 100) + "%"; gi.style.background = cor;
+      gb.append(gi); sm.append(gb);
+    }
     s.append(sm);
     if (g.nota) (Array.isArray(g.nota) ? g.nota : [g.nota]).forEach((t) => s.append(el("p", "nota", t)));
     if (g.exemplo) {   // compra na planta: "Ver um exemplo" (Clár.IA, bloco 1)
@@ -1658,7 +1911,7 @@ function mostrarResultado(r) {
     const lista = el("ul");
     g.itens.forEach((i) => lista.append(itemNaTela(i)));
     s.append(lista);
-    sec.append(s);
+    listaGrupos.append(s);
   });
   const conta = el("ul", "conta");
   const linha = (op, nome, valor, cls) => {
@@ -1721,10 +1974,10 @@ function mostrarResultado(r) {
   $("limparAj").hidden = mexeu === 0;
 }
 
-let idInfo = 0;
 let subAna = "itens";                // parte da Análise que está aberta: "itens" ou "quando"
+let comoLerAberto = false;
+let vivoContado = false;             // Pacote 2 visual: o número do dinheiro vivo sobe uma vez por resultado           // Pacote 2 visual: o texto inteiro de "Como ler" continua aberto quando a conta é refeita
 const gruposAbertos = new Set();   // grupos abertos continuam abertos quando a conta é refeita
-const infoAbertos = new Set();     // idem para os painéis ⓘ
 function tomEntre(a, b, t) {
   const h = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
   const A = h(a), B = h(b);
@@ -1756,20 +2009,17 @@ function itemNaTela(i) {
 
   const meta = el("div", "item-meta");
   if (i.fonte) meta.append(el("span", "fonte fonte-" + i.fonte, FONTES[i.fonte]));   // itens "do seu contrato" ficam sem selo
-  let exp = null;
   const temParc = i.parcelavel && i.ligado;
-  if (i.exp) {
-    const id = "info-" + (++idInfo);
+  if (i.exp) {   // Pacote 2 visual: o ⓘ abre a folha da base, com o mesmo texto de antes
     const bi = el("button", "info", "i"); bi.type = "button";
     bi.setAttribute("aria-label", "Detalhes de " + i.n);
-    exp = el("div", "painel"); exp.id = id;
-    exp.hidden = !infoAbertos.has(i.k);
-    bi.setAttribute("aria-expanded", String(!exp.hidden)); bi.setAttribute("aria-controls", id);
-    (Array.isArray(i.exp) ? i.exp : [i.exp]).forEach((t) => exp.append(el("p", "", t)));
+    bi.setAttribute("aria-haspopup", "dialog"); bi.setAttribute("aria-expanded", "false"); bi.setAttribute("aria-controls", "folha");
     bi.addEventListener("click", () => {
-      exp.hidden = !exp.hidden;
-      bi.setAttribute("aria-expanded", String(!exp.hidden));
-      if (exp.hidden) infoAbertos.delete(i.k); else infoAbertos.add(i.k);
+      const valor = i.fora || i.aConferir ? i.texto : (!i.ligado && i.textoDesligado) ? i.textoDesligado : R(i.v);
+      const metaF = [];
+      if (i.fonte) metaF.push(el("span", "fonte fonte-" + i.fonte, FONTES[i.fonte]));
+      if (i.faixa && i.ligado) metaF.push(el("span", "faixa", R(i.faixa[0]) + " a " + R(i.faixa[1])));
+      abrirFolha(bi, i.n, valor, metaF, Array.isArray(i.exp) ? i.exp : [i.exp]);
     });
     meta.append(bi);
   }
@@ -1784,7 +2034,6 @@ function itemNaTela(i) {
   }
   li.append(meta);
   if (temParc) li.append(comoPagar(i));
-  if (exp) li.append(exp);
   return li;
 }
 
@@ -1889,7 +2138,7 @@ const PASSOS = [
       ? "Esse valor sai da carta, que fica menor. Se a carta que sobra não pagar o imóvel todo, a diferença entra no dinheiro vivo. O limite do lance embutido está no seu contrato."
       : "Esse valor sai do seu bolso e entra no dinheiro vivo.",
     placeholder: "R$ 50.000" },
-  // 1f: começa com 20,8 (NAC-FIN-M01, gravada em 2026-11-29) e o selo Referência; troca para Sua resposta quando a pessoa muda
+  // 1f: começa com 20,8 (BRA-FIN-M01, gravada em 2026-11-29) e o selo Referência; troca para Sua resposta quando a pessoa muda
   { id: "taxaadm", tipo: "pct", quando: consorcioDe, titulo: "Qual é a taxa de administração do seu contrato?",
     dica: "Começamos com 20,8%, a média dos grupos de imóveis formados em 2024, segundo o Banco Central. Troque pelo número do seu contrato. É a taxa do plano inteiro, não por ano." },
   // Pergunta pedida pela Cecíl.IA (opcional). Texto: Chav.IA, revisado pela Clár.IA (textos/2026-11-29_consorcio-v3.md, bloco 3).
@@ -1929,6 +2178,26 @@ const PASSOS = [
   { id: "prazo", tipo: "escolha", quando: (a) => typeof a.guardado === "number", titulo: "Quando você pretende comprar?",
     opcoes: [["0", "Já, nos próximos dias"], ["3", "Em 3 meses"], ["6", "Em 6 meses"], ["12", "Em 1 ano"], ["24", "Em 2 anos"]] }
 ];
+
+/* Pacote 2 visual (2026-11-29): ícones das opções do quiz, em traço, como os das abas. Desenho só, sem texto. */
+const ICONES = {
+  usado: '<path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
+  novo: '<path d="M5 20V8.5L12 4l7 4.5V20M3 20h18M9 11h1.5M13.5 11H15M9 15h1.5M13.5 15H15"/>',
+  pessoa: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+  martelo: '<path d="m13.5 4 6.5 6.5M11 6.5 17.5 13M12.25 5.25l-2.5 2.5 6.5 6.5 2.5-2.5M12.5 11 4 19.5M12 20.5h8"/>',
+  banco: '<path d="M3.5 9.5 12 4.5l8.5 5M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7M3.5 20h17"/>',
+  dinheiro: '<rect x="3" y="6.5" width="18" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/>',
+  grupo: '<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M15.5 15c2.4-.2 4.4 1.2 5 4.5"/>',
+  chave: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+  planta: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h7V4M11 16v4M11 12v1.5M15 12h5"/>'
+};
+const ICONES_OPCAO = {
+  estado: { usado: "usado", novo: "novo" },
+  compra: { direto: "pessoa", leilao: "martelo" },
+  vendedor: { caixa: "banco", outro: "martelo" },
+  fin: { nao: "dinheiro", sim: "banco", consorcio: "grupo" },
+  planta: { pronto: "chave", planta: "planta" }
+};
 
 let atual = "valor";
 const ativos = () => PASSOS.filter((p) => !p.quando || p.quando(resp));
@@ -1984,9 +2253,10 @@ function renderPasso(erroInicial) {
   vt.addEventListener("click", voltar);
   topo.append(vt, el("span", "", "Pergunta " + (i + 1) + " de " + lista.length));
   box.append(topo);
-  const prog = el("div", "prog"); prog.setAttribute("role", "presentation");
-  const barra = el("i"); barra.style.width = (((i + 1) / lista.length) * 100) + "%";
-  prog.append(barra); box.append(prog);
+  // Pacote 2 visual (2026-11-29): um segmento por pergunta; as respondidas em grafite, a de agora em verde chave
+  const prog = el("div", "prog-seg"); prog.setAttribute("role", "presentation");
+  lista.forEach((_, k) => prog.append(el("i", k < i ? "feito" : k === i ? "agora" : "")));
+  box.append(prog);
 
   const q = el("div", "pergunta");
   const h = el("h2", "", p.titulo); h.id = "t-perg"; h.tabIndex = -1;
@@ -1997,11 +2267,10 @@ function renderPasso(erroInicial) {
     const linhaInfo = el("div", "item-meta dica-info");
     const bi = el("button", "info", "i"); bi.type = "button";
     bi.setAttribute("aria-label", "O que é " + p.info[0]); bi.setAttribute("aria-expanded", "false");
-    const pi = el("div", "painel"); pi.hidden = true; pi.id = "info-passo"; bi.setAttribute("aria-controls", pi.id);
-    pi.append(el("p", "", p.info[1]));
-    bi.addEventListener("click", () => { pi.hidden = !pi.hidden; bi.setAttribute("aria-expanded", String(!pi.hidden)); });
+    bi.setAttribute("aria-haspopup", "dialog"); bi.setAttribute("aria-controls", "folha");
+    bi.addEventListener("click", () => abrirFolha(bi, "O que é " + p.info[0] + "?", "", [], [p.info[1]]));   // Pacote 2 visual: na folha da base
     linhaInfo.append(bi, el("span", "", "O que é " + p.info[0] + "?"));
-    q.append(linhaInfo, pi);
+    q.append(linhaInfo);
   }
 
   if (p.tipo === "escolha") {
@@ -2010,9 +2279,12 @@ function renderPasso(erroInicial) {
       const b = el("button", "escolha");
       b.type = "button";
       b.setAttribute("aria-pressed", resp[p.id] === valor ? "true" : "false");
+      const nomeIc = (ICONES_OPCAO[p.id] || {})[valor];   // Pacote 2 visual: ícone só onde ele ajuda a reconhecer a opção
+      if (nomeIc) { const ic = el("span", "ic"); ic.setAttribute("aria-hidden", "true"); ic.innerHTML = '<svg viewBox="0 0 24 24">' + ICONES[nomeIc] + '</svg>'; b.append(ic); }
       const txt = el("span", "txt", rotulo);
       if (sub) txt.append(el("small", "", sub));
-      b.append(txt);
+      const radio = el("span", "radio"); radio.setAttribute("aria-hidden", "true");
+      b.append(txt, radio);
       b.addEventListener("click", () => {
         resp[p.id] = valor;
         if (p.semConta && p.semConta[valor]) { mostrarSemConta(p, p.semConta[valor]); return; }   // leilão: outro banco ou judicial
@@ -2031,7 +2303,7 @@ function renderPasso(erroInicial) {
       acoes.append(ok); q.append(acoes);
     }
   } else if (p.tipo === "pct") {
-    // Percentual com vírgula (ex.: 20,8). Começa com o valor de referência (NAC-FIN-M01).
+    // Percentual com vírgula (ex.: 20,8). Começa com o valor de referência (BRA-FIN-M01).
     const form = el("form"); form.noValidate = true;
     const lab = el("label", "", p.titulo); lab.htmlFor = "campo"; lab.style.cssText = "position:absolute;left:-9999px";
     const inp = el("input"); inp.id = "campo"; inp.type = "text"; inp.inputMode = "decimal"; inp.autocomplete = "off";
@@ -2144,6 +2416,7 @@ function mostrarSemConta(p, txt) {
   const ver = el("button", "btn largo", "Ver em Dúvidas"); ver.type = "button";
   ver.addEventListener("click", () => {
     irPara("duvidas");
+    limparBusca();
     const c = $("leilao-duv"); c.open = true;
     c.scrollIntoView({ block: "start" });
   });
@@ -2161,6 +2434,7 @@ function comecar() {
   $("ana-vazio").hidden = false;
   $("ana-cheio").hidden = true;
   subAna = "itens";
+  vivoContado = false;
   mostrarEstado("quiz");
   irAoPasso("valor");
 }
