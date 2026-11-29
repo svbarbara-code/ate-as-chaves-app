@@ -198,6 +198,12 @@
   .regras-fgts .fonte-lida { font-size: 1rem; opacity: .85; }
   .regras-fgts a { color: var(--texto); font-weight: 600; }
   .rodape-res { font-size: 1rem; }
+  /* Leilão (proposta, 2026-11-29) */
+  .avisos-leilao { border-left: 4px solid var(--linha); padding: 2px 0 2px 12px; margin: 0 0 12px; }
+  .avisos-leilao p { margin: 0 0 4px; font-size: 1rem; }
+  .avisos-leilao p:last-child { margin-bottom: 0; }
+  .dica-info { margin: -10px 0 14px; font-size: 1rem; }
+  .quiz-acoes .btn.sec { margin-top: 0; }
   .acoes { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 8px; }
   .h-item { font-size: 1.5rem; margin: 0 0 12px; }
 
@@ -565,6 +571,33 @@
         <p>Para Guarulhos, São Paulo, Rio de Janeiro e Belo Horizonte, a conta usa uma regra por cidade. Para as outras, usa uma taxa média e avisa que é estimativa. O Até as Chaves não serve para terrenos nem imóveis comerciais.</p>
       </details>
 
+      <!-- Comprar em leilão (proposta, 2026-11-29): texto 14 da Clár.IA, textos/2026-11-29_leilao-v2.md. Sem número, de propósito.
+           Ids por trás das frases: GRU-LEI-001, 002, 004, SAO-LEI-001, GRU-LEI-005 a 008, GRU-LEI-102. -->
+      <details class="regras-fgts" id="leilao-duv">
+        <summary>Comprar em leilão</summary>
+        <p>O app faz a conta para imóveis vendidos pela Caixa.</p>
+        <p>Na compra em leilão, o lance não é o custo todo. Também podem entrar:</p>
+        <ul>
+          <li>a comissão do leiloeiro;</li>
+          <li>o ITBI, que no leilão público de Guarulhos e de São Paulo é calculado sobre o lance;</li>
+          <li>as dívidas de IPTU e de condomínio que o edital ou o anúncio deixa para quem compra;</li>
+          <li>se o imóvel estiver ocupado, a desocupação e o aluguel que você continua pagando enquanto espera;</li>
+          <li>os reparos, porque o imóvel é vendido no estado em que se encontra.</li>
+        </ul>
+        <p><strong>Leilão judicial e leilão de outros bancos:</strong> o app ainda não faz a conta desses casos.</p>
+        <p>As regras mudam de edital para edital. Antes de dar um lance, leia o edital e o anúncio do imóvel. Vale conferir:</p>
+        <ul>
+          <li>se há comissão do leiloeiro e quanto é;</li>
+          <li>quem paga as dívidas de IPTU e de condomínio;</li>
+          <li>se o imóvel está ocupado;</li>
+          <li>se aceita financiamento e FGTS;</li>
+          <li>os prazos para pagar e para assinar a escritura;</li>
+          <li>o que acontece se você desistir.</li>
+        </ul>
+        <p class="fonte-lida">Fonte: Editais da Caixa de leilão público nº 0021/0226 (16/04/2026) e de licitação aberta nº 0010/0326 (07/05/2026), lidos em 29/11/2026.</p>
+        <p class="fonte-lida">Isto é um resumo para você se planejar, não aconselhamento jurídico. Na dúvida sobre um edital, quem responde é um advogado.</p>
+      </details>
+
       <details class="regras-fgts">
         <summary>Regras do FGTS para comprar o imóvel</summary>
         <p>Para usar o FGTS na compra, em geral é preciso:</p>
@@ -701,7 +734,18 @@ const TAXAS = {
   // Faixas de exemplo [mínimo, máximo]; a conta usa o meio da faixa
   saidaAluguel: { pintura: [1500, 2500], reparos: [800, 2200] },
   mudanca: { frete: [800, 1600], montagem: [500, 1500], ligacoes: [300, 700] },
-  casaNova: { itens: [2000, 4000], reparos: [1000, 3000] }
+  casaNova: { itens: [2000, 4000], reparos: [1000, 3000] },
+  // Compra em leilão da Caixa (proposta, 2026-11-29; Chav.IA). Linhas liberadas pela Vitór.IA em
+  // verificacao/2026-11-29_leilao-caixa-v2.md; números de pesquisa-oficial/2026-11-29_leilao-caixa-v2.csv
+  // e pesquisa-mercado/2026-11-29_leilao-caixa.csv. Todas aguardam o sim da Bárbara (planilha com 0 linhas).
+  leilao: {
+    comissaoPct: 0.05,      // GRU-LEI-001 (5% do lance vencedor, leilão público) e GRU-LEI-002 (5% da proposta vencedora, licitação aberta), por fora do lance, BOLSO · aguarda o sim da Bárbara (planilha com 0 linhas)
+    itbiGuarulhos: 0.03,    // GRU-LEI-004 (3,0% do maior lance, só leilão público), BOLSO · aguarda o sim da Bárbara (planilha com 0 linhas)
+    itbiSP: 0.03,           // SAO-LEI-001 (3% do valor arrematado, só leilão público), BOLSO; sem a alíquota do SFH (SAO-LEI-002 está [CONFERIR]) · aguarda o sim da Bárbara (planilha com 0 linhas)
+    esperaMeses: [2, 14]    // GRU-LEI-102 (Mérc.IA, ESTIMATIVA: 2 a 14 meses × aluguel informado; a conta usa o meio), BOLSO · aguarda o sim da Bárbara (planilha com 0 linhas)
+    // Dívidas do edital: GRU-LEI-005 e 006 (leilão, 100% com quem compra), GRU-LEI-007 e 008 (licitação aberta e
+    // venda online, conforme o anúncio). O valor é a resposta da pessoa; o app não cria número · aguarda o sim da Bárbara (planilha com 0 linhas)
+  }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -839,6 +883,28 @@ document.addEventListener("focusin", (e) => { if (e.target.matches("input[type=t
 document.addEventListener("focusout", () => document.body.classList.remove("digitando"));
 
 /* ---------- Conta ---------- */
+// Compra em leilão ou venda de imóvel retomado, só Caixa (proposta, 2026-11-29). Outro banco ou leilão judicial: sem conta.
+const leilaoCaixa = (a) => a.compra === "leilao" && a.vendedor === "caixa";
+// No leilão, o lance substitui o valor do imóvel na conta (opção A, provisória). No caminho direto, é o valor de sempre.
+const precoDe = (a) => (leilaoCaixa(a) && a.lance ? a.lance : a.valor) || 0;
+
+// ITBI no leilão: base = lance. Textos: Clár.IA, textos/2026-11-29_leilao-v2.md, texto 7 (7a, 7b, 7c e a frase extra).
+const ITBI_LEILAO_EXTRA = "Esta regra é do leilão público. Na licitação aberta e na venda pelo site da Caixa, ainda estamos conferindo a regra.";
+function calcularITBILeilao(cidade, lance) {
+  if (cidade === "sp") return { valor: lance * TAXAS.leilao.itbiSP, fonte: "regra", exp: [   // SAO-LEI-001; SAO-LEI-002 fora
+    "O ITBI é o imposto que a prefeitura cobra quando o imóvel muda de dono. No leilão público, São Paulo cobra 3% sobre o valor arrematado, que é o valor do lance vencedor. O imposto fica com quem compra e sai do seu bolso.",
+    "São Paulo tem uma isenção para quem compra o primeiro imóvel, até um valor-limite. Ainda não conferimos as condições, por isso ela não entra na conta.",
+    "A alíquota menor da parte financiada pelo SFH (Sistema Financeiro da Habitação) também não entra aqui. Ainda não confirmamos se ela vale no leilão.",
+    ITBI_LEILAO_EXTRA,
+    "Fonte: Lei 11.154/1991 de São Paulo, art. 7º § 6º e art. 10, e a página do ITBI da Prefeitura de São Paulo."] };
+  if (cidade === "gru") return { valor: lance * TAXAS.leilao.itbiGuarulhos, fonte: "regra", exp: [   // GRU-LEI-004
+    "O ITBI é o imposto que a prefeitura cobra quando o imóvel muda de dono. No leilão público, Guarulhos cobra 3% sobre o maior lance, atualizado. O imposto fica com quem compra e sai do seu bolso.",
+    ITBI_LEILAO_EXTRA,
+    "Fonte: Lei de Guarulhos 8.425/2025, arts. 8º, 9º e 10."] };
+  return { valor: lance * TAXAS.itbiMediaExemplo, fonte: "estimativa", exp:   // exemplo de hoje (2,5%), sobre o lance
+    "O ITBI é o imposto que a prefeitura cobra quando o imóvel muda de dono. Aqui usamos uma taxa média de exemplo (2,5%), calculada sobre o lance. A regra da sua cidade pode ser outra, e a base do cálculo também." };
+}
+
 function calcularITBI(cidade, preco, financiado) {
   if (cidade === "sp") {
     const t = TAXAS.itbiSP;
@@ -854,7 +920,7 @@ function calcularITBI(cidade, preco, financiado) {
 }
 
 const NOMES_CIDADE = { sp: "São Paulo", gru: "Guarulhos", rj: "Rio de Janeiro", bh: "Belo Horizonte", outra: "outra cidade" };
-const FONTES = { regra: "Regra da cidade", referencia: "Referência", resposta: "Sua resposta", estimativa: "Estimativa", ajustado: "Ajustado por você" };
+const FONTES = { regra: "Regra da cidade", referencia: "Referência", resposta: "Sua resposta", estimativa: "Estimativa", ajustado: "Ajustado por você", conferir: "A conferir" };   // "A conferir": itens do leilão sem valor (proposta)
 const ETAPAS = [
   ["docs", "Documentos e advogado", "Antes de assinar"],
   ["banco", "Análise do banco", "Antes do contrato de financiamento"],
@@ -867,7 +933,8 @@ const meio = (f) => (f[0] + f[1]) / 2;
 
 /* Recebe as respostas do quiz */
 function calcular(a) {
-  const preco = a.valor || 0;
+  const leilao = leilaoCaixa(a);
+  const preco = precoDe(a);   // no leilão, o lance
   const cidade = a.cidade;
   const novo = a.estado === "novo";
   const financia = a.fin === "sim";
@@ -920,7 +987,44 @@ function calcular(a) {
       { fonte: "resposta", etapa: "contrato", editavel: false, exp: financia ? "O valor de entrada que você informou. Com financiamento, a entrada vai para o banco, que paga o vendedor junto com o valor financiado." : "O valor do imóvel, pago de uma vez." })]
   });
 
-  const itbi = calcularITBI(cidade, preco, financiado);
+  // Grupo "Leilão" (proposta da Cecíl.IA, provisório): só no caminho de leilão da Caixa. NÃO é grupo do vendedor,
+  // para os itens somarem no dinheiro vivo (PRECISO DE da Júl.IA, simulacoes/2026-11-29_leilao-guarulhos.md, estranheza 1).
+  // Tudo BOLSO. Itens sem valor (aConferir) somam 0 e aparecem como "A conferir", nunca como R$ 0.
+  // Textos: Clár.IA, textos/2026-11-29_leilao-v2.md (6, 8, 9a, 9b, 10 e 13).
+  const ocupado = leilao && (a.ocupado === "sim" || a.ocupado === "naosei");   // "Não sei" = ocupado
+  let dividasAConferir = false;
+  if (leilao) {
+    const itensL = [];
+    itensL.push(item("comissao", "Comissão do leiloeiro", preco * TAXAS.leilao.comissaoPct, { fonte: "referencia", etapa: "contrato", exp: [   // GRU-LEI-001 e 002
+      "O leiloeiro é quem conduz a venda. A comissão dele é de 5% do lance, no leilão, ou da proposta vencedora, na licitação aberta. A comissão do leiloeiro não está no lance. Mas está na conta. Sai do seu bolso. Na venda pelo site da Caixa, confira no anúncio se há comissão.",
+      "Fonte: Editais da Caixa de leilão público nº 0021/0226 (16/04/2026, itens 7.1 e 7.1.1) e de licitação aberta nº 0010/0326 (07/05/2026, itens 8.1 e 8.1.2). Cada edital traz as suas regras."] }));
+    const exp9a = (v) => [   // GRU-LEI-005, 006, 007 e 008
+      "O valor de dívidas que você informou (" + R(v) + "). São IPTU e condomínio atrasados que ficam para quem compra. Sai do seu bolso, antes do registro.",
+      "No leilão da Caixa, essas dívidas ficam inteiras com quem compra. Na licitação aberta e na venda online, vale o anúncio: o IPTU fica com quem compra, e o condomínio até 10% do valor de avaliação. A Caixa paga o que passar disso. Se o anúncio não falar do condomínio, a Caixa paga o condomínio todo."];
+    if (typeof a.dividas === "number") {
+      itensL.push(item("dividas", "Dívidas de IPTU e condomínio", a.dividas, { fonte: "resposta", etapa: "registro", exp: exp9a(a.dividas) }));
+    } else {
+      const d = item("dividas", "A conferir no edital", 0, { fonte: "conferir", etapa: "registro",
+        exp: "Dívidas de IPTU e condomínio podem ficar com quem compra. O valor está no edital ou no anúncio do imóvel. Por isso este item ainda não entra na soma. Quando você souber, toque aqui e informe o valor." });
+      if (d.ajustado) { d.n = "Dívidas de IPTU e condomínio"; d.exp = exp9a(d.v); }
+      else { d.aConferir = true; d.texto = "A conferir"; dividasAConferir = true; }
+      itensL.push(d);
+    }
+    if (ocupado) {
+      itensL.push({ k: "desocupacao", n: "Desocupação", v: 0, def: 0, aConferir: true, texto: "Sem estimativa ainda", ligado: true, parcelas: 1,
+        fonte: "conferir", etapa: "mudanca", editavel: false,   // GRU-LEI-101 está [CONFERIR]: sem número
+        exp: "Se alguém mora no imóvel, a saída dele fica por sua conta. Ela pode ser por acordo ou por uma ação na Justiça, chamada imissão na posse, que é o pedido ao juiz para você entrar no imóvel. Esse custo existe, mas ainda não temos uma estimativa em que se possa confiar. Por isso ele não entra na soma." });
+      if (aluguel) {   // só para quem mora de aluguel (escolha provisória)
+        const alug = a.aluguelval || 0, me = TAXAS.leilao.esperaMeses;   // GRU-LEI-102
+        itensL.push(faixa("aluguelEspera", "Aluguel durante a espera", [me[0] * alug, me[1] * alug], { fonte: "estimativa", etapa: "mudanca",
+          exp: "Enquanto o imóvel não fica livre, você continua pagando o aluguel de hoje. Num estudo da USP com ações na Justiça da capital de São Paulo, de 2018 e 2019, a saída levou cerca de 200 dias em média. Com base nele, o app estima de 2 a 14 meses de aluguel. É uma estimativa: os prazos de hoje podem ser outros. A conta usa o meio da faixa: " +
+            meio(me) + " meses de " + R(alug) + ". Sai do seu bolso." }));
+      }
+    }
+    grupos.push({ titulo: "Leilão", nota: "O lance é só uma parte do custo. Estes itens só aparecem quando a compra é em leilão.", itens: itensL });
+  }
+
+  const itbi = leilao ? calcularITBILeilao(cidade, preco) : calcularITBI(cidade, preco, financiado);
   grupos.push({ titulo: "Impostos", itens: [item("itbi", "ITBI (imposto da prefeitura)", itbi.valor,
     { fonte: itbi.fonte, exp: itbi.exp, etapa: "registro", editavel: false })] });
 
@@ -986,7 +1090,8 @@ function calcular(a) {
     titulo: "Início da vida no lar novo",
     itens: [
       faixa("itensCasa", "Itens básicos de casa", c.itens, { opcional: true, parcelavel: true, etapa: "lar", exp: "Exemplo." }),
-      faixa("reparosCasa", "Pequenos reparos", c.reparos, { opcional: true, parcelavel: true, etapa: "lar", exp: "Exemplo." })
+      faixa("reparosCasa", leilao ? "Reparos" : "Pequenos reparos", c.reparos, { opcional: true, parcelavel: true, etapa: "lar",   // valor: exemplo de hoje (GRU-LEI-103 fora)
+        exp: leilao ? "No leilão, o imóvel é vendido no estado em que se encontra: do jeito que está, sem conserto antes da venda. Por isso os reparos podem ser maiores que num imóvel comum. O valor aqui é só um exemplo. Toque nele para trocar pelo seu orçamento." : "Exemplo." })
     ]
   });
 
@@ -1027,7 +1132,7 @@ function calcular(a) {
   }
 
   return { preco, cidade, novo, entrada, financiado, fgts, avisoFgts, grupos, custoTotal, vivo, vivoMin, vivoMax,
-           parcelados, porMes, etapas, poupanca, financia };
+           parcelados, porMes, etapas, poupanca, financia, leilao, ocupado, dividasAConferir };
 }
 
 
@@ -1152,6 +1257,16 @@ function mostrarResultado(r) {
   box.append(el("p", "contexto",
     "Imóvel " + (r.novo ? "novo" : "usado") + " de " + R(r.preco) + " em " + NOMES_CIDADE[r.cidade] + ", " +
     (r.financia ? "com financiamento." : "pago à vista.")));
+  // Avisos do leilão: Clár.IA, textos/2026-11-29_leilao-v2.md, textos 15, 16 e 17
+  const avisosLeilao = [];
+  if (r.leilao) {
+    avisosLeilao.push("No leilão, a conta usa o lance e soma o que vem junto com ele. Alguns custos dependem do edital.");
+    if (r.dividasAConferir) avisosLeilao.push("As dívidas do edital ainda não estão na soma. Quando você ler o edital, volte e informe o valor.");
+    if (r.ocupado) avisosLeilao.push("A desocupação ainda não tem estimativa e não está na soma.");
+    const av = el("div", "avisos-leilao");
+    avisosLeilao.forEach((t) => av.append(el("p", "", t)));
+    box.append(av);
+  }
 
   // 1. Dinheiro vivo
   const vivo = el("div", "vivo");
@@ -1281,6 +1396,7 @@ function mostrarResultado(r) {
     (r.financia ? " O banco financia " + R(r.financiado) + "." : "") +
     (r.parcelados.length ? " As parcelas por mês aparecem em “Quando sai do bolso”." : "")));
   if (r.avisoFgts) pItens.append(el("p", "rodape-res", r.avisoFgts));
+  avisosLeilao.forEach((t) => pItens.append(el("p", "rodape-res", t)));
 
   // 4. Parcelados (aparecem em "Quando sai do bolso", depois da linha do tempo)
   let parceladosSec = null;
@@ -1335,12 +1451,12 @@ function itemNaTela(i) {
 
   const topo = el("div", "item-top");
   topo.append(el("span", "item-nome", i.n));
-  if (i.fora) {
+  if (i.fora || (i.aConferir && !i.editavel)) {
     topo.append(el("span", "v", i.texto));
   } else if (i.editavel && i.ligado) {
     const b = el("button", "valor-edit"); b.type = "button"; b.dataset.k = i.k; b.dataset.foco = i.k + "-valor";
-    b.setAttribute("aria-label", "Editar " + i.n + ", hoje " + R(i.v));
-    b.append(document.createTextNode(R(i.v)));
+    b.setAttribute("aria-label", i.aConferir ? "Informar " + i.n + ", hoje " + i.texto : "Editar " + i.n + ", hoje " + R(i.v));
+    b.append(document.createTextNode(i.aConferir ? i.texto : R(i.v)));
     const lap = el("span", "lapis"); lap.setAttribute("aria-hidden", "true");
     lap.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>';
     b.append(lap);
@@ -1362,7 +1478,7 @@ function itemNaTela(i) {
     exp = el("div", "painel"); exp.id = id;
     exp.hidden = !infoAbertos.has(i.k);
     bi.setAttribute("aria-expanded", String(!exp.hidden)); bi.setAttribute("aria-controls", id);
-    if (i.exp) exp.append(el("p", "", i.exp));
+    (Array.isArray(i.exp) ? i.exp : [i.exp]).forEach((t) => exp.append(el("p", "", t)));
     bi.addEventListener("click", () => {
       exp.hidden = !exp.hidden;
       bi.setAttribute("aria-expanded", String(!exp.hidden));
@@ -1433,6 +1549,8 @@ function comoPagar(i) {
 const resp = { ajustes: {}, ligado: {}, parcelas: {} };   // tudo só na memória
 let ultimo = null;                                         // último resultado calculado
 
+// Passos do leilão (proposta, 2026-11-29): textos da Clár.IA, textos/2026-11-29_leilao-v2.md (1 a 5 e 5b).
+const DICA_LEILAO_FIN = "Só vale se o anúncio aceitar, e o crédito precisa estar aprovado antes do lance.";   // texto 5b
 const PASSOS = [
   { id: "valor", tipo: "dinheiro", titulo: "Quanto custa o imóvel?",
     dica: "Use o valor combinado com o vendedor.", placeholder: "R$ 500.000" },
@@ -1441,12 +1559,29 @@ const PASSOS = [
     opcoes: [["sp", "São Paulo"], ["gru", "Guarulhos"], ["rj", "Rio de Janeiro"], ["bh", "Belo Horizonte"], ["outra", "Outra cidade"]] },
   { id: "estado", tipo: "escolha", titulo: "O imóvel é novo ou usado?",
     opcoes: [["usado", "Usado"], ["novo", "Novo", "Na planta ou recém-construído"]] },
-  { id: "fin", tipo: "escolha", titulo: "Você vai financiar?",
+  { id: "compra", tipo: "escolha", titulo: "Como você vai comprar?",   // texto 1
+    opcoes: [["direto", "Direto do vendedor", "Com o dono ou pela imobiliária"],
+             ["leilao", "Em leilão ou venda de imóvel retomado", "Imóvel vendido pelo banco, em leilão ou pela internet"]] },
+  { id: "vendedor", tipo: "escolha", quando: (a) => a.compra === "leilao", titulo: "Quem está vendendo?",   // texto 2
+    opcoes: [["caixa", "Caixa", "Leilão, licitação aberta ou venda pelo site da Caixa"],
+             ["outro", "Outro banco ou leilão judicial", "Ainda sem conta no app"]],
+    semConta: { outro: { titulo: "Por enquanto, a conta é só para imóveis da Caixa.", texto: "Em Dúvidas, contamos o que conferir no edital." } } },
+  { id: "lance", tipo: "dinheiro", quando: leilaoCaixa, titulo: "Qual é o valor do lance?",   // texto 3 (opção A: pré-preenchido)
+    dica: "No leilão, a conta usa o lance no lugar do valor do imóvel. Já preenchemos com o valor que você informou no começo. Se o seu lance for outro, troque aqui.",
+    placeholder: "R$ 500.000", preenche: (a) => a.valor },
+  { id: "ocupado", tipo: "escolha", quando: leilaoCaixa, titulo: "O imóvel está ocupado?",   // texto 4
+    dica: "Se você não souber, a conta trata como ocupado. Assim os custos da espera já aparecem.",
+    opcoes: [["nao", "Não", "Está vazio"], ["sim", "Sim", "Alguém mora nele"], ["naosei", "Não sei"]] },
+  { id: "dividas", tipo: "dinheiro", quando: leilaoCaixa, titulo: "Quanto de dívida de IPTU e condomínio o edital deixa para você?",   // texto 5
+    dica: "Edital é o documento com as regras da venda. No leilão da Caixa, as dívidas de IPTU e de condomínio ficam com quem compra, sem limite. Na licitação aberta e na venda online, vale o anúncio do imóvel: o IPTU fica com quem compra, e o condomínio até 10% do valor de avaliação. A Caixa paga o que passar disso.",
+    info: ["valor de avaliação", "É o valor que a Caixa dá ao imóvel e mostra no anúncio. Pode ser diferente do lance."],
+    placeholder: "R$ 3.000", outro: ["naoli", "Ainda não li o edital"] },
+  { id: "fin", tipo: "escolha", titulo: "Você vai financiar?", dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_FIN : "",
     opcoes: [["sim", "Sim, vou financiar", "O banco paga o restante do valor"], ["nao", "Não, vou pagar à vista"]] },
   { id: "entrada", tipo: "dinheiro", quando: (a) => a.fin === "sim", titulo: "Qual será o valor da entrada?",
-    dica: (a) => "Os bancos costumam financiar até 80% do imóvel. Para este imóvel, a entrada mínima é de " + R(a.valor * (1 - TAXAS.limiteFinanciamento)) + ".",
+    dica: (a) => "Os bancos costumam financiar até 80% do imóvel. Para este imóvel, a entrada mínima é de " + R(precoDe(a) * (1 - TAXAS.limiteFinanciamento)) + ".",
     placeholder: "R$ 100.000", chips: [20, 30, 40] },
-  { id: "fgts", tipo: "escolha", titulo: "Vai usar FGTS na entrada?",
+  { id: "fgts", tipo: "escolha", titulo: "Vai usar FGTS na entrada?", dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_FIN : "",
     opcoes: [["nao", "Não"], ["sim", "Sim"]] },
   { id: "fgtsval", tipo: "dinheiro", quando: (a) => a.fgts === "sim", titulo: "Quanto do FGTS você vai usar?",
     dica: "O FGTS entra na entrada. Se for maior que a entrada que você informou, a entrada aumenta e o financiamento diminui.", placeholder: "R$ 40.000" },
@@ -1530,6 +1665,16 @@ function renderPasso(erroInicial) {
   q.append(h);
   const dica = typeof p.dica === "function" ? p.dica(resp) : p.dica;
   if (dica) q.append(el("p", "dica", dica));
+  if (p.info) {   // ⓘ com a explicação de um termo da dica
+    const linhaInfo = el("div", "item-meta dica-info");
+    const bi = el("button", "info", "i"); bi.type = "button";
+    bi.setAttribute("aria-label", "O que é " + p.info[0]); bi.setAttribute("aria-expanded", "false");
+    const pi = el("div", "painel"); pi.hidden = true; pi.id = "info-passo"; bi.setAttribute("aria-controls", pi.id);
+    pi.append(el("p", "", p.info[1]));
+    bi.addEventListener("click", () => { pi.hidden = !pi.hidden; bi.setAttribute("aria-expanded", String(!pi.hidden)); });
+    linhaInfo.append(bi, el("span", "", "O que é " + p.info[0] + "?"));
+    q.append(linhaInfo, pi);
+  }
 
   if (p.tipo === "escolha") {
     const grade = el("div", "escolhas");
@@ -1540,7 +1685,7 @@ function renderPasso(erroInicial) {
       const txt = el("span", "txt", rotulo);
       if (sub) txt.append(el("small", "", sub));
       b.append(txt);
-      b.addEventListener("click", () => { resp[p.id] = valor; avancar(); });
+      b.addEventListener("click", () => { resp[p.id] = valor; if (p.semConta && p.semConta[valor]) mostrarSemConta(p, p.semConta[valor]); else avancar(); });
       grade.append(b);
     });
     q.append(grade);
@@ -1549,16 +1694,22 @@ function renderPasso(erroInicial) {
     const lab = el("label", "", p.titulo); lab.htmlFor = "campo"; lab.style.cssText = "position:absolute;left:-9999px";
     const inp = el("input"); inp.id = "campo"; inp.type = "text"; inp.inputMode = "numeric"; inp.autocomplete = "off";
     inp.placeholder = p.placeholder || "";
-    if (typeof resp[p.id] === "number" && resp[p.id] > 0) inp.value = "R$ " + resp[p.id].toLocaleString("pt-BR");
+    const pre = typeof resp[p.id] === "number" ? resp[p.id] : (p.preenche ? p.preenche(resp) : 0);   // o lance já vem com o valor do imóvel
+    if (typeof pre === "number" && pre > 0) inp.value = "R$ " + pre.toLocaleString("pt-BR");
     inp.addEventListener("input", () => { const n = lerDinheiro(inp); inp.value = n ? "R$ " + n.toLocaleString("pt-BR") : ""; });
     form.append(lab, inp);
 
-    if (p.zero || p.pular) {
+    if (p.zero || p.pular || p.outro) {
       const z = el("div", "chips");
       if (p.zero) {
         const bz = el("button", "chip", p.zero); bz.type = "button";
         bz.addEventListener("click", () => { resp[p.id] = 0; avancar(); });
         z.append(bz);
+      }
+      if (p.outro) {   // ex.: "Ainda não li o edital"
+        const bo = el("button", "chip", p.outro[1]); bo.type = "button";
+        bo.addEventListener("click", () => { resp[p.id] = p.outro[0]; avancar(); });
+        z.append(bo);
       }
       if (p.pular) {
         const bp = el("button", "chip", p.pular); bp.type = "button";
@@ -1572,7 +1723,7 @@ function renderPasso(erroInicial) {
       const chips = el("div", "chips");
       p.chips.forEach((pc) => {
         const c = el("button", "chip", pc + "% do valor"); c.type = "button";
-        c.addEventListener("click", () => { const n = Math.round(resp.valor * pc / 100); inp.value = "R$ " + n.toLocaleString("pt-BR"); });
+        c.addEventListener("click", () => { const n = Math.round(precoDe(resp) * pc / 100); inp.value = "R$ " + n.toLocaleString("pt-BR"); });
         chips.append(c);
       });
       form.append(chips);
@@ -1591,9 +1742,9 @@ function renderPasso(erroInicial) {
       const n = lerDinheiro(inp);
       if (!n) { erro.textContent = "Digite um valor para continuar."; return; }
       if (p.id === "entrada") {
-        const minima = resp.valor * (1 - TAXAS.limiteFinanciamento);
+        const minima = precoDe(resp) * (1 - TAXAS.limiteFinanciamento);
         if (n < minima) { erro.textContent = "Os bancos costumam financiar até 80%. A entrada mínima seria " + R(minima) + "."; return; }
-        if (n > resp.valor) { erro.textContent = "A entrada não pode ser maior que o valor do imóvel."; return; }
+        if (n > precoDe(resp)) { erro.textContent = "A entrada não pode ser maior que o valor do imóvel."; return; }
       }
       resp[p.id] = n;
       inp.blur();
@@ -1602,6 +1753,36 @@ function renderPasso(erroInicial) {
     q.append(form);
   }
   box.append(q);
+}
+
+// "Outro banco ou leilão judicial": tela no lugar do próximo passo, sem conta (texto 2), com caminho de volta
+function mostrarSemConta(p, txt) {
+  const box = $("quiz");
+  box.replaceChildren();
+  const topo = el("div", "quiz-topo");
+  const vt = el("button", "voltar-topo"); vt.type = "button";
+  vt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  vt.append(document.createTextNode("Voltar"));
+  vt.addEventListener("click", () => irAoPasso(p.id));
+  topo.append(vt);
+  box.append(topo);
+  const q = el("div", "pergunta");
+  const h = el("h2", "", txt.titulo); h.id = "t-perg"; h.tabIndex = -1;
+  q.append(h, el("p", "dica", txt.texto));
+  const acoes = el("div", "quiz-acoes");
+  const ver = el("button", "btn largo", "Ver em Dúvidas"); ver.type = "button";
+  ver.addEventListener("click", () => {
+    irPara("duvidas");
+    const c = $("leilao-duv"); c.open = true;
+    c.scrollIntoView({ block: "start" });
+  });
+  const volta = el("button", "btn sec largo", "Voltar"); volta.type = "button";
+  volta.addEventListener("click", () => irAoPasso(p.id));
+  acoes.append(ver, volta);
+  q.append(acoes);
+  box.append(q);
+  window.scrollTo(0, 0);
+  h.focus({ preventScroll: true });
 }
 
 function comecar() {
@@ -1637,8 +1818,8 @@ function editarValor(li, i) {
   const form = el("form", "edita"); form.noValidate = true;
   const inp = el("input"); inp.type = "text"; inp.inputMode = "numeric"; inp.autocomplete = "off";
   inp.setAttribute("aria-label", "Novo valor para " + i.n);
-  inp.placeholder = R(i.def);
-  inp.value = "R$ " + Math.round(i.v).toLocaleString("pt-BR");
+  inp.placeholder = i.aConferir ? "R$" : R(i.def);
+  inp.value = i.aConferir ? "" : "R$ " + Math.round(i.v).toLocaleString("pt-BR");
   inp.addEventListener("input", () => {
     const d = inp.value.replace(/\D/g, "");
     inp.value = d === "" ? "" : "R$ " + Number(d).toLocaleString("pt-BR");   // "R$ 0" vale zero; vazio volta à estimativa
@@ -1646,7 +1827,7 @@ function editarValor(li, i) {
   const ok = el("button", "btn", "Salvar"); ok.type = "submit";
   const cancelar = el("button", "link", "Cancelar"); cancelar.type = "button";
   form.append(inp, ok, cancelar);
-  if (i.k in resp.ajustes) {
+  if (i.k in resp.ajustes && !(i.k === "dividas" && typeof resp.dividas !== "number")) {
     const est = el("button", "link", "Usar estimativa (" + R(i.def) + ")"); est.type = "button";
     est.addEventListener("click", () => { delete resp.ajustes[i.k]; atualizarResultado(i.k); });
     form.append(est);
