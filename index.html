@@ -555,6 +555,25 @@
   nav.abas button[aria-current="page"] { opacity: 1; font-weight: 600; }
   nav.abas button[aria-current="page"] span { border-bottom-color: #FFFFFF; }
   .abas-marca { background: rgba(255,255,255,.18) !important; }
+
+  /* ===== Mais cara de recibo (2026-12-04, opção B): textura, serrilha em cima, cabeçalho, pontilhado, total com linha dupla, código de barras, impressão ===== */
+  .tela > .wrap { background-image: radial-gradient(rgba(23,69,122,.035) 1px, transparent 1px); background-size: 3px 3px; }
+  .tela > .wrap::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px;
+    background: radial-gradient(circle at 6px 0, transparent 5.5px, var(--fundo) 6px) repeat-x; background-size: 12px 12px; }
+  .tela > .wrap { border-radius: 0; margin-top: 12px; }
+  .recibo-topo { text-align: center; font-family: var(--mono); display: flex; flex-direction: column; gap: 1px; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 2px dashed var(--linha); }
+  .recibo-topo b { font-weight: 600; letter-spacing: .12em; }
+  .recibo-topo span { font-size: .875rem; }
+  #resultado .vivo { background: transparent; border: 0; border-radius: 0; border-top: 4px double var(--texto); border-bottom: 2px dashed var(--linha); padding: 12px 0; }
+  #resultado .vivo .rot { font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; font-size: .9375rem; }
+  ul.leg-vivo li > span:nth-child(2) { display: flex; align-items: flex-end; gap: 6px; }
+  ul.leg-vivo li > span:nth-child(2)::after { content: ""; flex: 1; min-width: 12px; border-bottom: 2px dotted #B9C3CF; transform: translateY(-4px); }
+  ul.leg-vivo .lv, ul.leg-vivo .lp { font-family: var(--mono); }
+  .recibo-pe { margin: 8px 0 4px; text-align: center; font-family: var(--mono); font-size: .875rem; font-weight: 600; }
+  .recibo-pe .barras { height: 34px; margin-bottom: 6px; background: repeating-linear-gradient(90deg, var(--texto) 0 2px, transparent 2px 4px, var(--texto) 4px 5px, transparent 5px 8px, var(--texto) 8px 11px, transparent 11px 12px, var(--texto) 12px 13px, transparent 13px 16px); }
+  @keyframes imprime { from { clip-path: inset(0 0 100% 0); transform: translateY(-24px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+  #resultado:not([hidden]) { animation: imprime 1.2s steps(24, end); }
+  @media (prefers-reduced-motion: reduce) { #resultado:not([hidden]) { animation: none; } }
 </style>
 
 <!-- ===== Moldura de iPhone no computador (pedido da Bárbara, 2026-11-28; Chav.IA) =====
@@ -665,12 +684,14 @@
 
       <!-- Resultado -->
       <div id="resultado" hidden>
+        <div class="recibo-topo"><b>ATÉ AS CHAVES</b><span>COMPROVANTE DE ESTIMATIVA</span><span id="recibo-data"></span></div>
         <h2 id="t-res" tabindex="-1">Seu custo até as chaves</h2>
         <div id="res-corpo"></div>
         <button class="btn largo" type="button" id="verAnalise">Ver item por item</button>
         <div class="acoes">
           <button class="link" type="button" id="refazer">Refazer as respostas</button>
         </div>
+        <div class="recibo-pe"><div class="barras" aria-hidden="true"></div>ESTIMATIVA · NÃO É COTAÇÃO OFICIAL</div>
       </div>
     </div>
   </section>
@@ -2004,6 +2025,9 @@ function casaEnchendo(nivel, nivelFgts) {
 
 function mostrarResultado(r) {
   const box = $("res-corpo");
+  // Cabeçalho de recibo (2026-12-04): data e hora do aparelho e um número só de enfeite; nada é guardado.
+  const agora = new Date(), d2 = (n) => String(n).padStart(2, "0");
+  $("recibo-data").textContent = d2(agora.getDate()) + "/" + d2(agora.getMonth() + 1) + "/" + agora.getFullYear() + " " + d2(agora.getHours()) + ":" + d2(agora.getMinutes());
   box.replaceChildren();
 
   // O resumo do Início cabe em uma tela; o detalhe fica na aba Análise
