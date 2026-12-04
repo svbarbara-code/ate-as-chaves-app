@@ -1909,12 +1909,15 @@ function calcular(a) {
     g.itens.forEach((i) => {
       if (i.fora || !i.ligado) return;
       g.total += i.v;
-      if (i.parcelas > 1) { parcelados.push(i); return; }
-      g.caixa += i.v;
+      // Parcelado: só a 1ª parcela entra no dinheiro vivo (costuma cair antes das chaves); as outras viram contas mensais
+      const n = i.parcelas > 1 ? i.parcelas : 1;
+      if (n > 1) parcelados.push(i);
+      const agora = i.v / n;
+      g.caixa += agora;
       if (!g.vendedor) {
-        minExtra += i.faixa ? i.faixa[0] : i.v;
-        maxExtra += i.faixa ? i.faixa[1] : i.v;
-        etapas[i.etapa] += i.v;
+        minExtra += (i.faixa ? i.faixa[0] : i.v) / n;
+        maxExtra += (i.faixa ? i.faixa[1] : i.v) / n;
+        etapas[i.etapa] += agora;
       }
     });
   });
@@ -2250,7 +2253,7 @@ function mostrarResultado(r) {
   if (r.fgts || parcelado > 0.5) {
     linha("", "Soma dos grupos", soma);
     if (r.fgts) linha("−", "FGTS", r.fgts);
-    if (parcelado > 0.5) linha("−", "Parcelados (viram contas mensais)", parcelado);
+    if (parcelado > 0.5) linha("−", "Parcelas seguintes (viram contas mensais)", parcelado);
   }
   linha("=", "Dinheiro vivo", r.vivo, "total");
   sec.append(conta);
@@ -2267,7 +2270,7 @@ function mostrarResultado(r) {
   if (r.parcelados.length) {
     const sec = el("div", "parcelados");
     sec.append(el("h3", "", "Parcelados: " + R(r.porMes) + " por mês"));
-    sec.append(el("p", "", "Estes saem do dinheiro vivo e viram contas mensais. A primeira parcela pode cair antes das chaves."));
+    sec.append(el("p", "", "A primeira parcela de cada item já está no dinheiro vivo, porque costuma cair antes das chaves. As outras viram contas mensais."));
     const ul = el("ul", "conta");
     r.parcelados.forEach((i) => {
       const li = el("li");
