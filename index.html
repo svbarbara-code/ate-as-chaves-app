@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Até as Chaves — Seu custo total até as chaves</title>
 <meta name="description" content="Veja quanto a compra do primeiro imóvel custa de verdade até receber as chaves, item por item, e quanto de dinheiro vivo você precisa ter.">
-<meta name="theme-color" content="#F7F3EC">
+<meta name="theme-color" content="#17457A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-750x1334.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --fundo: #F7F3EC;
@@ -524,6 +524,37 @@
   body.com-folha { overflow: hidden; }
   .info[aria-expanded="true"] { background: var(--texto); color: var(--fundo); }
   @media (prefers-reduced-motion: reduce) { .folha, .folha-fundo, .vivo-barra span { transition: none !important; } }
+
+  /* ===================== Visual "Recibo na planta" (2026-12-04): fundo azul de planta, telas como comprovante ===================== */
+  :root {
+    --planta: #17457A; --planta-escura: #103561; --planta-clara: #CFE0F5;
+    --fundo: #FFFDF8; --cartao: #FFFFFF; --linha: #D9DEE5; --trilho: #EEF1F5;
+    --destaque: #17457A; --destaque-claro: #E6EEF8;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --sombra: 0 1px 2px rgba(16,53,97,.06);
+  }
+  html, body { background-color: var(--planta);
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 24px 24px; }
+  body { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  h1, h2, h3, .previa-num, .vivo .num, .ana-topo .num { font-family: "IBM Plex Sans", system-ui, sans-serif; letter-spacing: -.01em; }
+  .tela { padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: 24px; }
+  .tela > .wrap { background: var(--fundo); border-radius: 6px 6px 0 0; padding-top: 22px; padding-bottom: 8px; position: relative;
+    box-shadow: 0 14px 30px -12px rgba(5,20,40,.55); width: calc(100% - 24px); }
+  .tela > .wrap::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px; background-color: var(--fundo);
+    background-image: radial-gradient(circle at 7px 14px, var(--planta) 6px, transparent 6.5px); background-size: 14px 14px; background-repeat: repeat-x; }
+  .marca { padding-bottom: 14px; border-bottom: 2px dashed var(--linha); }
+  .num, .v, .val, .g-total, .saldo, .faixa, .valor-edit, .taxa, .vezes-num, .vezes-valor, .pote-pct, .previa-num, .vivo .num, .ana-topo .num { font-family: var(--mono); font-weight: 600; }
+  .vivo .num { font-size: clamp(2rem, 9.5vw, 2.8rem); }
+  ul.conta li { border-bottom: 2px dotted var(--linha); }
+  .vivo, #resultado .vivo, .ana-topo { background: var(--destaque-claro); border: 1px solid #C3D3E8; border-left-width: 1px; }
+  .cartao, .poupanca, .regras-fgts, .bloco, .previa, .cta-card { box-shadow: none; }
+  .btn { border-radius: 8px; box-shadow: none; }
+  nav.abas { background: var(--planta-escura); border-top: 0; }
+  nav.abas button { color: #FFFFFF; opacity: .72; font-family: var(--mono); font-weight: 400; text-transform: uppercase; letter-spacing: .04em; font-size: .8125rem; }
+  nav.abas button[aria-current="page"] { opacity: 1; font-weight: 600; }
+  nav.abas button[aria-current="page"] span { border-bottom-color: #FFFFFF; }
+  .abas-marca { background: rgba(255,255,255,.18) !important; }
 </style>
 
 <!-- ===== Moldura de iPhone no computador (pedido da Bárbara, 2026-11-28; Chav.IA) =====
@@ -541,14 +572,14 @@
   .moldura-iphone::before, .moldura-iphone::after { content: ""; position: absolute; width: 4px; background: #3A454A; border-radius: 2px; }
   .moldura-iphone::before { left: -6px; top: 180px; height: 64px; box-shadow: 0 90px 0 #3A454A; }
   .moldura-iphone::after { right: -6px; top: 250px; height: 100px; }
-  .moldura-tela { position: absolute; inset: 14px; border-radius: 54px; overflow: hidden; background: #F7F3EC; display: flex; flex-direction: column; }
+  .moldura-tela { position: absolute; inset: 14px; border-radius: 54px; overflow: hidden; background: #17457A; display: flex; flex-direction: column; }
   .moldura-status { height: 54px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 34px 0 46px;
-    font: 600 17px/1 "Source Sans 3", -apple-system, sans-serif; color: #1F2A2E; position: relative; }
+    font: 600 17px/1 "Source Sans 3", -apple-system, sans-serif; color: #FFFFFF; position: relative; }
   .moldura-ilha { position: absolute; left: 50%; top: 11px; width: 126px; height: 37px; margin-left: -63px; border-radius: 20px; background: #000; }
   .moldura-icones { display: flex; gap: 6px; align-items: center; }
-  .moldura-tela iframe { flex: 1; width: 100%; border: 0; display: block; background: #F7F3EC; }
+  .moldura-tela iframe { flex: 1; width: 100%; border: 0; display: block; background: #17457A; }
   .moldura-home { height: 30px; flex: none; display: flex; align-items: center; justify-content: center; }
-  .moldura-home span { width: 134px; height: 5px; border-radius: 3px; background: #1F2A2E; }
+  .moldura-home span { width: 134px; height: 5px; border-radius: 3px; background: #FFFFFF; }
   .moldura-rodape { width: 430px; border-top: 1px solid #DCD5C8; padding-top: 8px; display: flex; justify-content: space-between;
     font: 400 14px/1.2 "Source Sans 3", sans-serif; color: #1F2A2E; }
   .moldura-rodape strong { font-weight: 600; }
@@ -567,8 +598,8 @@
       '<div class="moldura-escala"><div class="moldura-iphone"><div class="moldura-tela">' +
         '<div class="moldura-status"><span class="moldura-hora"></span><span class="moldura-ilha" aria-hidden="true"></span>' +
           '<span class="moldura-icones" aria-hidden="true">' +
-            '<svg width="18" height="13" viewBox="0 0 18 13"><path d="M9 12.5 6.4 9.7a3.7 3.7 0 0 1 5.2 0zM3.8 7.1a7.4 7.4 0 0 1 10.4 0l-1.3 1.3a5.6 5.6 0 0 0-7.8 0zM1.2 4.5a11 11 0 0 1 15.6 0l-1.3 1.3a9.2 9.2 0 0 0-13 0z" fill="#1F2A2E"/></svg>' +
-            '<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#1F2A2E" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#1F2A2E"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#1F2A2E" opacity=".4"/></svg>' +
+            '<svg width="18" height="13" viewBox="0 0 18 13"><path d="M9 12.5 6.4 9.7a3.7 3.7 0 0 1 5.2 0zM3.8 7.1a7.4 7.4 0 0 1 10.4 0l-1.3 1.3a5.6 5.6 0 0 0-7.8 0zM1.2 4.5a11 11 0 0 1 15.6 0l-1.3 1.3a9.2 9.2 0 0 0-13 0z" fill="#FFFFFF"/></svg>' +
+            '<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#FFFFFF" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#FFFFFF"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#FFFFFF" opacity=".4"/></svg>' +
           '</span></div>' +
         '<iframe title="Até as Chaves" src=""></iframe>' +
         '<div class="moldura-home" aria-hidden="true"><span></span></div>' +
@@ -1996,7 +2027,7 @@ function mostrarResultado(r) {
   // Partes do dinheiro vivo (a mesma conta da barra de composição da Análise)
   const fatias = [{ nome: r.fgts ? "Entrada em dinheiro" : (r.financia ? "Entrada" : r.consorcio ? "Diferença entre a carta e o preço" : "Valor do imóvel"), v: r.entrada - r.fgts }];
   r.grupos.forEach((g) => { if (!g.vendedor && g.caixa > 0) fatias.push({ nome: g.titulo, v: g.caixa }); });
-  fatias.forEach((f, i) => { f.cor = tomEntre("#1F4D41", "#B3D1C5", fatias.length > 1 ? i / (fatias.length - 1) : 0); });
+  fatias.forEach((f, i) => { f.cor = tomEntre("#103561", "#9DBBE0", fatias.length > 1 ? i / (fatias.length - 1) : 0); });
   const corDe = (nome) => (fatias.find((f) => f.nome === nome) || {}).cor;
 
   // 1. Dinheiro vivo
