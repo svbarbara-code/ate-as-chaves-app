@@ -574,6 +574,21 @@
   @keyframes imprime { from { clip-path: inset(0 0 100% 0); transform: translateY(-24px); } to { clip-path: inset(0 0 0 0); transform: none; } }
   #resultado:not([hidden]) { animation: imprime 1.2s steps(24, end); }
   @media (prefers-reduced-motion: reduce) { #resultado:not([hidden]) { animation: none; } }
+
+  /* Recibo como na maquete R1 (2026-12-04) */
+  #t-res { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #resultado .contexto { margin: 0 0 12px; padding-bottom: 12px; border-bottom: 2px dashed var(--linha); }
+  #resultado .vivo.recibo { background: transparent; border: 0; border-radius: 0; padding: 0 0 12px; margin: 0 0 14px; border-bottom: 2px dashed var(--linha); }
+  .vivo.recibo ul.leg-vivo { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; font-family: var(--mono); font-size: 1rem; }
+  .vivo.recibo ul.leg-vivo li { display: flex; align-items: baseline; gap: 6px; min-height: 0; }
+  .vivo.recibo ul.leg-vivo li > span:nth-child(2)::after { content: none; }
+  .vivo.recibo .nm, .vivo.recibo .lv { font-family: var(--mono); white-space: nowrap; }
+  .vivo.recibo .pt { flex: 1; min-width: 12px; border-bottom: 2px dotted #B9C3CF; transform: translateY(-4px); }
+  .vivo.recibo .lv { white-space: nowrap; }
+  .vivo.recibo .total-vivo { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; border-top: 4px double var(--texto); padding-top: 12px; }
+  .vivo.recibo .rot { font-family: var(--mono); font-weight: 600; text-transform: uppercase; font-size: 1rem; line-height: 1.25; }
+  #resultado .vivo.recibo .num { margin: 0; font-size: clamp(1.9rem, 9vw, 2.6rem); line-height: 1; white-space: nowrap; }
+  #resultado .vivo.recibo .faixa-vivo { display: block; text-align: right; margin-top: 8px; font-size: 1rem; color: #4A555B; }
 </style>
 
 <!-- ===== Moldura de iPhone no computador (pedido da Bárbara, 2026-11-28; Chav.IA) =====
@@ -2054,29 +2069,26 @@ function mostrarResultado(r) {
   fatias.forEach((f, i) => { f.cor = tomEntre("#103561", "#9DBBE0", fatias.length > 1 ? i / (fatias.length - 1) : 0); });
   const corDe = (nome) => (fatias.find((f) => f.nome === nome) || {}).cor;
 
-  // 1. Dinheiro vivo
-  const vivo = el("div", "vivo");
-  vivo.append(el("span", "rot", "Dinheiro vivo antes de entrar"));
-  const numVivo = el("span", "num", R(r.vivo));
-  vivo.append(numVivo);
-  if (Math.round(r.vivoMax - r.vivoMin) > 0) {
-    vivo.append(el("span", "faixa-vivo", "Pode ficar entre " + R(r.vivoMin) + " e " + R(r.vivoMax) + "."));
-  }
-  // Pacote 2 visual, parte 2 (2026-11-29): o número se abre em partes, com valor e porcentagem.
+  // 1. Dinheiro vivo, em forma de recibo (maquete R1 aprovada em 2026-12-04): itens com pontilhado, linha dupla e o total.
+  const vivo = el("div", "vivo recibo");
+  const CURTO = { "Diferença entre a carta e o preço": "Preço menos a carta", "Custos do financiamento": "Financiamento", "Início da vida no lar novo": "Lar novo" };
+  const semRS = (v) => R(v).replace(/^R\$\s?/, "");
   const partesVivo = fatias.filter((f) => f.v > 0);
   if (r.vivo > 0 && partesVivo.length > 1) {
-    const barraV = el("div", "vivo-barra"); barraV.setAttribute("aria-hidden", "true");
     const leg = el("ul", "leg-vivo"); leg.setAttribute("aria-label", "Partes do dinheiro vivo");
-    // v2 (Revisora, P2-2): porcentagens arredondadas pelo maior resto, para somarem 100%. Só a tela; os valores em reais não mudam.
-    const brutos = partesVivo.map((f) => f.v / r.vivo * 100), pcts = brutos.map(Math.floor);
-    let faltam = 100 - pcts.reduce((a, b) => a + b, 0);
-    brutos.map((b, k) => [b - Math.floor(b), k]).sort((x, y) => y[0] - x[0]).forEach(([, k]) => { if (faltam > 0) { pcts[k]++; faltam--; } });
-    partesVivo.forEach((f, k) => {
-      const s = el("span"); s.style.flexGrow = String(f.v); s.style.background = f.cor; barraV.append(s);
-      const cor = el("span", "cor"); cor.style.background = f.cor; cor.setAttribute("aria-hidden", "true");
-      const li = el("li"); li.append(cor, el("span", "", f.nome), el("span", "lv", R(f.v)), el("span", "lp", pcts[k] + "%")); leg.append(li);
+    partesVivo.forEach((f) => {
+      const li = el("li"); const pt = el("span", "pt"); pt.setAttribute("aria-hidden", "true");
+      const nm = el("span", "nm", CURTO[f.nome] || f.nome); if (CURTO[f.nome]) nm.title = f.nome;
+      li.append(nm, pt, el("span", "lv", semRS(f.v))); leg.append(li);
     });
-    vivo.append(barraV, leg);
+    vivo.append(leg);
+  }
+  const tot = el("div", "total-vivo");
+  const rot = el("span", "rot"); rot.append("Total", el("br"), "dinheiro vivo");
+  const numVivo = el("span", "num", R(r.vivo));
+  tot.append(rot, numVivo); vivo.append(tot);
+  if (Math.round(r.vivoMax - r.vivoMin) > 0) {
+    vivo.append(el("span", "faixa-vivo", "Pode ficar entre " + R(r.vivoMin) + " e " + R(r.vivoMax) + "."));
   }
   box.append(vivo);
   // O número sobe de zero até o total em meio segundo, uma vez por resultado. Com "reduzir movimento", aparece parado.
