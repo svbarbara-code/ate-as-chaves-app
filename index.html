@@ -340,8 +340,8 @@
   .pote-leg { margin: 6px 0 0; display: flex; gap: 14px; font-size: 1rem; }
   .pote-leg span { display: inline-flex; align-items: center; gap: 6px; }
   .pote-leg span::before { content: ""; width: 12px; height: 8px; border-radius: 2px; }
-  .leg-fgts::before { background: hsl(158 34% 68%); }
-  .leg-poup::before { background: hsl(162 36% 35%); }
+  .leg-fgts::before { background: hsl(213 60% 68%); }   /* azul claro, igual ao FGTS da casinha (2026-12-04) */
+  .leg-poup::before { background: hsl(213 55% 48%); }   /* azul médio, combinando com o FGTS (2026-12-04; antes verde escuro hsl(162 36% 35%)) */
   #resultado .acoes { justify-content: center; margin: 6px 0 4px; }
   .ana-topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px;
     background: var(--cartao); border: 1px solid var(--linha); border-left: 6px solid var(--destaque); border-radius: var(--raio);
@@ -673,6 +673,16 @@
   #tela-sobre .bloco:first-of-type { border-top: 0 !important; }
   #tela-sobre ol.passos li { margin-bottom: 8px; }
   #tela-sobre .so-leitor + .bloco { border-top: 0 !important; margin-top: 0; padding-top: 0; }
+  /* Análise em dois níveis (2026-12-04): seção em faixa azul com subtotal; grupo com título azul e linha fina; itens recuados
+     com linha azul clara do lado. */
+  #tela-analise .secao-cab { display: flex; justify-content: space-between; gap: 12px; margin: 22px 0 4px; padding: 12px 14px; border-radius: 4px;
+    background: var(--planta); color: #FFFFFF; font-family: var(--mono); font-weight: 600; font-size: 1.0625rem; text-transform: uppercase; letter-spacing: .04em; }
+  #tela-analise details.grupo { border-bottom: 1px solid var(--linha) !important; margin-left: 4px !important; }
+  #tela-analise details.grupo > summary .g-nome, #tela-analise details.grupo > summary .g-total { color: var(--planta); }
+  #tela-analise details.grupo > ul, #tela-analise details.grupo > .nota { padding-left: 14px !important; border-left: 4px solid var(--planta-clara); }
+  /* Sem a caixa preta grossa ao tocar no grupo (2026-12-04): o foco do teclado vira uma linha branca fina dentro da faixa */
+  #tela-analise details.grupo > summary:focus:not(:focus-visible) { outline: none; }
+  #tela-analise details.grupo > summary:focus-visible { outline: 2px solid var(--planta); outline-offset: 2px; }
 </style>
 
 <!-- ===== Moldura de iPhone no computador (pedido da Bárbara, 2026-11-28; Chav.IA) =====
@@ -2071,8 +2081,8 @@ function mesAno(meses) {
 /* Casa de tijolos de vidro (com chaminé, porta e janela). Os tijolos cobrem a casa toda,
    têm larguras variadas e meios tijolos nas pontas, como uma parede de verdade.
    A casa inteira é a entrada mais os custos que saem do bolso. Os tijolos enchem de baixo
-   para cima, contados por área: primeiro o FGTS (verde claro, a fundação), depois a poupança
-   (verde escuro). O que fica vazio é o que falta inteirar. Ao abrir, caem um a um. */
+   para cima, contados por área: primeiro o FGTS (azul claro, a fundação), depois a poupança
+   (azul médio). O que fica vazio é o que falta inteirar. Ao abrir, caem um a um. */
 let idCasa = 0;
 function casaEnchendo(nivel, nivelFgts) {
   nivelFgts = Math.max(0, Math.min(nivel, nivelFgts || 0));
@@ -2124,12 +2134,12 @@ function casaEnchendo(nivel, nivelFgts) {
     falta -= t.area; faltaF -= t.area;
     const x = t.x + g, y = t.y + g, w = t.w - g * 2, hh = alt - g * 2;
     if (frac <= 0) return [vazio(x, y, w, hh), ''];
-    const varia = Math.round(sorteio() * 9), luz = 31 + varia, luzF = 64 + varia, wf = w * frac, wF = w * fracF;
+    const varia = Math.round(sorteio() * 9), luz = 44 + varia, luzF = 64 + varia, wf = w * frac, wF = w * fracF;
     const anima = reduz ? '' : ' class="tijolo-cai" style="animation-delay:' + (ordem++ * passo).toFixed(2) + 's"';
     // tijolo: cor com leve variação, luz no topo, sombra embaixo e no lado direito (chanfro).
-    // FGTS em verde claro; poupança em verde escuro; um tijolo pode ter os dois.
-    const corpo = (fracF > 0 ? '<rect x="' + n2(x) + '" y="' + n2(y) + '" width="' + n2(wF) + '" height="' + n2(hh) + '" rx=".7" fill="hsl(158 34% ' + luzF + '%)"/>' : '') +
-      (frac > fracF ? '<rect x="' + n2(x + wF) + '" y="' + n2(y) + '" width="' + n2(wf - wF) + '" height="' + n2(hh) + '" rx=".7" fill="hsl(162 36% ' + luz + '%)"/>' : '');
+    // FGTS em azul claro (pedido da Bárbara, 2026-12-04; antes verde claro); poupança em azul médio (2026-12-04; antes verde escuro); um tijolo pode ter os dois.
+    const corpo = (fracF > 0 ? '<rect x="' + n2(x) + '" y="' + n2(y) + '" width="' + n2(wF) + '" height="' + n2(hh) + '" rx=".7" fill="hsl(213 60% ' + luzF + '%)"/>' : '') +
+      (frac > fracF ? '<rect x="' + n2(x + wF) + '" y="' + n2(y) + '" width="' + n2(wf - wF) + '" height="' + n2(hh) + '" rx=".7" fill="hsl(213 55% ' + luz + '%)"/>' : '');
     return [frac < 1 ? vazio(x, y, w, hh) : '', '<g' + anima + '>' + corpo + '</g>'];
   });
   const vazios = desenhos.map((d) => d[0]).join(""), cheios = desenhos.map((d) => d[1]).join("");
@@ -2318,7 +2328,19 @@ function mostrarResultado(r) {
     : "O dinheiro vivo é o que sai do seu bolso: fica de fora o que o banco financia, o FGTS e o que você parcelar. ") + "Toque em um grupo para ver os itens. Toque em um valor com lápis para trocar a estimativa pelo real. No ⓘ você vê a origem. Em alguns itens dá para escolher entre à vista e parcelado."));
   const listaGrupos = el("div", "lista-grupos");   // Pacote 2 visual: os grupos numa lista só
   sec.append(listaGrupos);
+  // Dois níveis (2026-12-04, retorno da Bárbara: "não fica claro o que é tipo de gasto e o que é grupo"):
+  // três seções em faixa azul (a compra, a mudança, a casa nova), com o subtotal; dentro delas, os grupos.
+  const SECOES = [["compra", "A compra"], ["mudanca", "A mudança"], ["casa", "A casa nova"]];
+  const secaoDe = (t) => /aluguel|^Mudança/.test(t) ? "mudanca" : /lar novo/.test(t) ? "casa" : "compra";
+  let secAtual = null;
   r.grupos.forEach((g) => {
+    if (secaoDe(g.titulo) !== secAtual) {
+      secAtual = secaoDe(g.titulo);
+      const tot = r.grupos.filter((x) => secaoDe(x.titulo) === secAtual).reduce((t, x) => t + x.total, 0);
+      const cab = el("h3", "secao-cab");
+      cab.append(el("span", "", SECOES.find((x) => x[0] === secAtual)[1]), el("span", "", R(tot)));
+      listaGrupos.append(cab);
+    }
     const s = el("details", "grupo");
     if (gruposAbertos.has(g.titulo)) s.open = true;
     s.addEventListener("toggle", () => { if (s.open) gruposAbertos.add(g.titulo); else gruposAbertos.delete(g.titulo); });
