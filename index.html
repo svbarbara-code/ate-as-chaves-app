@@ -569,7 +569,7 @@
   ul.leg-vivo li > span:nth-child(2) { display: flex; align-items: flex-end; gap: 6px; }
   ul.leg-vivo li > span:nth-child(2)::after { content: ""; flex: 1; min-width: 12px; border-bottom: 2px dotted #B9C3CF; transform: translateY(-4px); }
   ul.leg-vivo .lv, ul.leg-vivo .lp { font-family: var(--mono); }
-  .recibo-pe { margin: 8px 0 4px; text-align: center; font-family: var(--mono); font-size: .875rem; font-weight: 600; }
+  .recibo-pe { margin: 8px 0 4px; text-align: center; font-family: var(--mono); font-size: .8125rem; font-weight: 400; letter-spacing: .02em; }
   .recibo-pe .barras { height: 34px; margin-bottom: 6px; background: repeating-linear-gradient(90deg, var(--texto) 0 2px, transparent 2px 4px, var(--texto) 4px 5px, transparent 5px 8px, var(--texto) 8px 11px, transparent 11px 12px, var(--texto) 12px 13px, transparent 13px 16px); }
   @keyframes imprime { from { clip-path: inset(0 0 100% 0); transform: translateY(-24px); } to { clip-path: inset(0 0 0 0); transform: none; } }
   #resultado:not([hidden]) { animation: imprime 1.2s steps(24, end); }
@@ -721,11 +721,10 @@
           '</span></div>' +
         '<iframe title="Até as Chaves" src=""></iframe>' +
         '<div class="moldura-home" aria-hidden="true"><span></span></div>' +
-      '</div></div></div>' +
-      '<div class="moldura-rodape"><strong>Até as Chaves</strong><span>@ate.as.chaves</span></div>';
+      '</div></div></div>';
     document.body.appendChild(cena);
     var fr = cena.querySelector("iframe");
-    fr.src = location.pathname + "?moldura=dentro" + (location.hash || "");
+    fr.src = location.pathname + "?moldura=dentro&t=" + Date.now() + (location.hash || "");   // sempre a versão mais nova (o iframe não reaproveita a cópia em cache)
     var hora = cena.querySelector(".moldura-hora");
     function relogio() { var d = new Date(); hora.textContent = d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); }
     relogio(); setInterval(relogio, 15000);
@@ -734,7 +733,7 @@
       var s = Math.min(1, (window.innerHeight - 70) / 902, (window.innerWidth - 40) / 430);
       esc.style.transform = "scale(" + s + ")";
       esc.style.margin = (-(1 - s) * 902 / 2) + "px 0";
-      rod.style.width = (430 * s) + "px";
+      if (rod) rod.style.width = (430 * s) + "px";
     }
     ajusta(); window.addEventListener("resize", ajusta);
   });
@@ -1039,7 +1038,6 @@
 <!-- Rodapé de assinatura, repetido no fim de cada tela -->
 <template id="tpl-rodape">
   <div class="rodape">
-    <div class="linha-rod"><span class="esq">Até as Chaves</span><span class="dir">@ate.as.chaves</span></div>
     <p>Valores de exemplo, em estimativa. O cálculo acontece no seu aparelho: nada é enviado nem guardado.</p>
   </div>
 </template>
