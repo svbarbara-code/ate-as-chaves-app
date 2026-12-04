@@ -683,6 +683,13 @@
   /* Sem a caixa preta grossa ao tocar no grupo (2026-12-04): o foco do teclado vira uma linha branca fina dentro da faixa */
   #tela-analise details.grupo > summary:focus:not(:focus-visible) { outline: none; }
   #tela-analise details.grupo > summary:focus-visible { outline: 2px solid var(--planta); outline-offset: 2px; }
+  /* Cartão da poupança no visual de recibo (2026-12-04, pedido da Bárbara: "não combina com o visual"): sem caixa arredondada,
+     linhas tracejadas, rótulo em letra de máquina, "Faltam/Sobram" como linha de total, valor em azul. */
+  #resultado .poupanca { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    border-bottom: 2px dashed var(--linha) !important; padding: 4px 0 14px !important; grid-template-columns: minmax(0, 1fr) 88px !important; }
+  #resultado .poupanca .pote-pct { font-family: var(--mono); font-weight: 400; font-size: .9375rem; text-transform: uppercase; letter-spacing: .04em; color: #4A555B; margin: 0 0 6px; }
+  #resultado .poupanca .saldo { font-family: var(--mono); font-weight: 600; font-size: clamp(1.4rem, 6.5vw, 1.75rem); line-height: 1.15; color: var(--planta); margin: 0 0 6px; }
+  #resultado .poupanca .pote-det { color: var(--texto); }
 </style>
 
 <!-- ===== Moldura de iPhone no computador (pedido da Bárbara, 2026-11-28; Chav.IA) =====
