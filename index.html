@@ -843,7 +843,7 @@
       </details>
       <details>
         <summary>Funciona para a minha cidade?</summary>
-        <p>Com financiamento ou à vista, o ITBI (o imposto que a prefeitura cobra na compra) segue a regra da cidade em Guarulhos e em São Paulo. No Rio de Janeiro, em Belo Horizonte e nas outras cidades, o app usa uma taxa média de exemplo e avisa que é estimativa. Em Guarulhos, alguns itens já usam faixas aprovadas na nossa tabela de custos, como o advogado e o frete. O ⓘ de cada item diz de onde vem o valor. O Até as Chaves não serve para terrenos nem imóveis comerciais.</p> <!-- texto B v4 · textos/2026-11-29_prioridade-1-testes-v4.md (Clár.IA) -->
+        <p>Com financiamento ou à vista, o ITBI (o imposto que a prefeitura cobra na compra) segue a regra da cidade em Guarulhos e em São Paulo. No Rio de Janeiro, em Belo Horizonte e nas outras cidades, o app usa uma taxa média de exemplo e avisa que é estimativa. Em Guarulhos, alguns itens já usam faixas aprovadas na nossa tabela de custos, como o advogado. O ⓘ de cada item diz de onde vem o valor. O Até as Chaves não serve para terrenos nem imóveis comerciais.</p> <!-- texto B v4 · textos/2026-11-29_prioridade-1-testes-v4.md (Clár.IA) -->
       </details>
       </div>
 
@@ -1072,11 +1072,20 @@ const TAXAS = {
   consorcioPrazoMeses: 217,               // NAC-FIN-M02 · mesma fonte · só observação da M01 (decisão 6): aparece só no texto do ⓘ da taxa, não entra em conta (P1 da Revisora)
   // Faixas de exemplo [mínimo, máximo]; a conta usa o meio da faixa
   saidaAluguel: { pintura: [1500, 2500], reparos: [800, 2200] },
-  mudanca: { frete: [800, 1600], montagem: [500, 1500], ligacoes: [300, 700] },
+  mudanca: { montagem: [500, 1500], ligacoes: [300, 700] },
   casaNova: { itens: [2000, 4000], reparos: [1000, 3000] },
   // Guarulhos (cidade "gru"): linhas aprovadas, cópia exportacoes/2026-11-29_depois-guarulhos-v2.csv
   advogadoGRU: [0.010, 0.020],            // GRU-CAR-010: 1,0% a 2,0% do valor do imóvel (ESTIMATIVA)
-  freteGRU: [400, 1500],                  // GRU-MUD-001: R$ 400 a R$ 1.500 por mudança local (ESTIMATIVA)
+  // Frete por tamanho (2026-12-04, Mérc.IA, pesquisa-mercado/2026-12-04_mudanca-por-tamanho.md): MudaTech, atualizada em 15/08/2026,
+  // mudança local, ESTIMATIVA, todas as cidades (decisão da Bárbara: substitui GRU-MUD-001 em Guarulhos). Linhas BRA-MUD-001 a 004, ainda não gravadas.
+  fretePorTamanho: {
+    kitnet: [700, 1600],    // BRA-MUD-001 Studio / kitnet
+    q1: [1300, 3200],       // BRA-MUD-002 1 a 2 quartos
+    q2: [1300, 3200],       // BRA-MUD-002 1 a 2 quartos
+    q3: [3200, 6000],       // BRA-MUD-003 3 quartos
+    q4: [6000, 9500]        // BRA-MUD-004 4 quartos ou mais
+  },
+  embalagemCompleta: [350, 1200],         // BRA-MUD-005 (mesma fonte): embalagem completa, extra ao frete. Decisão da Bárbara: item novo, começa desligado
   // Belo Horizonte, compra na planta (2026-11-29): linhas gravadas, pesquisa-mercado/2026-11-29_bh-na-planta-v7.csv.
   bhPlanta: {
     incc12m: 0.0677,      // BHZ-VEN-007 (ESTIMATIVA, válida até 2026-12-25): FGV, INCC-M de novembro de 2026, 6,77% em 12 meses (na planilha 6,8%, 1 casa; a observação da linha diz que as contas do Caso 2 usam 6,77%, e o aviso aprovado da Clár.IA cita 6,77%). Muda todo mês.
@@ -1134,10 +1143,28 @@ const TEXTOS_GRU = {
   multa: "A regra vem da Lei do Inquilinato (a lei dos aluguéis), art. 4º. O valor não vem de tabela: cada contrato tem o seu. A lei também dispensa a multa quando a saída é por transferência de trabalho feita pelo empregador, com aviso de 30 dias.",   // GRU-ALU-001, bloco 5 (só texto)
   dobrado: "Isso é uma estimativa, e depende do seu aluguel e da data das chaves. No contrato por prazo indeterminado (sem data para acabar), a lei pede aviso por escrito com pelo menos trinta dias. Sem o aviso, o dono pode cobrar um mês de aluguel e encargos.",   // GRU-ALU-002, bloco 4 (só texto)
   pintura: "Isso varia. Em Guarulhos, a pintura gel fica entre R$ 6 e R$ 21 por m² (metro quadrado de parede). Outros reparos não entram nesta faixa.",   // GRU-ALU-003, bloco 4 (só texto: o quiz não pergunta os m²)
-  frete: "Isso varia. Para uma mudança local, fica entre R$ 400 e R$ 1.500. Mudanças simples, em caminhão pequeno e sem ajudantes, ficam perto do menor valor. É uma estimativa de mercado, de uma plataforma de serviços (GetNinjas). A faixa é nacional. A página não tem data; foi consultada em 29 de novembro de 2026.",   // GRU-MUD-001, blocos 4 e 5
   montagem: "Isso varia. Em Guarulhos, fica entre R$ 54 e R$ 170 por móvel. Uma cadeira fica perto do menor valor, e um armário, perto do maior. O total depende de quantos móveis você tem.",   // GRU-MUD-002, bloco 4 (só texto: o quiz não pergunta quantos móveis)
   reparosCasa: "Isso varia. Em Guarulhos, fica entre R$ 42 e R$ 190 por serviço. Instalar uma TV fica perto do menor valor; instalar uma fechadura biométrica, perto do maior. O total depende de quantos reparos você precisa."   // GRU-LAR-002, bloco 4 (só texto: o quiz não pergunta quantos reparos)
 };
+// Frete por tamanho (2026-12-04). Quartos escolhem a faixa da fonte; o volume escolhe a parte dela:
+// pouca = do mínimo ao meio, média = a faixa inteira, muita = do meio ao máximo (cartão da Bárbara, opção recomendada).
+const QUARTOS_TXT = { kitnet: "kitnet ou studio", q1: "1 ou 2 quartos", q2: "1 ou 2 quartos", q3: "3 quartos", q4: "4 quartos ou mais" };
+function freteFaixa(a) {
+  const f = TAXAS.fretePorTamanho[a.quartos] || TAXAS.fretePorTamanho.q2;
+  const centro = (f[0] + f[1]) / 2;
+  if (a.volume === "pouca") return [f[0], centro];
+  if (a.volume === "muita") return [centro, f[1]];
+  return f;
+}
+function freteTexto(a) {
+  const f = TAXAS.fretePorTamanho[a.quartos] || TAXAS.fretePorTamanho.q2;
+  const u = freteFaixa(a);
+  const tam = QUARTOS_TXT[a.quartos] ? "Para " + QUARTOS_TXT[a.quartos] + "," : "Sem o número de quartos, usamos a faixa de 1 ou 2 quartos:";
+  const vol = a.volume === "pouca" ? " Como você leva pouca coisa, a conta usa de " + R(u[0]) + " a " + R(u[1]) + "."
+    : a.volume === "muita" ? " Como você leva muita coisa, a conta usa de " + R(u[0]) + " a " + R(u[1]) + "." : "";
+  return tam + " uma mudança na mesma cidade fica entre " + R(f[0]) + " e " + R(f[1]) + "." + vol +
+    " O andar, o elevador e a desmontagem mudam o preço. A embalagem completa é cobrada à parte. Mudança para outra cidade custa mais. É uma estimativa de mercado, de uma empresa de orçamentos de mudança (MudaTech), atualizada em agosto de 2026. Peça dois ou três orçamentos com a mesma lista de itens.";
+}
 const comGRU = (gru, base, k) => gru ? base + " " + TEXTOS_GRU[k] : base;   // Guarulhos: o texto da linha vem depois do texto de exemplo
 
 /* Belo Horizonte, compra na planta: Clár.IA, textos/2026-11-29_bh-na-planta-v4.md, só o texto da tela, copiado sem mudar
@@ -1968,8 +1995,10 @@ function calcular(a) {
   grupos.push({
     titulo: "Mudança",
     itens: [
-      faixa("frete", "Frete", gru ? TAXAS.freteGRU : m.frete, { opcional: true, parcelavel: true, etapa: "mudanca",   // GRU-MUD-001 em Guarulhos
-        exp: gru ? TEXTOS_GRU.frete : "Exemplo. Peça dois ou três orçamentos." }),
+      faixa("frete", "Frete", freteFaixa(a), { opcional: true, parcelavel: true, etapa: "mudanca",   // BRA-MUD-001 a 004, todas as cidades
+        exp: freteTexto(a) }),
+      faixa("embalagem", "Embalagem completa", TAXAS.embalagemCompleta, { opcional: true, ligadoPadrao: false, parcelavel: true, etapa: "mudanca",   // BRA-MUD-005
+        exp: "A empresa embala tudo para você. Fica entre " + R(TAXAS.embalagemCompleta[0]) + " e " + R(TAXAS.embalagemCompleta[1]) + ", além do frete. Começa desligado: ligue se for contratar. É uma estimativa de mercado (MudaTech), atualizada em agosto de 2026." }),
       faixa("montagem", "Montagem de móveis", m.montagem, { opcional: true, parcelavel: true, etapa: "mudanca", exp: comGRU(gru, "Exemplo.", "montagem") }),
       faixa("ligacoes", "Ligações de internet, luz e gás", m.ligacoes, { opcional: true, etapa: "mudanca", exp: "Exemplo." })
     ]
@@ -2602,6 +2631,13 @@ const PASSOS = [
   { id: "multa", tipo: "escolha", quando: (a) => a.aluguel === "sim", titulo: "Vai pagar multa para sair do aluguel?",
     dica: "Nem sempre há multa. Por exemplo, se o contrato já passou do prazo mínimo ou termina perto da mudança.",
     opcoes: [["nao", "Não, sem multa"], ["sim", "Sim, vai ter multa"]] },
+  // Frete por tamanho (2026-12-04, decisão da Bárbara: duas perguntas, quartos e volume). Textos: Chav.IA, para a Clár.IA conferir.
+  { id: "quartos", tipo: "escolha", titulo: "Quantos quartos tem o imóvel que você está comprando?",
+    dica: "Usamos isso para estimar o frete da mudança.",
+    opcoes: [["kitnet", "Kitnet ou studio"], ["q1", "1 quarto"], ["q2", "2 quartos"], ["q3", "3 quartos"], ["q4", "4 ou mais"]] },
+  { id: "volume", tipo: "escolha", titulo: "Quanta coisa você vai levar na mudança?",
+    dica: "Pense nos móveis e caixas, comparados com o tamanho do imóvel novo.",
+    opcoes: [["pouca", "Pouca coisa", "Poucos móveis, vou comprar quase tudo"], ["media", "O normal", "Os móveis de uma casa desse tamanho"], ["muita", "Muita coisa", "Casa cheia, muitas caixas"]] },
   // Retorno de teste (2026-11-29): quem já tinha informado a entrada deixava em branco, achando que ela já contava.
   // Decisão da Bárbara (cartão): o campo já vem preenchido com a entrada, sem o FGTS, e a pessoa ajusta.
   { id: "guardado", tipo: "dinheiro", titulo: "Quanto você já tem guardado para a compra?",
@@ -2696,7 +2732,7 @@ function voltar() {
 const ANOTADO = { valor: "Preço", cidade: "Cidade", estado: "Imóvel", compra: "Compra", vendedor: "Vendedor", forma: "Venda", lance: "Lance", ocupado: "Ocupado",
   area: "Área", dividas: "Dívidas", fin: "Pagamento", contemplada: "Contemplada", carta: "Carta", lanceCons: "Lance", lanceConsVal: "Lance", taxaadm: "Taxa adm.",
   parcpagas: "Já pago", obra: "Obra", primeiro: "1º imóvel", renda: "Renda", entrada: "Entrada", parcobra: "Na obra", fgts: "FGTS", fgtsval: "FGTS",
-  aluguel: "Aluguel", aluguelval: "Aluguel", multa: "Multa", guardado: "Guardado", guardames: "Por mês", prazo: "Prazo" };
+  aluguel: "Aluguel", aluguelval: "Aluguel", multa: "Multa", quartos: "Quartos", volume: "Mudança", guardado: "Guardado", guardames: "Por mês", prazo: "Prazo" };
 
 function renderPasso(erroInicial) {
   const lista = ativos();
