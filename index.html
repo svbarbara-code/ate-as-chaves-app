@@ -589,6 +589,90 @@
   .vivo.recibo .rot { font-family: var(--mono); font-weight: 600; text-transform: uppercase; font-size: 1rem; line-height: 1.25; }
   #resultado .vivo.recibo .num { margin: 0; font-size: clamp(1.9rem, 9vw, 2.6rem); line-height: 1; white-space: nowrap; }
   #resultado .vivo.recibo .faixa-vivo { display: block; text-align: right; margin-top: 8px; font-size: 1rem; color: #4A555B; }
+
+  /* ===== Recibo em todas as telas (maquetes T1-T6, 2026-12-04) ===== */
+  .so-leitor, #t-res { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #tela-inicio .marca { display: none; }
+  .recibo-topo span { color: #4A555B; font-size: 1rem; }
+  /* Início: orçamento em branco */
+  #intro h1 { margin-top: 4px; }
+  #intro .passos-linha { display: none; }
+  .previa.recibo-branco { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 12px 0 0; margin: 8px 0 18px; border-top: 2px dashed var(--linha); font-family: var(--mono); }
+  .previa.recibo-branco ul { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .previa.recibo-branco li { display: flex; align-items: baseline; gap: 6px; padding: 0; border: 0; font-size: 1rem; }
+  .previa.recibo-branco li i { flex: 1; width: auto; height: 0; border-radius: 0; background: none; border-bottom: 2px dotted #B9C3CF; transform: translateY(-4px); }
+  .previa.recibo-branco li b, .previa-total b { font-weight: 400; color: #6B7682; white-space: nowrap; }
+  .previa-total { display: flex; justify-content: space-between; align-items: flex-end; border-top: 4px double var(--texto); padding-top: 12px; }
+  .previa-total span { font-weight: 600; text-transform: uppercase; line-height: 1.25; }
+  .previa-total b { font-weight: 600; font-size: 1.9rem; line-height: 1; }
+  /* Perguntas */
+  .quiz .recibo-topo { margin-bottom: 10px; }
+  .quiz-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .quiz-topo .voltar-topo { font-family: var(--mono); text-transform: uppercase; color: var(--planta); }
+  .quiz-topo .prog-seg { display: flex; gap: 3px; margin: 0; }
+  .quiz-topo .prog-seg i { width: 10px; height: 10px; border-radius: 0; background: transparent; border: 1.5px solid #B9C3CF; }
+  .quiz-topo .prog-seg i.feito, .quiz-topo .prog-seg i.agora { background: var(--planta); border-color: var(--planta); }
+  .ja-anotado { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 2px dashed var(--linha); font-family: var(--mono); color: #4A555B; }
+  .ja-anotado .rot { display: block; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+  .ja-anotado ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .ja-anotado li { display: flex; align-items: baseline; gap: 6px; font-size: 1rem; }
+  .ja-anotado li i { flex: 1; min-width: 12px; border-bottom: 2px dotted #B9C3CF; transform: translateY(-4px); }
+  .ja-anotado li b { font-weight: 400; max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #quiz .escolha { border: 2px dashed #B9C3CF; border-radius: 4px; box-shadow: none; background: transparent; font-family: var(--mono); }
+  #quiz .escolha .ic { display: none; }
+  #quiz .escolha .txt small { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  #quiz .escolha .radio { border-radius: 2px; width: 20px; height: 20px; border: 2px solid #6B7682; background: transparent; }
+  #quiz .escolha[aria-pressed="true"] { border: 2px solid var(--planta); background: var(--destaque-claro); box-shadow: none; font-weight: 600; }
+  #quiz .escolha[aria-pressed="true"] .radio { background: var(--planta); border-color: var(--planta); box-shadow: inset 0 0 0 3px #FFFFFF; }
+  #quiz input#campo { font-family: var(--mono); border-radius: 4px; border: 2px dashed #B9C3CF; box-shadow: none; background: transparent; }
+  #quiz input#campo:focus { border-style: solid; border-color: var(--planta); }
+  /* Análise: seções do recibo */
+  .ana-topo { background: var(--fundo) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; border-bottom: 2px dashed var(--linha) !important; padding: 10px 0 !important; }
+  .ana-topo .rot { font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .ana-sub { border-radius: 4px; border: 2px solid var(--planta); padding: 0; gap: 0; background: transparent; }
+  .ana-sub-op { border-radius: 0; font-family: var(--mono); text-transform: uppercase; font-size: .9375rem; color: var(--planta); }
+  .ana-sub-op[aria-selected="true"] { background: var(--planta); color: #FFFFFF; }
+  .ana-sub-marca { display: none !important; }
+  details.grupo { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; border-bottom: 2px dashed var(--linha); }
+  details.grupo:first-of-type { border-top: 0; }
+  details.grupo > summary .g-nome { font-family: var(--mono); font-weight: 600; font-size: 1rem; text-transform: uppercase; letter-spacing: .02em; }
+  details.grupo > summary .g-nome .cor, details.grupo > summary .g-nome > i, details.grupo .g-barra { display: none !important; }
+  details.grupo > summary .g-qtd { font-family: var(--mono); text-transform: none; font-weight: 400; font-size: 1rem; letter-spacing: 0; }
+  details.grupo > summary .g-total { font-family: var(--mono); font-size: 1rem; }
+  details.grupo[open] > summary { border-bottom: 1px dashed var(--linha); }
+  details.grupo ul li { border-bottom: 1px dotted #C9D2DC; }
+  /* Dúvidas: perguntas numeradas */
+  #tela-duvidas .wrap { counter-reset: duv; }
+  #tela-duvidas input[type="search"] { font-family: var(--mono); border: 2px dashed #B9C3CF; border-radius: 4px; background: transparent; box-shadow: none; }
+  #tela-duvidas .grupo-duv { font-family: var(--mono); font-weight: 400; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; text-align: center; color: #4A555B; }
+  #tela-duvidas .grupo-duv::before { content: "— "; }
+  #tela-duvidas .grupo-duv::after { content: " —"; }
+  #tela-duvidas details { counter-increment: duv; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; border-bottom: 1px dashed #C9D2DC !important; margin: 0 !important; }
+  #tela-duvidas details > summary::before { content: counter(duv, decimal-leading-zero) " "; font-family: var(--mono); font-weight: 600; color: var(--planta); }
+  #tela-duvidas .lista-duv, #tela-duvidas .grupo-lista { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+  /* Sobre: seções do comprovante */
+  #tela-sobre .bloco { border-top: 2px dashed var(--linha); padding-top: 14px; margin-top: 14px; }
+  #tela-sobre .bloco:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+  #tela-sobre .bloco h3 { font-family: var(--mono); font-weight: 400; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: #4A555B; }
+  #tela-sobre .bloco h3 svg { display: none; }
+  #tela-sobre ol.passos { counter-reset: passo; list-style: none; padding: 0; }
+  #tela-sobre ol.passos li { counter-increment: passo; position: relative; padding-left: 26px; }
+  #tela-sobre ol.passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; font-family: var(--mono); font-weight: 600; color: var(--planta); background: none; width: auto; height: auto; border: 0; }
+  #tela-sobre ul.simples { list-style: none; padding: 0; }
+  #tela-sobre ul.simples li { position: relative; padding-left: 26px; }
+  #tela-sobre ul.simples li::before { content: "×"; position: absolute; left: 2px; top: 0; font-family: var(--mono); font-weight: 600; color: var(--planta); background: none; width: auto; height: auto; }
+  #tela-sobre .recibo-pe { margin-top: 18px; }
+  #tela-analise .composicao, details.grupo > summary .ponto { display: none !important; }
+  #tela-analise .h-item { font-family: var(--mono); font-weight: 400; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: #4A555B; text-align: center; }
+  .lista-grupos, #tela-duvidas .acordeao { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  #tela-duvidas summary { justify-content: flex-start; text-align: left; }
+  #tela-duvidas summary::after { margin-left: auto; border-radius: 2px; }
+  details.grupo > summary .g-qtd { white-space: normal; }
+  #tela-duvidas summary { display: grid !important; grid-template-columns: auto 1fr auto; column-gap: 10px; }
+  #tela-sobre .bloco { background: transparent !important; border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+  #tela-sobre .bloco:first-of-type { border-top: 0 !important; }
+  #tela-sobre ol.passos li { margin-bottom: 8px; }
+  #tela-sobre .so-leitor + .bloco { border-top: 0 !important; margin-top: 0; padding-top: 0; }
 </style>
 
 <!-- ===== Moldura de iPhone no computador (pedido da Bárbara, 2026-11-28; Chav.IA) =====
@@ -671,20 +755,20 @@
 
       <!-- Abertura -->
       <div id="intro">
+        <div class="recibo-topo"><b>ATÉ AS CHAVES</b><span>ORÇAMENTO EM BRANCO</span></div>
         <h1 id="t-inicio" tabindex="-1">Seu custo total até as chaves</h1>
         <p class="lead">A parcela é só uma parte do custo. Responda a poucas perguntas e veja item por item quanto a compra do seu primeiro imóvel custa de verdade.</p>
         <button class="btn largo" type="button" id="comecar">Começar</button>
         <p class="rodape-res" style="text-align:center;margin:10px 0 22px">Leva cerca de 2 minutos. Nada fica guardado.</p>
 
-        <div class="previa" aria-hidden="true">
-          <div class="previa-rot">Dinheiro vivo que você precisa ter</div>
-          <div class="previa-num">R$ <span></span></div>
+        <div class="previa recibo-branco" aria-hidden="true">
           <ul>
-            <li>Entrada <i></i></li>
-            <li>Imposto e cartório <i></i></li>
-            <li>Saída do aluguel e mudança <i></i></li>
-            <li>Início da vida no lar novo <i></i></li>
+            <li><span>Entrada</span><i></i><b>—.———</b></li>
+            <li><span>Impostos e cartório</span><i></i><b>—.———</b></li>
+            <li><span>Aluguel e mudança</span><i></i><b>—.———</b></li>
+            <li><span>Lar novo</span><i></i><b>—.———</b></li>
           </ul>
+          <div class="previa-total"><span>Total<br>dinheiro vivo</span><b>R$ ?</b></div>
         </div>
 
         <ol class="passos-linha">
@@ -714,7 +798,8 @@
   <!-- ===== ANÁLISE: o detalhe de cada custo ===== -->
   <section class="tela" id="tela-analise" aria-labelledby="t-ana">
     <div class="wrap">
-      <h2 id="t-ana" tabindex="-1">Análise</h2>
+      <div class="recibo-topo"><b>ATÉ AS CHAVES</b><span>ITEM POR ITEM</span></div>
+      <h2 id="t-ana" tabindex="-1" class="so-leitor">Análise</h2>
       <div id="ana-vazio">
         <p class="lead">Aqui aparece o detalhe de cada custo: para onde vai o seu dinheiro, o que dá para parcelar e quando cada valor sai do bolso.</p>
         <button class="btn largo" type="button" id="anaComecar">Responder as perguntas</button>
@@ -731,7 +816,8 @@
   <!-- ===== DÚVIDAS ===== -->
   <section class="tela" id="tela-duvidas" aria-labelledby="t-duv">
     <div class="wrap">
-      <h2 id="t-duv" tabindex="-1">Perguntas frequentes</h2>
+      <div class="recibo-topo"><b>ATÉ AS CHAVES</b><span>DÚVIDAS FREQUENTES</span></div>
+      <h2 id="t-duv" tabindex="-1" class="so-leitor">Perguntas frequentes</h2>
       <!-- Pacote 2 visual (2026-11-29, Chav.IA): busca opcional e as perguntas num só estilo, em dois grupos. O texto de cada pergunta não muda. -->
       <div class="busca-duv">
         <label class="so-leitor" for="buscaDuv">Buscar nas perguntas</label>
@@ -887,7 +973,8 @@
   <!-- ===== SOBRE ===== -->
   <section class="tela" id="tela-sobre" aria-labelledby="t-sobre">
     <div class="wrap">
-      <h2 id="t-sobre" tabindex="-1">Sobre o Até as Chaves</h2>
+      <div class="recibo-topo"><b>ATÉ AS CHAVES</b><span>SOBRE ESTE APP</span></div>
+      <h2 id="t-sobre" tabindex="-1" class="so-leitor">Sobre o Até as Chaves</h2>
 
       <div class="bloco">
         <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Para quem é</h3>
@@ -917,6 +1004,7 @@
         <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sua privacidade</h3>
         <p>O cálculo acontece no seu aparelho. Nada é enviado nem guardado. Ao fechar o app, as respostas e o resultado somem. Para mostrar os juros, o app só busca no Banco Central a lista pública de taxas, e nenhuma resposta sua vai junto.</p><!-- texto 10b: só a última frase é nova -->
       </div>
+      <div class="recibo-pe"><div class="barras" aria-hidden="true"></div>NADA É ENVIADO NEM GUARDADO</div>
     </div>
   </section>
 
@@ -2607,6 +2695,11 @@ function voltar() {
   window.scrollTo(0, 0);
 }
 
+const ANOTADO = { valor: "Preço", cidade: "Cidade", estado: "Imóvel", compra: "Compra", vendedor: "Vendedor", forma: "Venda", lance: "Lance", ocupado: "Ocupado",
+  area: "Área", dividas: "Dívidas", fin: "Pagamento", contemplada: "Contemplada", carta: "Carta", lanceCons: "Lance", lanceConsVal: "Lance", taxaadm: "Taxa adm.",
+  parcpagas: "Já pago", obra: "Obra", primeiro: "1º imóvel", renda: "Renda", entrada: "Entrada", parcobra: "Na obra", fgts: "FGTS", fgtsval: "FGTS",
+  aluguel: "Aluguel", aluguelval: "Aluguel", multa: "Multa", guardado: "Guardado", guardames: "Por mês", prazo: "Prazo" };
+
 function renderPasso(erroInicial) {
   const lista = ativos();
   const i = lista.findIndex((p) => p.id === atual);
@@ -2619,12 +2712,32 @@ function renderPasso(erroInicial) {
   vt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   vt.append(document.createTextNode("Voltar"));
   vt.addEventListener("click", voltar);
-  topo.append(vt, el("span", "", "Pergunta " + (i + 1) + " de " + lista.length));
+  // Recibo em todas as telas (2026-12-04): cabeçalho de comprovante com o número da pergunta
+  const cab = el("div", "recibo-topo"); cab.append(el("b", "", "ATÉ AS CHAVES"), el("span", "", "PERGUNTA " + (i + 1) + " DE " + lista.length));
+  box.append(cab);
+  topo.append(vt);
   box.append(topo);
   // Pacote 2 visual (2026-11-29): um segmento por pergunta; as respondidas em grafite, a de agora em verde chave
   const prog = el("div", "prog-seg"); prog.setAttribute("role", "presentation");
   lista.forEach((_, k) => prog.append(el("i", k < i ? "feito" : k === i ? "agora" : "")));
-  box.append(prog);
+  topo.append(prog);
+  // O que já foi anotado: as três últimas respostas, como linhas de recibo
+  const anot = lista.slice(0, i).map((pp) => [pp, resp[pp.id]]).filter(([, v]) => v !== undefined && v !== null && v !== "").slice(-3);
+  if (anot.length) {
+    const ja = el("div", "ja-anotado");
+    ja.append(el("span", "rot", "Já anotado"));
+    const ul = el("ul"); ul.setAttribute("aria-label", "Respostas anteriores");
+    anot.forEach(([pp, v]) => {
+      let txt;
+      if (pp.tipo === "escolha") { const op = (typeof pp.opcoes === "function" ? pp.opcoes(resp) : pp.opcoes).find((o) => o[0] === v); txt = op ? op[1] : String(v); }
+      else if (pp.tipo === "pct") txt = String(v).replace(".", ",") + "%";
+      else if (typeof v !== "number") txt = v === "pular" ? "Pulou" : "Não sei";
+      else txt = pp.unidade === "m2" ? v + " m²" : R(v);
+      const li = el("li"); const pt = el("i"); pt.setAttribute("aria-hidden", "true");
+      li.append(el("span", "", ANOTADO[pp.id] || pp.id), pt, el("b", "", txt)); ul.append(li);
+    });
+    ja.append(ul); box.append(ja);
+  }
 
   const q = el("div", "pergunta");
   const h = el("h2", "", p.titulo); h.id = "t-perg"; h.tabIndex = -1;
