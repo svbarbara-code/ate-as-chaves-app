@@ -2015,8 +2015,7 @@ function calcular(a) {
         exp: freteTexto(a) }),
       faixa("embalagem", "Embalagem completa", TAXAS.embalagemCompleta, { opcional: true, ligadoPadrao: false, parcelavel: true, etapa: "mudanca",   // BRA-MUD-005
         exp: "A empresa embala tudo para você. Fica entre " + R(TAXAS.embalagemCompleta[0]) + " e " + R(TAXAS.embalagemCompleta[1]) + ", além do frete. Começa desligado: ligue se for contratar. É uma estimativa de mercado (MudaTech), atualizada em agosto de 2026." }),
-      faixa("montagem", "Montagem de móveis", m.montagem, { opcional: true, parcelavel: true, etapa: "mudanca", exp: comGRU(gru, "Exemplo.", "montagem") }),
-      faixa("ligacoes", "Ligações de internet, luz e gás", m.ligacoes, { opcional: true, etapa: "mudanca", exp: "Exemplo." })
+      faixa("montagem", "Montagem de móveis", m.montagem, { opcional: true, parcelavel: true, etapa: "mudanca", exp: comGRU(gru, "Exemplo.", "montagem") })
     ]
   });
 
@@ -2024,6 +2023,8 @@ function calcular(a) {
   grupos.push({
     titulo: "Início da vida no lar novo",
     itens: [
+      // Ligações saíram de "Mudança" para cá (pedido da Bárbara, 2026-12-05); no tempo, contam nos primeiros dias no lar novo
+      faixa("ligacoes", "Ligações de internet, luz e gás", m.ligacoes, { opcional: true, etapa: "lar", exp: "Exemplo." }),
       faixa("itensCasa", "Itens básicos de casa", c.itens, { opcional: true, parcelavel: true, etapa: "lar", exp: "Exemplo." })
     ].concat(leilao ? [] : [   // no leilão, os reparos da GRU-LEI-103 (grupo Leilão) substituem este exemplo (PROPOSTA PROVISÓRIA da Cecíl.IA)
       faixa("reparosCasa", "Pequenos reparos", c.reparos, { opcional: true, parcelavel: true, etapa: "lar", exp: comGRU(gru, "Exemplo.", "reparosCasa") })
