@@ -690,6 +690,91 @@
   #resultado .poupanca .pote-pct { font-family: var(--mono); font-weight: 400; font-size: .9375rem; text-transform: uppercase; letter-spacing: .04em; color: #4A555B; margin: 0 0 6px; }
   #resultado .poupanca .saldo { font-family: var(--mono); font-weight: 600; font-size: clamp(1.4rem, 6.5vw, 1.75rem); line-height: 1.15; color: var(--planta); margin: 0 0 6px; }
   #resultado .poupanca .pote-det { color: var(--texto); }
+  /* ===================== Sua mudança (2026-11-29, Chav.IA; refeita sobre a versão no ar em 2026-12-11) =====================
+     Aba nova, na mesma linguagem do quiz: opções em cartão, progresso em segmentos, campos de 16px ou mais. */
+  nav.abas ul { grid-template-columns: repeat(5, 1fr); }
+  nav.abas button span { white-space: nowrap; }
+  #tela-mudanca .lead { margin: 10px 0 18px; }
+  #tela-mudanca h3 { margin: 0 0 8px; }
+  .mud-check { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin: 0 0 4px; font-weight: 600; cursor: pointer;
+    background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); }
+  .mud-check input { flex: none; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--destaque); }
+  .mud-nota { font-size: 1rem; margin: 10px 0 0; }
+  #tela-mudanca .btn:disabled { opacity: .45; cursor: default; box-shadow: none; filter: none; }
+  #tela-mudanca .quiz-acoes { flex-direction: column; align-items: stretch; gap: 10px; }
+  #tela-mudanca .quiz-acoes .link { align-self: center; }
+  .mud-campo { margin: 0 0 16px; }
+  .mud-rot { display: block; font-weight: 600; margin: 0 0 6px; }
+  .mud-sel, .mud-inp, .mud-txt { width: 100%; min-height: 52px; padding: 10px 14px; font: 400 1.0625rem/1.3 "Source Sans 3", system-ui, sans-serif; color: var(--texto);
+    background-color: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; -webkit-appearance: none; appearance: none; }
+  .mud-sel { padding-right: 36px; background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%231F2A2E' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .mud-txt { min-height: 140px; resize: vertical; }
+  .mud-sel:focus, .mud-inp:focus, .mud-txt:focus { border-color: var(--texto); outline: none; box-shadow: 0 0 0 3px rgba(31,42,46,.12); }
+  .mud-linha { display: grid; grid-template-columns: 1fr 7.25em; gap: 10px; }   /* v4: "Estado" inteiro no seletor a 375 px */
+  .mud-dupla { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+  .mud-contador { font-size: 1rem; opacity: .8; text-align: right; margin: 4px 0 0; }
+  .mud-grupo { font-size: 1.2rem; margin: 26px 0 8px; }
+  .mud-abre { font-size: 1rem; margin: 0 0 10px; }
+  .mud-item { min-width: 0; margin: 0 0 12px; padding: 14px 16px; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); }
+  .mud-item legend { float: left; width: 100%; padding: 0; font-weight: 600; font-size: 1.125rem; }
+  .mud-item .mud-exp { clear: both; margin: 0 0 10px; font-size: 1rem; }
+  .mud-item .mud-exp + .mud-exp { margin-top: -6px; }
+  .mud-ops { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mud-op { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--linha); border-radius: 22px;
+    background: var(--fundo); font-weight: 600; font-size: 1rem; cursor: pointer; }
+  .mud-op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .mud-op.marcada { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+  .mud-op:focus-within { outline: 3px solid var(--texto); outline-offset: 2px; }
+  .mud-pago { margin-top: 12px; }
+  .mud-pago .mud-campo { margin-bottom: 10px; }
+  .mud-pago .mud-campo:last-child { margin-bottom: 0; }
+  .mud-apoio { font-size: 1rem; margin: 6px 0 0; }
+  .mud-item .erro { margin-top: 10px; }
+  .mud-resumo { list-style: none; padding: 0; margin: 0 0 18px; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); }
+  .mud-resumo > li { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 0 12px; padding: 10px 16px; border-bottom: 1px solid var(--linha); }
+  .mud-resumo > li:last-child { border-bottom: 0; }
+  .mud-resumo .link { min-height: 44px; padding: 8px 0; font-size: 1rem; }
+  .mud-resumo ul { list-style: none; padding: 0; margin: 4px 0 0; }
+  .mud-resumo ul li { padding: 3px 0; font-size: 1rem; }
+  .mud-cod { margin: 4px 0 18px; padding: 16px 18px; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); }
+  .mud-cod p { margin: 0 0 10px; }
+  .mud-cod .mud-codigo { display: block; font: 700 1.75rem/1.2 "Bricolage Grotesque", sans-serif; color: var(--destaque); letter-spacing: .04em; margin: 2px 0 0; }
+  .mud-msg { font-weight: 600; }
+  .mud-msg:focus { outline: none; }
+  .mud-armadilha { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .mud-aviso h3 { font-size: 1.125rem; margin: 22px 0 8px; }
+  .mud-aviso ul { padding-left: 20px; margin: 0 0 14px; }
+  .mud-aviso li { margin-bottom: 4px; }
+  .convite-mudanca { margin: 18px 0 0; padding-top: 14px; border-top: 2px dashed var(--linha); }
+  .convite-mudanca h3 { font-family: var(--mono); font-weight: 600; font-size: 1rem; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 6px; }
+  .convite-mudanca p { margin: 0 0 12px; }
+  /* Sua mudança no visual recibo (2026-12-11): mesmas regras do quiz e do Sobre */
+  #tela-mudanca .escolha { border: 2px dashed #B9C3CF; border-radius: 4px; box-shadow: none; background: transparent; font-family: var(--mono); }
+  #tela-mudanca .escolha .txt small { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  #tela-mudanca .escolha .radio { border-radius: 2px; width: 20px; height: 20px; border: 2px solid #6B7682; background: transparent; }
+  #tela-mudanca .escolha[aria-pressed="true"] { border: 2px solid var(--planta); background: var(--destaque-claro); box-shadow: none; font-weight: 600; }
+  #tela-mudanca .escolha[aria-pressed="true"] .radio { background: var(--planta); border-color: var(--planta); box-shadow: inset 0 0 0 3px #FFFFFF; }
+  #tela-mudanca .mud-sel, #tela-mudanca .mud-inp, #tela-mudanca .mud-txt { font-family: var(--mono); border-radius: 4px; border: 2px dashed #B9C3CF; box-shadow: none; background-color: transparent; }
+  #tela-mudanca .mud-sel:focus, #tela-mudanca .mud-inp:focus, #tela-mudanca .mud-txt:focus { border-style: solid; border-color: var(--planta); box-shadow: none; }
+  #tela-mudanca .mud-rot { font-family: var(--mono); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; font-size: 1rem; }
+  #tela-mudanca .mud-check { border: 2px dashed #B9C3CF; border-radius: 4px; background: transparent; box-shadow: none; }
+  #tela-mudanca .mud-check input { accent-color: var(--planta); }
+  #tela-mudanca .mud-grupo { font-family: var(--mono); font-weight: 600; font-size: 1rem; text-transform: uppercase; letter-spacing: .02em; border-bottom: 2px dashed var(--linha); padding-bottom: 6px; }
+  #tela-mudanca .mud-item { background: transparent; border: 0; border-bottom: 1px dashed #C9D2DC; border-radius: 0; box-shadow: none; padding: 12px 0; margin: 0; }
+  #tela-mudanca .mud-op { font-family: var(--mono); border: 2px dashed #B9C3CF; border-radius: 4px; background: transparent; }
+  #tela-mudanca .mud-op.marcada { border: 2px solid var(--planta); background: var(--destaque-claro); color: var(--texto); font-weight: 600; }
+  #tela-mudanca .mud-op:focus-within { outline-color: var(--planta); }
+  #tela-mudanca .mud-resumo { background: transparent; border: 0; border-top: 4px double var(--texto); border-bottom: 2px dashed var(--linha); border-radius: 0; box-shadow: none; font-family: var(--mono); }
+  #tela-mudanca .mud-resumo > li { padding: 10px 0; border-bottom: 1px dashed #C9D2DC; }
+  #tela-mudanca .mud-resumo .link { font-family: var(--mono); text-transform: uppercase; color: var(--planta); }
+  #tela-mudanca .mud-cod { background: transparent; border: 2px dashed var(--planta); border-radius: 4px; box-shadow: none; }
+  #tela-mudanca .mud-cod .mud-codigo { font-family: var(--mono); font-weight: 600; color: var(--planta); }
+  #tela-mudanca .mud-aviso h3 { font-family: var(--mono); font-weight: 400; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: #4A555B; border-top: 2px dashed var(--linha); padding-top: 14px; }
+  #tela-mudanca h3 { font-family: var(--mono); font-weight: 400; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: #4A555B; }
+  #tela-mudanca ul.simples { list-style: none; padding: 0; }
+  #tela-mudanca ul.simples li { position: relative; padding-left: 26px; }
+  #tela-mudanca ul.simples li::before { content: "×"; position: absolute; left: 2px; top: 0; font-family: var(--mono); font-weight: 600; color: var(--planta); background: none; width: auto; height: auto; }
 </style>
 
 <!-- ===== Moldura de iPhone no computador (pedido da Bárbara, 2026-11-28; Chav.IA) =====
@@ -1017,9 +1102,24 @@
 
       <div class="bloco">
         <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sua privacidade</h3>
-        <p>O cálculo acontece no seu aparelho. Nada é enviado nem guardado. Ao fechar o app, as respostas e o resultado somem. Para mostrar os juros, o app só busca no Banco Central a lista pública de taxas, e nenhuma resposta sua vai junto.</p><!-- texto 10b: só a última frase é nova -->
+        <p>O cálculo acontece no seu aparelho. As respostas e o resultado não são enviados nem guardados: ao fechar o app, eles somem. Para mostrar os juros, o app só busca no Banco Central a lista pública de taxas, e nenhuma resposta sua vai junto. Só a aba "Sua mudança" envia algo: o relato que você escrever lá, e só se você marcar que concorda e tocar em "Enviar meu relato". Antes do envio, o relato também não fica guardado: ao fechar o app, ele some.</p><!-- D2 · textos/2026-11-29_relatos-v4.md (Clár.IA, APROVADO) -->
+        <button class="link" type="button" id="sobreAviso">Ler o aviso de privacidade</button>
+        <a class="link" href="privacidade.html" id="sobrePolitica">Política de privacidade</a><!-- textos v7, bloco F -->
+      </div>
+      <div class="bloco">
+        <!-- 2026-12-11: link de opinião por e-mail (Bárbara escolheu "só um link de e-mail"; nada é guardado no app). Texto: textos/2026-12-11_relatos-v7.md, bloco F -->
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Sua opinião</h3>
+        <p>Achou um erro ou sentiu falta de algum custo? Escreva para a gente.</p>
+        <a class="link" href="mailto:ate.as.chaves.app@gmail.com?subject=Opini%C3%A3o%20sobre%20o%20At%C3%A9%20as%20Chaves">Mandar minha opinião por e-mail</a>
       </div>
       <!-- 2026-12-04: Bárbara pediu para tirar o código de barras "NADA É ENVIADO NEM GUARDADO" do Sobre -->
+    </div>
+  </section>
+
+  <!-- ===== SUA MUDANÇA (2026-11-29, Chav.IA; refeita em 2026-12-11): relato de quem já se mudou. Tudo só na memória. ===== -->
+  <section class="tela" id="tela-mudanca" aria-labelledby="t-mud">
+    <div class="wrap">
+      <div id="mud-corpo"></div>
     </div>
   </section>
 
@@ -1035,6 +1135,8 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.8 2.3c-.9.5-1.3 1-1.3 2M12 17h.01"/></svg><span>Dúvidas</span></button></li>
     <li><button type="button" data-aba="sobre">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg><span>Sobre</span></button></li>
+    <li><button type="button" data-aba="mudanca">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 4l8.5 4v8L12 20l-8.5-4zM3.5 8 12 12l8.5-4M12 12v8"/></svg><span>Sua mudança</span></button></li>
   </ul>
 </nav>
 
@@ -1054,7 +1156,7 @@
 <!-- Rodapé de assinatura, repetido no fim de cada tela -->
 <template id="tpl-rodape">
   <div class="rodape">
-    <p>Valores de exemplo, em estimativa. O cálculo acontece no seu aparelho: nada é enviado nem guardado.</p>
+    <p>Valores de exemplo, em estimativa. O cálculo acontece no seu aparelho e não é enviado.</p><!-- D3 · textos/2026-11-29_relatos-v4.md -->
   </div>
 </template>
 
@@ -1345,7 +1447,7 @@ function el(tag, cls, texto) {
 }
 
 /* ---------- Abas ---------- */
-const ABAS = ["inicio", "analise", "duvidas", "sobre"];
+const ABAS = ["inicio", "analise", "duvidas", "sobre", "mudanca"];   // "mudanca": aba Sua mudança
 let estado = "intro";   // intro | quiz | resultado (aba Início)
 
 function focoInicio() {
@@ -1364,7 +1466,7 @@ function irPara(aba, opcoes) {
   moverMarcaAba();
   window.scrollTo(0, 0);
   if (!(opcoes && opcoes.semFoco)) {
-    const h = aba === "inicio" ? focoInicio() : $({ analise: "t-ana", duvidas: "t-duv", sobre: "t-sobre" }[aba]);
+    const h = aba === "inicio" ? focoInicio() : $({ analise: "t-ana", duvidas: "t-duv", sobre: "t-sobre", mudanca: "t-mud" }[aba]);
     if (h) h.focus({ preventScroll: true });
   }
 }
@@ -1540,7 +1642,7 @@ async function carregarJuros() {
 $("juros-bc").addEventListener("toggle", (ev) => { if (ev.target.open) carregarJuros(); });
 
 /* Esconde a barra de abas enquanto o teclado está aberto */
-document.addEventListener("focusin", (e) => { if (e.target.matches("input[type=text], input[type=search]")) document.body.classList.add("digitando"); });
+document.addEventListener("focusin", (e) => { if (e.target.matches("input[type=text]:not(.mud-inp), input[type=search]")) document.body.classList.add("digitando"); });
 document.addEventListener("focusout", () => document.body.classList.remove("digitando"));
 
 /* ---------- Conta ---------- */
@@ -2442,6 +2544,12 @@ function mostrarResultado(r) {
   if (parceladosSec) pQuando.append(parceladosSec);
 
   box.append(el("p", "rodape-res", "Valores de exemplo, em estimativa. Não é cotação oficial nem aconselhamento financeiro ou jurídico."));
+  // Convite da aba Sua mudança (bloco B, textos/2026-11-29_relatos-v4.md; Bárbara pediu aba e convite em 2026-12-11)
+  const conv = el("div", "convite-mudanca");
+  conv.append(el("h3", "", "Já se mudou? Conte quanto custou."), el("p", "", "Seu relato, sem nome nem contato, ajuda a melhorar as estimativas do app."));
+  const bConv = el("button", "btn sec largo", "Contar como foi"); bConv.type = "button";
+  bConv.addEventListener("click", () => { rel.aviso = false; if (!rel.envio) rel.passo = rel.passo || "inicio"; relRender(); irPara("mudanca"); });
+  conv.append(bConv); box.append(conv);
   }
   const mexeu = Object.keys(resp.ajustes).length + Object.keys(resp.ligado).length + Object.keys(resp.parcelas).length;
   $("limparAj").hidden = mexeu === 0;
@@ -3078,6 +3186,681 @@ $("limparAj").addEventListener("click", () => { resp.ajustes = {}; resp.ligado =
 
 mostrarEstado("intro");
 irPara((location.hash || "#inicio").slice(1), { semFoco: true });
+
+/* ===================== Sua mudança (2026-11-29, Chav.IA; refeita sobre a versão no ar em 2026-12-11) =====================
+   Quem já se mudou conta quanto pagou, item por item, e envia para o script de relatos.
+   Desenho e formato do envio: registro/2026-11-29_proposta-relatos-v3.md (APROVADO; seção 9 = envio, seção 2 = itens).
+   Script que recebe: relatos/script/Code-v3.gs (listas, faixas, limites e formato copiados de lá).
+   Textos: textos/2026-11-29_relatos-v4.md (Clár.IA, APROVADO pela Bárbara às 17:16), copiados sem mudar.
+   Notas: registro/2026-11-29_notas-chavia-relatos.md.
+   O relato fica só na memória (a variável "rel"): nada desta aba vai para localStorage, sessionStorage,
+   IndexedDB ou cookie. Ao fechar o app, ele some. O único envio é o fetch de enviarRelato(), para RELATOS_URL. */
+const RELATOS_URL = "https://script.google.com/macros/s/AKfycbzeFJcNpMQlftDVAYW1GWNzTZYzxR3vY-QNH7b_rEATc1wSQmzX1z5gHj4M-_S6EiSMWQ/exec";   // REAL (planilha "Até as Chaves · Relatos de mudança", script v3, implantação relatos-2026-12-11-v3). TESTE antigo: registro/2026-11-29_notas-chavia-relatos.md
+const RELATOS_VERSAO_APP = "2026-12-11-sua-mudanca";   // versao_app: letras, números e hífen (sem ponto)
+const RELATOS_CONSENTIMENTO = "aviso-v2";                    // CONSENTIMENTOS do script (v2 = aviso dos textos v7, 2026-12-11)
+const RELATOS_CONTROLADORA = "Bárbara Scoralick Villela";   // textos v7, C2: escrito pela Bárbara na thread em 2026-12-11
+const RELATOS_SEM_TREINO = false;                            // textos v7, C7: true só depois de a Bárbara confirmar que a opção de treino está desligada
+const RELATOS_MIN_SEGUNDOS = 20;                             // MIN_SEGUNDOS do script: antes disso, o botão de enviar fica desligado
+const RELATOS_MAX_VALOR = 500000, RELATOS_MAX_COMENTARIO = 1000, RELATOS_MESES_ATRAS = 36;
+const RELATOS_EMAIL = "ate.as.chaves.app@gmail.com";
+const REL_UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+const REL_RE_CIDADE = /^[A-Za-zÀ-ÿ' .-]{2,60}$/;              // RE_CIDADE do script
+const REL_ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";        // RE_CODIGO do script
+// Contato no comentário (as mesmas formas do script; o telefone sem "lookbehind", que o Safari antigo não lê)
+const REL_RE_EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/, REL_RE_CPF = /\b\d{3}[.\s]?\d{3}[.\s]?\d{3}[-.\s]?\d{2}\b/,
+      REL_RE_FONE = /(?:^|[\s(+])(\+?55[\s-]?)?(\(?\d{2}\)?[\s-]?)?9?\d{4}[\s-]?\d{4}\b/;
+const REL_CIDADES_APP = [["Guarulhos", "SP"], ["São Paulo", "SP"], ["Rio de Janeiro", "RJ"], ["Belo Horizonte", "MG"]];
+const REL_BANCOS = [["Caixa", "Caixa"], ["Banco do Brasil", "Banco do Brasil"], ["Itaú", "Itaú"], ["Bradesco", "Bradesco"],
+  ["Santander", "Santander"], ["Inter", "Inter"], ["outro", "Outro"], ["não sei", "Não sei"]];   // [valor enviado (BANCOS do script), rótulo]
+const REL_FORMAS = [["comprou-novo-pronto", "Comprei um imóvel novo e pronto"], ["comprou-usado", "Comprei um imóvel usado"],
+  ["comprou-na-planta", "Comprei na planta", "O imóvel ainda estava em obra quando você comprou"], ["alugou", "Aluguei"]];
+const REL_PAGAMENTOS = [["a-vista", "À vista"], ["financiamento", "Com financiamento", "Parte do valor veio de um banco"], ["consorcio", "Com consórcio"]];
+const REL_FAIXAS = [["ate-200", "até R$ 200 mil"], ["200-300", "R$ 200 a 300 mil"], ["300-500", "R$ 300 a 500 mil"],
+  ["500-800", "R$ 500 a 800 mil"], ["800-1200", "R$ 800 mil a R$ 1,2 milhão"], ["acima-1200", "acima de R$ 1,2 milhão"]];
+// Os 19 itens da aba `itens` (desenho v3, 2.3): grupo, item, tipo_resposta, quem_responde, explicação (Clár.IA, tela 7)
+const REL_GRUPOS = [
+  { g: "Impostos", itens: [
+    ["ITBI", "valor", "compra", "O imposto da prefeitura sobre a compra do imóvel."]] },
+  { g: "Cartório", itens: [
+    ["Escritura", "valor", "compra", "O documento da compra feito no cartório de notas."],
+    ["Registro de imóveis", "valor", "compra", "O registro que passa o imóvel para o nome de quem compra."],
+    ["Assessoria jurídica (opcional)", "valor", "compra", "A ajuda de advogado para conferir documentos e contrato. É opcional: nem todo mundo contrata."],
+    ["Certidões", "valor", "compra", "Os documentos que mostram que o imóvel e o vendedor estão em dia."]] },
+  { g: "Financiamento", abre: "Este grupo aparece porque você pagou com financiamento. Em cada item, diga também qual foi o banco.", itens: [
+    ["Avaliação do imóvel", "valor_e_banco", "compra_financiada", "A vistoria que o banco cobra para saber quanto o imóvel vale."],
+    ["Tarifas do banco", "valor_e_banco", "compra_financiada", "As taxas cobradas pelo banco para abrir o financiamento."],
+    ["Seguro MIP", "valor_e_banco", "compra_financiada", "O seguro de vida ligado ao financiamento, para casos de morte e invalidez.", "Informe o valor da primeira parcela do seguro, não o total."],
+    ["Seguro DFI", "valor_e_banco", "compra_financiada", "O seguro contra danos físicos ao imóvel.", "Informe o valor da primeira parcela do seguro, não o total."]] },
+  { g: "Saída do aluguel", abreCompra: "Se você morava de aluguel antes da compra. Se não morava, marque \"Não tive esse custo\".", itens: [
+    ["Multa rescisória", "valor", "todos", "O que se paga por sair do aluguel antes do fim do contrato."],
+    ["Aluguel dobrado na mudança", "meses_e_valor", "todos", "O período em que se paga o aluguel antigo junto com os custos da casa nova."],
+    ["Reparos de entrega", "valor", "todos", "O que se arruma para devolver o imóvel alugado."]] },
+  { g: "Mudança", itens: [
+    ["Frete", "valor", "todos", "O caminhão e a equipe da mudança."],
+    ["Montagem de móveis", "valor", "todos", "Desmontar e montar os móveis."],
+    ] },
+  { g: "Início da vida no lar novo", itens: [   // 2026-12-11 (cartão da Bárbara): as 3 ligações vêm para cá, como na Análise desde 2026-12-06
+    ["Ligação de internet", "valor", "todos", "Instalar a internet na casa nova."],
+    ["Ligação de luz", "valor", "todos", "Ligar a energia no nome de quem compra.", null, "Ligar a energia no seu nome."],
+    ["Ligação de gás", "valor", "todos", "Ligar o gás no nome de quem compra.", null, "Ligar o gás no seu nome."],
+    ["Itens básicos de casa", "valor", "compra", "O mínimo para começar a morar (cama, cortina, chuveiro...)."],
+    ["Pequenos reparos", "valor", "compra", "Os ajustes comuns no começo da vida no lar novo."]] }
+];
+const REL_TXT_CODIGO = "Guarde este código. Ele não diz quem você é. É com ele que você pode pedir para ver ou apagar o seu relato, escrevendo para " + RELATOS_EMAIL + ".";
+const REL_TXT_NAO_FICA = "O relato não fica guardado no aparelho. Se você fechar o app antes de enviar, ele some.";
+// v4: textos/2026-11-29_relatos-v6.md (Clár.IA; 9c, 9d e 9f com "Voltar ao início" e a linha nova; 9e com "Voltar ao relato"; 9g própria)
+const REL_TXT_PODE_TER_CHEGADO = "Se você sair agora, guarde o código: o relato pode já ter chegado.";
+const REL_TXT_NAO_FICA_9G = "O relato não fica guardado no aparelho. Se você sair sem enviar ou fechar o app, ele some.";
+const REL_TXT_9G = "Não deu para enviar o relato, e tentar de novo não vai resolver. O problema pode estar no app, não nas suas respostas. Você pode voltar ao relato ou sair sem enviar.";
+const REL_ERROS = {   // 9c a 9f
+  rede: "Não deu para enviar agora. Seu relato continua aqui enquanto o app estiver aberto. Tente de novo quando tiver internet.",
+  ocupado: "O envio demorou mais que o normal. Seu relato continua aqui enquanto o app estiver aberto. Tente de novo em alguns minutos.",
+  limite: "Hoje chegaram muitos relatos, e os envios pararam por um tempo. Seu relato continua aqui enquanto o app estiver aberto. Tente de novo mais tarde ou amanhã.",
+  outro: "Não deu para enviar o relato. Seu relato continua aqui enquanto o app estiver aberto. Tente de novo mais tarde."
+};
+const REL_ERRO_VALOR = "Digite um valor entre R$ 1 e R$ 500.000, em reais inteiros.";
+
+function novoRelato() {
+  return { passo: "inicio", aviso: false, consent: false, t0: 0, mes: "", ano: "",
+    origem: { cidade: "", uf: "" }, destino: { cidade: "", uf: "" },
+    forma: "", pagamento: "", faixa: "", itens: {}, comentario: { texto: "", valor: "" },
+    codigo: "", armadilha: "", envio: "", travado: false };   // envio: "" | enviando | ok | rede | ocupado | limite | outro | formato
+  // travado (v4): depois de um 9c, 9d ou 9f o relato pode já ter chegado; a partir daí ele não muda mais (só "Tentar de novo" ou "Voltar ao início")
+}
+let rel = novoRelato();
+let relTimer = null;
+
+const relComprou = () => rel.forma !== "" && rel.forma !== "alugou";
+const relPodeResponder = (quem) => quem === "todos" || (rel.forma !== "alugou" && (quem === "compra" || (quem === "compra_financiada" && rel.pagamento === "financiamento")));
+const relPassos = () => ["quando", "origem", "destino", "forma"].concat(rel.forma === "alugou" ? [] : ["faixa"], ["itens", "comentario", "revisar"]);
+const relChave = (g, n) => g + "|" + n;
+const relItem = (g, n) => rel.itens[relChave(g, n)] || (rel.itens[relChave(g, n)] = { resposta: "", valor: "", detalhe: "" });
+const relLimpo = (t) => String(t || "").replace(/\s+/g, " ").trim();
+const relDigitos = (t) => String(t || "").replace(/\D/g, "");
+const relValorOk = (d) => d !== "" && Number(d) >= 1 && Number(d) <= RELATOS_MAX_VALOR;
+const relFmtR = (d) => d === "" ? "" : "R$ " + Number(d).toLocaleString("pt-BR");
+// v2 (O4 da Revisora): aceita vírgula ou ponto como separador decimal e arredonda para reais inteiros, como o script
+// (valorValido_ aceita número; o app manda inteiro). "1.800" e "1.800.000" são milhares; "1800,50" vira 1801; "1800.5" vira 1801.
+function relLerValor(txt) {
+  const t = String(txt || "").replace(/[^\d.,]/g, "");
+  if (!/\d/.test(t)) return "";
+  let n;
+  if (t.includes(",")) { const i = t.lastIndexOf(","); n = Number(t.slice(0, i).replace(/[.,]/g, "") + "." + t.slice(i + 1).replace(/[.,]/g, "")); }
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) n = Number(t.replace(/\./g, ""));
+  else n = Number(t);
+  return isFinite(n) ? String(Math.round(n)) : "";
+}
+// O campo guarda o que a pessoa digita (para a vírgula não sumir) e mostra o valor em reais inteiros ao sair do campo.
+// v3 (Revisora): ao entrar no campo, mostra o número inteiro sem formatação ("1800"), para o ponto de milhar não ser lido como decimal.
+function relCampoDinheiro(inp, ler, gravar) {
+  inp.value = relFmtR(ler());
+  inp.addEventListener("focus", () => {   // v4: se o texto estava todo selecionado (Tab), seleciona de novo depois da troca
+    const tudo = inp.value !== "" && inp.selectionStart === 0 && inp.selectionEnd === inp.value.length;
+    inp.value = ler();
+    if (tudo) inp.select();
+  });
+  inp.addEventListener("input", () => { inp.value = inp.value.replace(/[^\d.,R$ ]/g, ""); gravar(relLerValor(inp.value)); });
+  inp.addEventListener("blur", () => { inp.value = relFmtR(ler()); });
+}
+function relItensVisiveis() {
+  const out = [];
+  REL_GRUPOS.forEach((gr) => gr.itens.forEach((it) => { if (relPodeResponder(it[2])) out.push({ g: gr.g, n: it[0], tipo: it[1] }); }));
+  return out;
+}
+function relMesAtual() {   // o mês de hoje no fuso de São Paulo, como o script confere
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit" }).formatToParts(new Date());
+  return Number(p.find((x) => x.type === "year").value) * 12 + Number(p.find((x) => x.type === "month").value) - 1;
+}
+const relMesTxt = (n) => Math.floor(n / 12) + "-" + String(n % 12 + 1).padStart(2, "0");
+function relGerarCodigo() {   // 8 caracteres do alfabeto do script, sem viés, com hífen no meio
+  let s = "";
+  const b = new Uint8Array(1);
+  while (s.length < 8) { crypto.getRandomValues(b); if (b[0] < 248) s += REL_ALFABETO[b[0] % 31]; }
+  return s.slice(0, 4) + "-" + s.slice(4);
+}
+const relSegundos = () => rel.t0 ? Math.floor((Date.now() - rel.t0) / 1000) : 0;
+
+function relMontarEnvio() {
+  const itens = relItensVisiveis().map(({ g, n, tipo }) => {
+    const r = rel.itens[relChave(g, n)] || {};
+    const resposta = r.resposta || "nao_lembro";   // item em branco vai como "nao_lembro" (nota 3)
+    const o = { grupo: g, item: n, resposta: resposta };
+    if (resposta === "paguei") {
+      o.valor = Number(r.valor);
+      if (tipo === "meses_e_valor") o.detalhe = Number(r.detalhe);           // meses (1 a 12); valor = aluguel de um mês (nota 4)
+      if (tipo === "valor_e_banco") o.detalhe = r.detalhe || "não sei";      // sem escolha do banco: "não sei"
+    }
+    return o;
+  });
+  const corpo = {
+    v: 1, codigo: rel.codigo, versao_app: RELATOS_VERSAO_APP, consentimento: RELATOS_CONSENTIMENTO,
+    mes_mudanca: rel.ano + "-" + rel.mes,
+    origem: { cidade: relLimpo(rel.origem.cidade), uf: rel.origem.uf },
+    destino: { cidade: relLimpo(rel.destino.cidade), uf: rel.destino.uf },
+    forma: rel.forma,
+    pagamento: rel.forma === "alugou" ? "nao-se-aplica" : rel.pagamento,
+    faixa_preco: rel.forma === "alugou" ? "nao-se-aplica" : rel.faixa,
+    itens: itens
+  };
+  const t = relLimpo(rel.comentario.texto);
+  if (t) { corpo.comentario = { texto: t }; if (rel.comentario.valor !== "") corpo.comentario.valor = Number(rel.comentario.valor); }
+  corpo.armadilha = rel.armadilha;
+  corpo.segundos_no_formulario = relSegundos();
+  return corpo;
+}
+
+async function enviarRelato() {
+  if (rel.envio === "enviando" || !rel.consent || relSegundos() < RELATOS_MIN_SEGUNDOS) return;
+  if (!rel.codigo) rel.codigo = relGerarCodigo();   // o mesmo código nas novas tentativas: um reenvio que já chegou volta "repetido"
+  const corpo = relMontarEnvio();
+  rel.envio = "enviando"; relRender();
+  const ctl = new AbortController();
+  const espera = setTimeout(() => ctl.abort(), 30000);
+  let fim = "outro";
+  try {
+    // text/plain e sem cabeçalhos próprios: o navegador não faz a checagem prévia (preflight)
+    const r = await fetch(RELATOS_URL, { method: "POST", body: JSON.stringify(corpo), credentials: "omit", referrerPolicy: "no-referrer", signal: ctl.signal });
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    if (j && j.ok === true) fim = "ok";   // também "repetido": o relato já está gravado
+    else if (j && j.erro === "ocupado") fim = "ocupado";
+    else if (j && j.erro === "limite") fim = "limite";
+    else if (j && j.erro === "formato") fim = "formato";   // v4: tela própria (9g)
+    else fim = "outro";                   // "interno" ou resposta que não deu para ler
+  } catch (e) {
+    fim = e && e.name === "AbortError" ? "ocupado" : "rede";
+  } finally { clearTimeout(espera); }
+  if (fim === "rede" || fim === "ocupado" || fim === "outro") rel.travado = true;
+  if (fim === "formato" && rel.travado) fim = "outro";   // travado: o "formato" aparece como 9f, com "Voltar ao início"
+  rel.envio = fim;
+  relRender();
+}
+
+/* ---------- Telas ---------- */
+function relIr(passo) { rel.passo = passo; rel.aviso = false; relRender(); window.scrollTo(0, 0); relFoco(); }
+function relFoco() { const h = $("t-mud"); if (h) h.focus({ preventScroll: true }); }
+function relVoltar() {
+  const l = relPassos(), i = l.indexOf(rel.passo);
+  relIr(i > 0 ? l[i - 1] : "inicio");
+}
+function relAvancar() {
+  const l = relPassos(), i = l.indexOf(rel.passo);
+  relIr(l[i + 1]);
+}
+function relTitulo(txt, tag) { const h = el(tag || "h2", "", txt); h.id = "t-mud"; h.tabIndex = -1; return h; }
+function relTopo(box, voltarFn) {
+  const topo = el("div", "quiz-topo");
+  const vt = el("button", "voltar-topo"); vt.type = "button";
+  vt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  vt.append(document.createTextNode("Voltar"));
+  vt.addEventListener("click", voltarFn || relVoltar);
+  const l = relPassos(), i = l.indexOf(rel.passo);
+  // 2026-12-11: cabeçalho de comprovante, igual ao do quiz (visual recibo)
+  const cab = el("div", "recibo-topo");
+  cab.append(el("b", "", "ATÉ AS CHAVES"), el("span", "", rel.aviso || i < 0 ? "SUA MUDANÇA" : "PERGUNTA " + (i + 1) + " DE " + l.length));
+  box.append(cab);
+  topo.append(vt); box.append(topo);
+  if (i >= 0 && !rel.aviso) {
+    const prog = el("div", "prog-seg"); prog.setAttribute("role", "presentation");
+    l.forEach((_, k) => prog.append(el("i", k < i ? "feito" : k === i ? "agora" : "")));
+    topo.append(prog);
+  }
+}
+function relErro() { const e = el("p", "erro"); e.setAttribute("role", "alert"); return e; }
+function relBotao(txt, cls, fn, tipo) { const b = el("button", cls, txt); b.type = tipo || "button"; if (fn) b.addEventListener("click", fn); return b; }
+function relSelect(id, rotuloVazio, opcoes, valor) {
+  const s = el("select", "mud-sel"); s.id = id;
+  const o0 = el("option", "", rotuloVazio); o0.value = ""; s.append(o0);
+  opcoes.forEach(([v, t]) => { const o = el("option", "", t); o.value = v; if (String(v) === String(valor)) o.selected = true; s.append(o); });
+  return s;
+}
+function relEscolha(rotulo, sub, marcada, fn) {
+  const b = el("button", "escolha"); b.type = "button";
+  b.setAttribute("aria-pressed", marcada ? "true" : "false");
+  const txt = el("span", "txt", rotulo); if (sub) txt.append(el("small", "", sub));
+  const radio = el("span", "radio"); radio.setAttribute("aria-hidden", "true");
+  b.append(txt, radio); b.addEventListener("click", fn);
+  return b;
+}
+function relLinkAviso(txt) { return relBotao(txt, "link", () => { rel.aviso = true; relRender(); window.scrollTo(0, 0); relFoco(); }); }
+
+function relRender() {
+  if (relTimer) { clearTimeout(relTimer); relTimer = null; }
+  const box = $("mud-corpo");
+  box.replaceChildren();
+  if (rel.aviso) return relTelaAviso(box);
+  if (rel.envio) return relTelaEnvio(box);
+  ({ inicio: relTelaInicio, quando: relTelaQuando, origem: relTelaOrigem, destino: relTelaDestino, forma: relTelaForma,
+     faixa: relTelaFaixa, itens: relTelaItens, comentario: relTelaComentario, revisar: relTelaRevisar }[rel.passo])(box);
+}
+
+// 1. Antes de começar
+function relTelaInicio(box) {
+  const cab = el("div", "recibo-topo"); cab.append(el("b", "", "ATÉ AS CHAVES"), el("span", "", "SUA MUDANÇA")); box.append(cab);   // 2026-12-11
+  box.append(relTitulo("Conte quanto custou a sua mudança"));
+  box.append(el("p", "lead", "Já se mudou para o lar novo? Conte quanto você pagou em cada item. Assim, o Até as Chaves compara as estimativas do app com o que as pessoas pagaram de verdade e acha custos que ainda faltam."));
+  box.append(el("h3", "", "O que vamos perguntar"));
+  const ul = el("ul", "simples");
+  ["o mês e o ano da mudança;", "de que cidade você saiu e para qual foi;",
+   "como foi a mudança e, se você comprou, como pagou e a faixa de preço do imóvel;", "item por item, quanto você pagou."].forEach((t) => ul.append(el("li", "", t)));
+  box.append(ul, el("p", "", "Não pedimos nome, e-mail, telefone, CPF nem endereço."), el("p", "", "A aba é para quem tem 18 anos ou mais."));   // v7
+  const lab = el("label", "mud-check");
+  const cb = el("input"); cb.type = "checkbox"; cb.id = "mudConsent"; cb.checked = rel.consent;
+  lab.append(cb, el("span", "", "Concordo em enviar meu relato, sem nome nem contato, para melhorar as estimativas do Até as Chaves. Sei que ele fica guardado em servidores fora do Brasil."));
+  box.append(lab, relLinkAviso("Ler o aviso de privacidade"));
+  const acoes = el("div", "quiz-acoes");
+  const ir = relBotao("Começar", "btn largo", () => {
+    if (!rel.consent) return;
+    if (!rel.t0) rel.t0 = Date.now();   // conta o tempo no formulário a partir daqui
+    relIr("quando");
+  });
+  const nota = el("p", "mud-nota", "Para começar, marque a caixa acima. Sem ela, nada sai do seu aparelho."); nota.id = "mudNota";
+  const sync = () => { ir.disabled = !rel.consent; nota.hidden = rel.consent; };
+  cb.addEventListener("change", () => { rel.consent = cb.checked; sync(); });
+  sync();
+  ir.setAttribute("aria-describedby", "mudNota");
+  acoes.append(ir, nota); box.append(acoes);
+}
+
+// 2. Quando você se mudou?
+function relTelaQuando(box) {
+  relTopo(box);
+  box.append(relTitulo("Quando você se mudou?"), el("p", "dica", "Só o mês e o ano. Vale uma mudança dos últimos 3 anos."));
+  const atual = relMesAtual(), antigo = atual - RELATOS_MESES_ATRAS;
+  const meses = [...Array(12)].map((_, k) => [String(k + 1).padStart(2, "0"), new Date(2000, k, 1).toLocaleDateString("pt-BR", { month: "long" })]);
+  const anos = []; for (let a = Math.floor(atual / 12); a >= Math.floor(antigo / 12); a--) anos.push([String(a), String(a)]);
+  const linha = el("div", "mud-dupla");
+  const c1 = el("div", "mud-campo"), l1 = el("label", "mud-rot", "Mês"); l1.htmlFor = "mudMes";
+  const sm = relSelect("mudMes", "Mês", meses, rel.mes); c1.append(l1, sm);
+  const c2 = el("div", "mud-campo"), l2 = el("label", "mud-rot", "Ano"); l2.htmlFor = "mudAno";
+  const sa = relSelect("mudAno", "Ano", anos, rel.ano); c2.append(l2, sa);
+  linha.append(c1, c2); box.append(linha);
+  const erro = relErro(); box.append(erro);
+  const acoes = el("div", "quiz-acoes");
+  acoes.append(relBotao("Continuar", "btn largo", () => {
+    rel.mes = sm.value; rel.ano = sa.value;
+    if (!rel.mes || !rel.ano) { erro.textContent = "Escolha o mês e o ano para continuar."; return; }
+    const n = Number(rel.ano) * 12 + Number(rel.mes) - 1;
+    if (n < antigo) { erro.textContent = "Por enquanto, guardamos só mudanças dos últimos 3 anos. Escolha um mês a partir de " + nomeMes(relMesTxt(antigo)) + "."; return; }
+    if (n > atual) { erro.textContent = "Escolha o mês em que a mudança já aconteceu, até " + nomeMes(relMesTxt(atual)) + "."; return; }
+    relAvancar();
+  }));
+  box.append(acoes);
+}
+
+// Campo de cidade + estado (3 e 4). Sem a lista do IBGE no app (ver registro): confere a forma do nome, como o script.
+function relCampoCidade(box, alvo, rotulo, idBase) {
+  const campo = el("div", "mud-campo");
+  const lab = el("label", "mud-rot", rotulo); lab.htmlFor = idBase + "Cid";
+  const linha = el("div", "mud-linha");
+  const inp = el("input", "mud-inp"); inp.type = "text"; inp.id = idBase + "Cid"; inp.autocomplete = "off"; inp.maxLength = 60;
+  inp.placeholder = "Digite o nome da cidade"; inp.value = alvo.cidade;
+  inp.setAttribute("autocapitalize", "words");
+  const uf = relSelect(idBase + "Uf", "Estado", REL_UFS.map((u) => [u, u]), alvo.uf); uf.setAttribute("aria-label", "Estado");
+  inp.addEventListener("input", () => {   // nome igual a uma das 4 cidades do app: o estado vem junto
+    alvo.cidade = inp.value;
+    const c = REL_CIDADES_APP.find(([n]) => semAcento(n) === semAcento(relLimpo(inp.value)));
+    if (c && !uf.value) { uf.value = c[1]; alvo.uf = c[1]; }
+  });
+  uf.addEventListener("change", () => { alvo.uf = uf.value; });
+  linha.append(inp, uf); campo.append(lab, linha, el("p", "mud-apoio", "Escreva o nome completo, sem abreviar. O estado você escolhe ao lado.")); box.append(campo);
+  return { inp, uf };
+}
+function relValidaCidade(alvo, erro) {
+  const c = relLimpo(alvo.cidade);
+  if (!c && !alvo.uf) { erro.textContent = "Escreva o nome da cidade e escolha o estado para continuar."; return false; }
+  if (!c) { erro.textContent = "Escreva o nome da cidade para continuar."; return false; }
+  if (!alvo.uf || REL_UFS.indexOf(alvo.uf) < 0) { erro.textContent = "Escolha o estado para continuar."; return false; }
+  if (!REL_RE_CIDADE.test(c)) { erro.textContent = "Confira o nome da cidade. Escreva só o nome, sem números nem barras. O estado fica no campo ao lado."; return false; }
+  alvo.cidade = c;
+  return true;
+}
+
+// 3. De onde você saiu?
+function relTelaOrigem(box) {
+  relTopo(box);
+  box.append(relTitulo("De onde você saiu?"), el("p", "dica", "A cidade onde você morava antes da mudança."));
+  relCampoCidade(box, rel.origem, "Cidade e estado", "mudOri");
+  const erro = relErro(); box.append(erro);
+  const acoes = el("div", "quiz-acoes");
+  acoes.append(relBotao("Continuar", "btn largo", () => { if (relValidaCidade(rel.origem, erro)) relAvancar(); }));
+  box.append(acoes);
+}
+
+// 4. Para onde você foi?
+function relTelaDestino(box) {
+  relTopo(box);
+  box.append(relTitulo("Para onde você foi?"), el("p", "dica", "A cidade do lar novo."));
+  box.append(el("p", "mud-rot", "Cidades com valores próprios no app"));
+  const grade = el("div", "escolhas");
+  REL_CIDADES_APP.forEach(([n, u]) => grade.append(relEscolha(n + " (" + u + ")", null, rel.destino.cidade === n && rel.destino.uf === u, () => {
+    rel.destino = { cidade: n, uf: u }; relAvancar();
+  })));
+  box.append(grade);
+  const ehApp = REL_CIDADES_APP.some(([n, u]) => rel.destino.cidade === n && rel.destino.uf === u);
+  const outra = ehApp ? { cidade: "", uf: "" } : rel.destino;
+  const campos = relCampoCidade(box, outra, "Outra cidade", "mudDes");
+  const erro = relErro(); box.append(erro);
+  const acoes = el("div", "quiz-acoes");
+  acoes.append(relBotao("Continuar", "btn largo", () => {
+    if (ehApp && !relLimpo(campos.inp.value) && !campos.uf.value) { relAvancar(); return; }
+    if (relValidaCidade(outra, erro)) { rel.destino = outra; relAvancar(); }
+  }));
+  box.append(acoes);
+}
+
+// 5. Como foi a mudança? (+ Como você pagou?, se comprou)
+function relTelaForma(box) {
+  relTopo(box);
+  box.append(relTitulo("Como foi a mudança?"));
+  const grade = el("div", "escolhas");
+  REL_FORMAS.forEach(([v, t, sub]) => grade.append(relEscolha(t, sub, rel.forma === v, () => {
+    rel.forma = v;
+    if (v === "alugou") { rel.pagamento = ""; rel.faixa = ""; relAvancar(); return; }
+    relRender(); const p = $("mudPagTit"); if (p) p.scrollIntoView({ block: "start", behavior: "smooth" });
+  })));
+  box.append(grade);
+  if (relComprou()) {
+    const h = el("h3", "mud-grupo", "Como você pagou?"); h.id = "mudPagTit"; box.append(h);
+    const g2 = el("div", "escolhas");
+    REL_PAGAMENTOS.forEach(([v, t, sub]) => g2.append(relEscolha(t, sub, rel.pagamento === v, () => { rel.pagamento = v; relAvancar(); })));
+    box.append(g2);
+  }
+  const erro = relErro(); box.append(erro);
+  const acoes = el("div", "quiz-acoes");
+  acoes.append(relBotao("Continuar", "btn largo", () => {
+    if (!rel.forma || (relComprou() && !rel.pagamento)) { erro.textContent = "Escolha uma opção para continuar."; return; }
+    relAvancar();
+  }));
+  box.append(acoes);
+}
+
+// 6. Faixa de preço do imóvel (só quem comprou)
+function relTelaFaixa(box) {
+  relTopo(box);
+  box.append(relTitulo("Quanto custou o imóvel, mais ou menos?"),
+    el("p", "dica", "Escolha só a faixa. Não pedimos o preço exato. A faixa serve para comparar os custos que são uma porcentagem do preço, como o ITBI (o imposto da prefeitura sobre a compra)."));
+  const grade = el("div", "escolhas");
+  REL_FAIXAS.forEach(([v, t]) => grade.append(relEscolha(t, null, rel.faixa === v, () => { rel.faixa = v; relAvancar(); })));
+  box.append(grade);
+  const erro = relErro(); box.append(erro);
+  const acoes = el("div", "quiz-acoes");
+  acoes.append(relBotao("Continuar", "btn largo", () => { if (!rel.faixa) { erro.textContent = "Escolha uma faixa para continuar."; return; } relAvancar(); }));
+  box.append(acoes);
+}
+
+// 7. Item por item
+function relTelaItens(box) {
+  relTopo(box);
+  const alugou = rel.forma === "alugou";
+  box.append(relTitulo("Quanto você pagou em cada item?"),
+    el("p", "dica", "Os itens estão nos mesmos grupos da aba Análise. Responda o que lembrar. Se deixar um item em branco, ele conta como \"Não lembro\"."));
+  if (alugou) box.append(el("p", "dica", "Quem alugou responde três grupos: a saída do aluguel antigo, a mudança e as ligações de internet, luz e gás."));   // textos v8 (2026-12-11)
+  const checagens = [];
+  let k = 0;
+  REL_GRUPOS.forEach((gr) => {
+    const its = gr.itens.filter((it) => relPodeResponder(it[2]));
+    if (!its.length) return;
+    box.append(el("h3", "mud-grupo", gr.g));
+    if (gr.abre) box.append(el("p", "mud-abre", gr.abre));
+    if (gr.abreCompra && !alugou) box.append(el("p", "mud-abre", gr.abreCompra));
+    its.forEach(([n, tipo, , exp, extra, expAlugou]) => checagens.push(relCartaoItem(box, gr.g, n, tipo, alugou && expAlugou ? expAlugou : exp, extra, k++)));
+  });
+  const acoes = el("div", "quiz-acoes");
+  acoes.append(relBotao("Continuar", "btn largo", () => {
+    let primeiro = null;
+    checagens.forEach((f) => { const alvo = f(); if (alvo && !primeiro) primeiro = alvo; });
+    if (primeiro) { primeiro.focus(); return; }
+    relAvancar();
+  }));
+  box.append(acoes);
+}
+function relCartaoItem(box, g, n, tipo, exp, extra, k) {
+  const st = relItem(g, n);
+  const fs = el("fieldset", "mud-item");
+  fs.append(el("legend", "", n), el("p", "mud-exp", exp));
+  if (extra) fs.append(el("p", "mud-exp", extra));
+  const ops = el("div", "mud-ops");
+  const pago = el("div", "mud-pago");
+  const rotulos = [];
+  [["paguei", "Paguei"], ["nao_tive", "Não tive esse custo"], ["nao_lembro", "Não lembro"]].forEach(([v, t]) => {
+    const lab = el("label", "mud-op");
+    const r = el("input"); r.type = "radio"; r.name = "mudItem" + k; r.value = v; r.checked = st.resposta === v;
+    r.addEventListener("change", () => { st.resposta = v; sync(); if (v === "paguei") { const f = pago.querySelector("input,select"); if (f) f.focus(); } });
+    lab.append(r, document.createTextNode(t)); rotulos.push([lab, r]); ops.append(lab);
+  });
+  fs.append(ops);
+  const erro = relErro();
+  let campoValor, campoMeses = null, campoBanco = null;
+  if (tipo === "meses_e_valor") {
+    const c1 = el("div", "mud-campo"), l1 = el("label", "mud-rot", "Por quantos meses?"); l1.htmlFor = "mudMeses" + k;
+    campoMeses = relSelect("mudMeses" + k, "de 1 a 12", [...Array(12)].map((_, i) => [String(i + 1), String(i + 1)]), st.detalhe);
+    campoMeses.addEventListener("change", () => { st.detalhe = campoMeses.value; erro.textContent = ""; });
+    c1.append(l1, campoMeses); pago.append(c1);
+  }
+  const c2 = el("div", "mud-campo");
+  const l2 = el("label", "mud-rot", tipo === "meses_e_valor" ? "Valor do aluguel de um mês" : "Quanto você pagou?"); l2.htmlFor = "mudValor" + k;
+  campoValor = el("input", "mud-inp"); campoValor.type = "text"; campoValor.id = "mudValor" + k; campoValor.inputMode = "numeric"; campoValor.autocomplete = "off";
+  campoValor.placeholder = "R$";
+  relCampoDinheiro(campoValor, () => st.valor, (v) => { st.valor = v; erro.textContent = ""; });
+  c2.append(l2, campoValor);
+  if (tipo === "meses_e_valor") c2.append(el("p", "mud-apoio", "O valor de um mês só. Os meses você informa no campo acima."));
+  pago.append(c2);
+  if (tipo === "valor_e_banco") {
+    const c3 = el("div", "mud-campo"), l3 = el("label", "mud-rot", "Qual foi o banco?"); l3.htmlFor = "mudBanco" + k;
+    campoBanco = relSelect("mudBanco" + k, "Escolha o banco", REL_BANCOS, st.detalhe);
+    campoBanco.addEventListener("change", () => { st.detalhe = campoBanco.value; });
+    c3.append(l3, campoBanco); pago.append(c3);
+  }
+  pago.append(erro);
+  fs.append(pago);
+  if (n === "ITBI") {
+    const nota = el("p", "mud-apoio", "Junto com a cidade, esse valor mostra o preço aproximado do imóvel. Em algumas cidades, a prefeitura publica as compras de imóveis, e o ITBI exato pode ajudar a achar o seu nessas listas. Você pode deixar em branco. ");
+    const lk = relLinkAviso("Saiba mais no aviso de privacidade."); lk.style.minHeight = "0"; lk.style.padding = "0"; lk.style.fontSize = "1rem";
+    nota.append(lk); fs.append(nota);
+  }
+  function sync() {
+    rotulos.forEach(([lab, r]) => lab.classList.toggle("marcada", r.checked));
+    pago.hidden = st.resposta !== "paguei";
+    if (pago.hidden) erro.textContent = "";
+  }
+  sync();
+  box.append(fs);
+  return () => {   // devolve o campo com erro, ou null
+    erro.textContent = "";
+    if (st.resposta !== "paguei") return null;
+    if (campoMeses && !(Number(st.detalhe) >= 1 && Number(st.detalhe) <= 12)) { erro.textContent = "Escolha de 1 a 12 meses."; return campoMeses; }
+    if (!relValorOk(st.valor)) { erro.textContent = REL_ERRO_VALOR; return campoValor; }
+    return null;
+  };
+}
+
+// 8. Algum custo ficou de fora?
+function relTemContato(t) { return REL_RE_EMAIL.test(t) || REL_RE_CPF.test(t) || REL_RE_FONE.test(t); }
+function relTelaComentario(box) {
+  relTopo(box);
+  box.append(relTitulo("Algum custo ficou de fora?"),
+    el("p", "dica", "Conte o que você pagou e não estava na lista. Isso ajuda a achar custos que o app ainda não mostra."));
+  const campo = el("div", "mud-campo");
+  const av = el("p", "mud-rot", "Não escreva nome, telefone, endereço, número de documento nem informações de saúde."); av.id = "mudComAviso";
+  const ta = el("textarea", "mud-txt"); ta.id = "mudCom"; ta.placeholder = "Exemplo: taxa de mudança do condomínio"; ta.value = rel.comentario.texto;
+  ta.setAttribute("aria-labelledby", "t-mud"); ta.setAttribute("aria-describedby", "mudComAviso mudComCont");
+  const cont = el("p", "mud-contador"); cont.id = "mudComCont";
+  const conta = () => { cont.textContent = ta.value.length.toLocaleString("pt-BR") + " de 1.000 caracteres"; };
+  ta.addEventListener("input", () => { rel.comentario.texto = ta.value; conta(); });
+  conta();
+  campo.append(av, ta, cont); box.append(campo);
+  const c2 = el("div", "mud-campo"), l2 = el("label", "mud-rot", "Quanto custou? (opcional)"); l2.htmlFor = "mudComValor";
+  const iv = el("input", "mud-inp"); iv.type = "text"; iv.id = "mudComValor"; iv.inputMode = "numeric"; iv.autocomplete = "off"; iv.placeholder = "R$";
+  relCampoDinheiro(iv, () => rel.comentario.valor, (v) => { rel.comentario.valor = v; });
+  c2.append(l2, iv); box.append(c2);
+  const erro = relErro(); box.append(erro);
+  const acoes = el("div", "quiz-acoes");
+  acoes.append(relBotao("Continuar", "btn largo", () => {
+    const t = relLimpo(ta.value), v = rel.comentario.valor;
+    if (ta.value.length > RELATOS_MAX_COMENTARIO) { erro.textContent = "O texto passou de 1.000 caracteres. Encurte um pouco para continuar."; ta.focus(); return; }
+    if (relTemContato(t)) { erro.textContent = "Parece que o texto tem um e-mail, um telefone ou um CPF. Tire essa parte para continuar. Assim o relato segue sem nada que identifique você."; ta.focus(); return; }
+    if (v !== "" && !relValorOk(v)) { erro.textContent = REL_ERRO_VALOR; iv.focus(); return; }
+    if (v !== "" && !t) { erro.textContent = "Conte em poucas palavras o que foi esse custo."; ta.focus(); return; }
+    relAvancar();
+  }));
+  acoes.append(relBotao("Pular esta parte", "link", () => { rel.comentario = { texto: "", valor: "" }; relAvancar(); }));
+  box.append(acoes);
+}
+
+// 9. Revisar e enviar
+function relRotulo(lista, v) { const o = lista.find((x) => x[0] === v); return o ? o[1] : ""; }
+function relTelaRevisar(box) {
+  relTopo(box);
+  box.append(relTitulo("Confira antes de enviar"), el("p", "dica", "Este é o relato que vai sair do seu aparelho. Para mudar algo, toque em \"Alterar\"."));
+  const ul = el("ul", "mud-resumo");
+  const linha = (rot, conteudo, passo, rotLeitor) => {   // v4: rótulo do leitor de tela fixo, um por linha (textos v6, parte 2)
+    const li = el("li"), d = el("div");
+    d.append(el("strong", "", rot + ": "));
+    if (typeof conteudo === "string") d.append(document.createTextNode(conteudo)); else d.append(conteudo);
+    const alt = relBotao("Alterar", "link", () => relIr(passo)); alt.setAttribute("aria-label", rotLeitor);
+    li.append(d, alt); ul.append(li);
+  };
+  linha("Mudança", nomeMes(rel.ano + "-" + rel.mes), "quando", "Alterar o mês da mudança");
+  const de = el("span");
+  de.append(document.createTextNode(relLimpo(rel.origem.cidade) + " (" + rel.origem.uf + ") · "), el("strong", "", "Para: "),
+    document.createTextNode(relLimpo(rel.destino.cidade) + " (" + rel.destino.uf + ")"));
+  const liDe = el("li"), dDe = el("div"); dDe.append(el("strong", "", "De: "), de);
+  const altDe = relBotao("Alterar", "link", () => relIr("origem")); altDe.setAttribute("aria-label", "Alterar as cidades");
+  liDe.append(dDe, altDe); ul.append(liDe);
+  let como = relRotulo(REL_FORMAS, rel.forma);
+  if (relComprou()) { const pg = relRotulo(REL_PAGAMENTOS, rel.pagamento); como += ", " + pg.charAt(0).toLowerCase() + pg.slice(1) + " · " + relRotulo(REL_FAIXAS, rel.faixa); }
+  linha("Como foi", como, "forma", "Alterar como foi a mudança");
+  const lista = el("ul");
+  relItensVisiveis().forEach(({ g, n, tipo }) => {
+    const r = rel.itens[relChave(g, n)] || {};
+    let t;
+    if (r.resposta === "paguei") {
+      t = tipo === "meses_e_valor" ? n + ": " + r.detalhe + (Number(r.detalhe) === 1 ? " mês" : " meses") + " · " + relFmtR(r.valor) + " por mês" : n + ": " + relFmtR(r.valor);
+      if (tipo === "valor_e_banco") t += " · " + relRotulo(REL_BANCOS, r.detalhe || "não sei");
+    } else if (r.resposta === "nao_tive") t = n + ": não tive esse custo";
+    else t = n + ": não lembro";
+    lista.append(el("li", "", t));
+  });
+  linha("Itens", lista, "itens", "Alterar os itens");
+  const tc = relLimpo(rel.comentario.texto);
+  if (tc) linha("Comentário", tc + (rel.comentario.valor !== "" ? " · " + relFmtR(rel.comentario.valor) : ""), "comentario", "Alterar o comentário");
+  box.append(ul);
+  // Armadilha: campo que pessoas não veem e robôs preenchem (o script finge que deu certo e não grava)
+  const arm = el("div", "mud-armadilha"); arm.setAttribute("aria-hidden", "true");
+  const la = el("label", "", "Deixe este campo em branco"); la.htmlFor = "mudSite";
+  const ia = el("input"); ia.type = "text"; ia.id = "mudSite"; ia.name = "site"; ia.tabIndex = -1; ia.autocomplete = "off"; ia.value = rel.armadilha;
+  arm.append(la, ia); box.append(arm);
+  const acoes = el("div", "quiz-acoes");
+  const env = relBotao("Enviar meu relato", "btn largo", () => { rel.armadilha = ia.value; enviarRelato(); });
+  env.id = "mudEnviar";
+  const falta = RELATOS_MIN_SEGUNDOS - relSegundos();
+  if (falta > 0) { env.disabled = true; relTimer = setTimeout(() => { env.disabled = false; relTimer = null; }, falta * 1000 + 200); }
+  acoes.append(env, relBotao("Voltar", "btn sec largo", relVoltar));
+  box.append(acoes);
+}
+
+// 9a a 9f. Enviando, enviado e erros
+function relBlocoCodigo(box) {
+  const c = el("div", "mud-cod");
+  const p = el("p", "", "Seu código do relato:");
+  p.append(el("span", "mud-codigo", rel.codigo)); c.append(p, el("p", "", REL_TXT_CODIGO));
+  box.append(c);
+  return c;
+}
+function relBotaoCopiar() {
+  const b = relBotao("Copiar código", "btn sec largo", () => {
+    const ok = () => { b.textContent = "Código copiado"; };
+    try { navigator.clipboard.writeText(rel.codigo).then(ok, () => {}); } catch (e) { /* sem área de transferência: o código fica na tela */ }
+  });
+  return b;
+}
+function relTelaEnvio(box) {
+  const cab = el("div", "recibo-topo"); cab.append(el("b", "", "ATÉ AS CHAVES"), el("span", "", "SUA MUDANÇA")); box.append(cab);   // 2026-12-11
+  if (rel.envio === "enviando") {
+    box.append(relTitulo("Enviando seu relato…"));
+    relBlocoCodigo(box);
+    const acoes = el("div", "quiz-acoes"); acoes.append(relBotaoCopiar()); box.append(acoes);
+    return;
+  }
+  if (rel.envio === "ok") {
+    box.append(relTitulo("Obrigado. Seu relato chegou."), el("p", "lead", "Ele vai ajudar a comparar as estimativas do app com o que as pessoas pagaram de verdade."));
+    relBlocoCodigo(box);
+    const acoes = el("div", "quiz-acoes");
+    acoes.append(relBotao("Voltar ao início", "btn largo", () => { rel = novoRelato(); relIr("inicio"); }));
+    box.append(acoes);
+    return;
+  }
+  const sair = () => { rel = novoRelato(); relIr("inicio"); };
+  const voltarAoRelato = () => { rel.envio = ""; relIr("revisar"); };
+  if (rel.envio === "formato") {   // 9g: nada foi gravado; sem o bloco do código
+    const m = relTitulo(REL_TXT_9G, "p"); m.className = "lead mud-msg"; m.setAttribute("role", "alert"); box.append(m);
+    const acoes = el("div", "quiz-acoes");
+    acoes.append(relBotao("Voltar ao relato", "btn largo", voltarAoRelato), relBotao("Sair sem enviar", "btn sec largo", sair), el("p", "mud-nota", REL_TXT_NAO_FICA_9G));
+    box.append(acoes);
+    return;
+  }
+  const msg = relTitulo(REL_ERROS[rel.envio] || REL_ERROS.outro, "p"); msg.className = "lead mud-msg"; msg.setAttribute("role", "alert");
+  box.append(msg);
+  relBlocoCodigo(box);
+  const podeVoltar = rel.envio === "limite" && !rel.travado;   // 9e: nada foi gravado, dá para voltar ao relato
+  if (!podeVoltar) box.append(el("p", "", REL_TXT_PODE_TER_CHEGADO));   // 9c, 9d, 9f, e 9e travado
+  const acoes = el("div", "quiz-acoes");
+  acoes.append(relBotao("Tentar de novo", "btn largo", enviarRelato));
+  acoes.append(podeVoltar ? relBotao("Voltar ao relato", "btn sec largo", voltarAoRelato) : relBotao("Voltar ao início", "btn sec largo", sair));
+  acoes.append(el("p", "mud-nota", REL_TXT_NAO_FICA));
+  box.append(acoes);
+}
+
+// Aviso de privacidade v2 (textos/2026-12-11_relatos-v7.md, bloco C). Lista de [título, parágrafos]; uma lista vira <ul>.
+function relAvisoSecoes() {
+  const E = RELATOS_EMAIL;
+  const ul = (itens) => { const u = el("ul"); itens.forEach((t) => u.append(el("li", "", t))); return u; };
+  return [
+    ["Em poucas palavras", ["O relato não pede nome nem contato. Ele só sai do seu aparelho se você marcar que concorda e tocar em \"Enviar meu relato\". Antes do envio, ele também não fica guardado no aparelho: nada vai para o armazenamento do navegador (a área onde os sites guardam dados no seu aparelho). Se você fechar o app sem enviar, o relato some. O resto do app continua igual: o cálculo acontece no seu aparelho e não é enviado. A aba é para quem tem 18 anos ou mais."]],
+    ["Quem cuida dos relatos", ["O Até as Chaves é mantido por " + RELATOS_CONTROLADORA + ". É quem decide como os relatos são usados (na LGPD, a controladora). Para qualquer pedido sobre o seu relato, escreva para " + E + "."]],
+    ["O que é guardado", [ul(["o código do relato;", "o dia em que o relato chegou;", "a versão do app;", "o mês e o ano da mudança;",
+      "as cidades e os estados de onde você saiu e para onde foi;", "como foi a mudança e como você pagou;", "a faixa de preço do imóvel;",
+      "o que você respondeu em cada item: \"paguei\" (com o valor), \"não tive\" ou \"não lembro\";", "no aluguel dobrado, também por quantos meses;",
+      "o banco, se você disse qual foi;", "o comentário e o valor dele, se você escreveu um;", "a versão deste aviso que você aceitou."])]],
+    ["O que não é pedido nem guardado", [
+      "Não pedimos nome, e-mail, telefone, CPF, endereço, bairro, o dia exato da mudança nem a sua renda.",
+      "Não guardamos o IP (o endereço de internet do seu aparelho), o modelo do aparelho nem o navegador. Na planilha, fica só o dia do envio, sem o horário. O app não usa cookies (pequenos arquivos que os sites guardam para reconhecer você) nem qualquer forma de rastreamento.",
+      "Alguns serviços recebem dados da conexão, como o IP, pelas regras deles, como em qualquer site: o GitHub, que hospeda o app; o Google, que roda o envio e entrega as fontes de letra; e o Banco Central, onde o app busca a lista pública de taxas. O Google pode registrar a hora de cada envio, sem o conteúdo do relato. Nós não usamos esses dados para saber quem você é.",
+      "Se o comentário tiver um e-mail, um telefone ou um CPF, o app pede para tirar, e o que tiver forma de e-mail, telefone ou CPF é trocado por [CONTATO] antes de gravar. Mesmo assim, não escreva esses dados."]],
+    ["Por que o relato é tratado como dado pessoal", [
+      "Mesmo sem nome, o mês, as cidades e os valores juntos podem apontar uma pessoa, principalmente numa cidade pequena. Por isso, o relato é tratado como dado pessoal, como pede a LGPD (Lei Geral de Proteção de Dados), e só é enviado com o seu consentimento, isto é, quando você marca que concorda (LGPD, art. 7º, I).",
+      "Um ponto sobre o ITBI (o imposto da prefeitura sobre a compra): em cada cidade, ele é uma porcentagem fixa do preço. Por isso, o valor exato do ITBI, junto com a cidade para onde você foi, mostra o preço aproximado do imóvel. Em algumas cidades, a prefeitura publica as compras de imóveis, e o ITBI exato pode ajudar a achar o seu nessas listas. Se preferir, deixe em branco.",
+      "Nós não tentamos descobrir quem enviou um relato."]],
+    ["Para que serve", ["Para comparar o que as pessoas pagaram com as estimativas do app e para achar custos que ainda faltam. No começo, um relato serve só como alerta para o time olhar. Com o tempo, quando houver 10 relatos ou mais do mesmo item na mesma cidade, eles podem virar a base de uma estimativa nova. Toda estimativa nova é conferida pelo time antes de entrar no app."]],
+    ["Onde fica e quem vê", ["Numa planilha do Google, na conta de quem mantém o Até as Chaves. Os servidores do Google podem ficar fora do Brasil, como nos Estados Unidos. Só quem mantém o Até as Chaves abre a planilha. Uma assistente de IA, o Claude, da empresa Anthropic (Estados Unidos), lê os relatos e os comentários pela mesma conta, para fazer o resumo mensal e atender pedidos de exclusão." + (RELATOS_SEM_TREINO ? " Os relatos não são usados para treinar a IA." : "") + " Nenhum relato é vendido nem passado a outras empresas."]],
+    ["O que fica público", ["Só números juntados de vários relatos, e só quando há pelo menos 5 relatos do mesmo item na mesma cidade. Nenhum relato aparece sozinho. Os comentários nunca são publicados."]],
+    ["Por quanto tempo", [
+      "O relato fica 24 meses a partir do envio. Depois disso, ele é apagado na limpeza mensal seguinte.",
+      "O e-mail de quem pede para ver ou apagar um relato fica na caixa do Até as Chaves e é apagado 30 dias depois do atendimento. O registro de exclusões (sem nenhum dado do relato) fica pelo mesmo prazo de 24 meses."]],
+    ["Seus direitos", [
+      "Você pode pedir para saber se temos o seu relato e para ver, corrigir ou apagar. Também pode retirar o seu acordo a qualquer momento: basta pedir para apagar. Escreva para " + E + " e informe o código do relato. Respondemos em até 15 dias.",
+      "Sem o código, não temos como achar o seu relato, porque ele não tem nome nem contato. Para corrigir, o mais simples é apagar e enviar um relato novo.",
+      "Depois de apagar, o relato sai da planilha. Fica só um registro com o código, a data do pedido, a data em que foi feito, quem do time atendeu e quantas linhas foram apagadas, sem nenhum dado do relato. O histórico de versões do Google (as cópias automáticas que a planilha guarda) pode manter o relato apagado até a limpeza de janeiro, quando a planilha é refeita do zero. Esse histórico fica só na conta de quem mantém o app.",
+      "Se achar que o seu pedido não foi atendido, você também pode reclamar à ANPD (Autoridade Nacional de Proteção de Dados)."]]
+  ];
+}
+// C. Aviso de privacidade (painel dentro da aba). As marcas [CONFERIR: leitura de privacidade] do texto-fonte não vão para a tela.
+function relTelaAviso(box) {
+  const fechar = () => { rel.aviso = false; relRender(); window.scrollTo(0, 0); relFoco(); };
+  relTopo(box, fechar);
+  const a = el("div", "mud-aviso");
+  a.append(relTitulo("Aviso de privacidade · Sua mudança"));
+  const sec = (t, ...ps) => { a.append(el("h3", "", t)); ps.forEach((p) => a.append(typeof p === "string" ? el("p", "", p) : p)); };
+  // Textos v7 (2026-12-11), bloco C · aviso-v2. A mesma redação está em privacidade.html.
+  relAvisoSecoes().forEach(([t, ps]) => sec(t, ...ps));
+  box.append(a);
+  const acoes = el("div", "quiz-acoes"); acoes.append(relBotao("Voltar", "btn sec largo", fechar)); box.append(acoes);
+}
+
+$("sobreAviso").addEventListener("click", () => { rel.aviso = true; relRender(); irPara("mudanca"); });
+relRender();
+
 </script>
 </body>
 </html>
