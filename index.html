@@ -712,6 +712,8 @@
   .mud-txt { min-height: 140px; resize: vertical; }
   .mud-sel:focus, .mud-inp:focus, .mud-txt:focus { border-color: var(--texto); outline: none; box-shadow: 0 0 0 3px rgba(31,42,46,.12); }
   .mud-linha { display: grid; grid-template-columns: 1fr 7.25em; gap: 10px; }   /* v4: "Estado" inteiro no seletor a 375 px */
+  .mud-linha.uf-primeiro { grid-template-columns: 7.25em minmax(0, 1fr); }   /* 2026-12-16: estado primeiro, depois a cidade */
+  .mud-sel:disabled { opacity: .55; cursor: not-allowed; }
   .mud-dupla { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
   .mud-contador { font-size: 1rem; opacity: .8; text-align: right; margin: 4px 0 0; }
   .mud-grupo { font-size: 1.2rem; margin: 26px 0 8px; }
@@ -3377,7 +3379,7 @@ async function enviarRelato() {
 }
 
 /* ---------- Telas ---------- */
-function relIr(passo) { rel.passo = passo; rel.aviso = false; relRender(); window.scrollTo(0, 0); relFoco(); }
+function relIr(passo) { rel.passo = passo; rel.aviso = false; if (passo !== "inicio") relCarregarMunicipios(); relRender(); window.scrollTo(0, 0); relFoco(); }
 function relFoco() { const h = $("t-mud"); if (h) h.focus({ preventScroll: true }); }
 function relVoltar() {
   const l = relPassos(), i = l.indexOf(rel.passo);
@@ -3488,8 +3490,45 @@ function relTelaQuando(box) {
   box.append(acoes);
 }
 
-// Campo de cidade + estado (3 e 4). Sem a lista do IBGE no app (ver registro): confere a forma do nome, como o script.
+// Campo de estado + cidade (3 e 4). 2026-12-16 (Bárbara): primeiro o estado, depois a lista de cidades dele.
+// A lista é a do IBGE (5.571 municípios), em municipios.json, carregada quando a aba abre.
+// Sem a lista (sem internet ou erro), volta ao campo de texto de antes, que confere a forma do nome, como o script.
+let REL_MUNICIPIOS = null, relMunPromessa = null;
+function relCarregarMunicipios() {
+  if (REL_MUNICIPIOS) return Promise.resolve(REL_MUNICIPIOS);
+  if (!relMunPromessa) relMunPromessa = fetch("municipios.json", { credentials: "omit", referrerPolicy: "no-referrer" })
+    .then((r) => r.ok ? r.json() : Promise.reject(new Error("municipios")))
+    .then((j) => { REL_MUNICIPIOS = j; return j; })
+    .catch(() => { relMunPromessa = null; return null; });
+  return relMunPromessa;
+}
 function relCampoCidade(box, alvo, rotulo, idBase) {
+  if (!REL_MUNICIPIOS) {   // a lista ainda não chegou: tenta de novo e, se chegar, refaz a tela
+    relCarregarMunicipios().then((j) => { const i = $(idBase + "Cid"); if (j && i && i.tagName === "INPUT" && !relLimpo(i.value)) relRender(); });   // só refaz a tela se nada foi digitado (Revisora P2)
+    return relCampoCidadeTexto(box, alvo, rotulo, idBase);
+  }
+  const campo = el("div", "mud-campo");
+  const lab = el("label", "mud-rot", rotulo); lab.htmlFor = idBase + "Uf";
+  const linha = el("div", "mud-linha uf-primeiro");
+  const uf = relSelect(idBase + "Uf", "Estado", REL_UFS.map((u) => [u, u]), alvo.uf); uf.setAttribute("aria-label", rotulo + ": estado");   // Revisora P3
+  const cid = el("select", "mud-sel"); cid.id = idBase + "Cid"; cid.setAttribute("aria-label", rotulo + ": cidade");
+  function preencher() {
+    cid.textContent = "";
+    const lista = REL_MUNICIPIOS[alvo.uf] || [];
+    if (lista.length === 1) alvo.cidade = lista[0];   // DF: só Brasília
+    if (lista.indexOf(alvo.cidade) < 0) alvo.cidade = "";
+    const o0 = el("option", "", alvo.uf ? "Cidade" : "Escolha o estado"); o0.value = ""; cid.append(o0);
+    lista.forEach((n) => { const o = el("option", "", n); o.value = n; if (n === alvo.cidade) o.selected = true; cid.append(o); });
+    cid.disabled = !alvo.uf;
+  }
+  preencher();
+  uf.addEventListener("change", () => { alvo.uf = uf.value; preencher(); });   // sem mover o foco: no teclado, a seta já dispara o change (Revisora P1)
+  cid.addEventListener("change", () => { alvo.cidade = cid.value; });
+  linha.append(uf, cid); campo.append(lab, linha, el("p", "mud-apoio", "Escolha primeiro o estado. Depois, a cidade na lista.")); box.append(campo);
+  return { inp: cid, uf };
+}
+// Campo de texto de antes (sem a lista do IBGE).
+function relCampoCidadeTexto(box, alvo, rotulo, idBase) {
   const campo = el("div", "mud-campo");
   const lab = el("label", "mud-rot", rotulo); lab.htmlFor = idBase + "Cid";
   const linha = el("div", "mud-linha");
@@ -3508,6 +3547,12 @@ function relCampoCidade(box, alvo, rotulo, idBase) {
 }
 function relValidaCidade(alvo, erro) {
   const c = relLimpo(alvo.cidade);
+  if (REL_MUNICIPIOS) {   // com a lista: estado e cidade escolhidos nela
+    if (!alvo.uf || REL_UFS.indexOf(alvo.uf) < 0) { erro.textContent = "Escolha o estado e a cidade para continuar."; return false; }
+    if (!c || (REL_MUNICIPIOS[alvo.uf] || []).indexOf(c) < 0) { erro.textContent = "Escolha a cidade para continuar."; return false; }
+    alvo.cidade = c;
+    return true;
+  }
   if (!c && !alvo.uf) { erro.textContent = "Escreva o nome da cidade e escolha o estado para continuar."; return false; }
   if (!c) { erro.textContent = "Escreva o nome da cidade para continuar."; return false; }
   if (!alvo.uf || REL_UFS.indexOf(alvo.uf) < 0) { erro.textContent = "Escolha o estado para continuar."; return false; }
@@ -3520,7 +3565,7 @@ function relValidaCidade(alvo, erro) {
 function relTelaOrigem(box) {
   relTopo(box);
   box.append(relTitulo("De onde você saiu?"), el("p", "dica", "A cidade onde você morava antes da mudança."));
-  relCampoCidade(box, rel.origem, "Cidade e estado", "mudOri");
+  relCampoCidade(box, rel.origem, "Estado e cidade", "mudOri");
   const erro = relErro(); box.append(erro);
   const acoes = el("div", "quiz-acoes");
   acoes.append(relBotao("Continuar", "btn largo", () => { if (relValidaCidade(rel.origem, erro)) relAvancar(); }));
