@@ -123,6 +123,12 @@
   .contexto { font-size: 1rem; margin-bottom: 18px; }
   .vivo { border: 1.5px solid var(--destaque); border-left-width: 8px; border-radius: 10px; padding: 18px 18px 16px; margin: 6px 0 18px; }
   .vivo .rot { font-weight: 600; }
+  /* Caminho inverso (2026-12-16): cartão da entrada máxima, no mesmo traço do recibo */
+  .inverso { border: 1.5px dashed var(--destaque); border-radius: 10px; padding: 14px 16px 10px; margin: 0 0 12px; }
+  .inverso .rot { display: block; font-weight: 600; }
+  .inverso .num { display: block; font: 700 clamp(2rem, 9vw, 2.6rem)/1.1 "Bricolage Grotesque", sans-serif; color: var(--destaque); margin: 2px 0 6px; }
+  .inverso .det { font-size: 1rem; margin: 0 0 8px; }
+  .inverso .link-info { background: none; border: 0; padding: 6px 0; min-height: 44px; font: 600 1rem "Source Sans 3", sans-serif; color: var(--destaque); text-decoration: underline; cursor: pointer; }
   .vivo .num { display: block; font: 700 clamp(2.2rem, 10vw, 3.2rem)/1.1 "Bricolage Grotesque", sans-serif; color: var(--destaque); margin: 4px 0 8px; }
   .resumo { list-style: none; padding: 0; margin: 0 0 26px; }
   .resumo li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--linha); }
@@ -940,6 +946,12 @@
         <summary>O que é "dinheiro vivo"?</summary>
         <p>É o dinheiro que sai do seu bolso antes de entrar no imóvel. Fica de fora o que o banco financia e o que vem do FGTS. No consórcio, fica de fora o que a carta de crédito paga.</p><!-- última frase: Clár.IA, textos/2026-11-29_consorcio-v3.md, 2b -->
       </details>
+      <details id="entrada-maxima"><!-- caminho inverso (2026-12-16): textos/2026-12-16_caminho-inverso-v3.md, texto 14 (rascunho da Clár.IA) -->
+        <summary>Como o app calcula a entrada máxima?</summary>
+        <p>Na pergunta da entrada, toque em "Calcular a entrada pelo que eu tenho" e diga quanto você tem para a compra, sem o FGTS. O app testa entradas diferentes até achar a maior em que a entrada e todos os custos até as chaves cabem nesse valor. Quando um custo é uma faixa, a conta usa o valor mais alto, para não faltar dinheiro.</p>
+        <p>O app também mostra o imóvel mais caro que cabe no mesmo dinheiro, com a menor entrada possível. Se você ainda não escolheu o imóvel, toque em "Ainda não escolhi o imóvel" na primeira pergunta.</p>
+        <p>O banco ainda vai olhar a sua renda. Ele pode financiar menos, e aí a entrada precisa ser maior.</p>
+      </details>
       <details>
         <summary>Isso é uma cotação oficial?</summary>
         <p>Não. É uma estimativa para você se planejar. Os valores reais mudam por banco, cartório e prefeitura. Também não é aconselhamento financeiro ou jurídico. Confirme os números antes de assinar.</p>
@@ -1656,7 +1668,13 @@ const formaDe = (a) => leilaoCaixa(a) ? (a.forma || "leilao") : null;
 const leilaoPublico = (a) => formaDe(a) === "leilao";
 const vendaOnline = (a) => formaDe(a) === "online" || formaDe(a) === "direta";   // GRU-LEI-003: sem comissão de leiloeiro
 // No leilão, o lance substitui o valor do imóvel na conta (opção A, provisória). No caminho direto, é o valor de sempre.
-const precoDe = (a) => (leilaoCaixa(a) && a.lance ? a.lance : a.valor) || 0;
+const precoDe = (a) => { const v = leilaoCaixa(a) && typeof a.lance === "number" && a.lance ? a.lance : a.valor; return typeof v === "number" ? v : 0; };
+/* Caminho inverso (2026-12-16, sugestão de uma usuária; plano aprovado pela Bárbara: artifact "Plano do caminho inverso").
+   A pessoa diz quanto tem para a compra, sem o FGTS, e o app acha a maior entrada que cabe (ou o imóvel mais caro que cabe,
+   se ela ainda não escolheu o imóvel). Margem: o pior caso de cada faixa (vivoMax). Só com financiamento, fora do consórcio.
+   Textos: textos/2026-12-16_caminho-inverso-v1.md (rascunho da Clár.IA). */
+const semPreco = (a) => a.valor === "naoescolhi" && !(leilaoCaixa(a) && typeof a.lance === "number" && a.lance);
+const inversoDe = (a) => a.fin === "sim" && !consorcioDe(a) && (a.modoEntrada === "total" || semPreco(a));
 // Consórcio (2026-11-29): só no caminho direto. No leilão da Caixa a opção não aparece, e a conta ignora um "consorcio" antigo.
 const consorcioDe = (a) => a.fin === "consorcio" && !leilaoCaixa(a);
 // Pergunta "guardado": sugestão = entrada informada menos o FGTS (só com financiamento, quando a entrada foi perguntada).
@@ -1780,8 +1798,70 @@ function itensMcmv(m) {
   return itens;
 }
 
-/* Recebe as respostas do quiz */
+/* Caminho inverso (2026-12-16). Reusa calcularBase: o dinheiro vivo no pior caso (vivoMax) sobe sempre que a entrada ou o preço sobem
+   (os degraus do teto do MCMV, da isenção e do limite do ITBI de SP só sobem), por isso a busca binária acha a resposta exata. */
+const vivoPior = (x) => { const r = calcularBase(x); return r.erro ? Infinity : r.vivoMax; };
+function comEntrada(a, P, E) {
+  const x = Object.assign({}, a, { entrada: E });
+  if (semPreco(a)) x.valor = P;
+  return x;
+}
+// Piso da entrada: a mínima do banco (20%, ou 10% no MCMV) e, na planta, as parcelas da obra do contrato (P1 da Revisora: nunca cortá-las)
+function pisoEntrada(x, P) {
+  const obra = plantaCidade(x) && typeof x.parcobra === "number" ? x.parcobra : 0;
+  return Math.min(P, Math.max(P * entradaMinPct(x), obra));
+}
+function entradaMaxima(a, P, T) {
+  const piso = pisoEntrada(Object.assign({}, a, { valor: semPreco(a) ? P : a.valor }), P);
+  if (vivoPior(comEntrada(a, P, piso)) > T) return { falta: vivoPior(comEntrada(a, P, piso)) - T, E: piso };
+  if (vivoPior(comEntrada(a, P, P)) <= T) return { cabeTudo: true, E: P };
+  let lo = piso, hi = P;
+  for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (vivoPior(comEntrada(a, P, m)) <= T) lo = m; else hi = m; }
+  return { E: Math.max(Math.floor(lo / 100) * 100, Math.ceil(piso)) };
+}
+function precoMaximo(a, T) {   // com a entrada mínima; arredonda para baixo em R$ 1.000
+  const fgts = a.fgts === "sim" ? (a.fgtsval || 0) : 0;
+  const cabe = (P) => { const x = Object.assign({}, a, { valor: P, lance: undefined }); x.entrada = pisoEntrada(x, P); return vivoPior(comEntrada(x, P, x.entrada)) <= T; };
+  const obra = plantaCidade(Object.assign({}, a, { valor: 1 })) && typeof a.parcobra === "number" ? a.parcobra : 0;
+  let lo = Math.max(1000, obra), hi = Math.max(lo, (T + fgts) / TAXAS.mcmv.entradaMin) + 1000;   // abaixo das parcelas da obra, nenhum preço serve
+  if (!cabe(lo)) return 0;
+  for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (cabe(m)) lo = m; else hi = m; }
+  return Math.floor(lo / 1000) * 1000;
+}
 function calcular(a) {
+  if (!inversoDe(a)) return calcularBase(a);
+  a = Object.assign({}, a, { guardado: undefined });   // a poupança não aparece no caminho inverso, mesmo com uma resposta antiga
+  const T = typeof a.total === "number" ? a.total : 0;
+  if (!T) return { erro: "Digite um valor para continuar.", passo: "total" };
+  const base = leilaoCaixa(a) ? a : Object.assign({}, a, { lance: undefined });
+  const pMax = precoMaximo(Object.assign({}, base, { valor: "naoescolhi" }), T);
+  let P = precoDe(a), x, inv;
+  if (semPreco(a)) {
+    if (!pMax) return { erro: TI.nenhum, passo: "total" };
+    P = pMax;
+    const em = entradaMaxima(a, P, T);
+    x = comEntrada(a, P, em.E);
+    inv = { modo: "preco", total: T, E: em.E, P };
+  } else {
+    if (!P) return calcularBase(a);
+    const em = entradaMaxima(a, P, T);
+    if (em.cabeTudo) {   // cabe à vista: a conta passa a ser a da compra à vista
+      x = Object.assign({}, a, { fin: "nao" });
+      const rv = calcularBase(x);
+      if (!rv.erro && rv.vivoMax <= T) { rv.inverso = { modo: "avista", total: T, sobra: T - rv.vivoMax, precoMax: pMax }; return rv; }
+      x = comEntrada(a, P, P);
+    } else x = comEntrada(a, P, em.E);
+    inv = { modo: em.falta ? "falta" : "entrada", total: T, E: em.E, falta: em.falta || 0, precoMax: pMax };
+  }
+  const r = calcularBase(x);
+  if (r.erro) return r;
+  r.avisoFgts = "";   // o aviso "a entrada que você informou" não vale aqui; a folha explica o FGTS (P3 da Revisora)
+  r.inverso = inv;
+  return r;
+}
+
+/* Recebe as respostas do quiz */
+function calcularBase(a) {
   const leilao = leilaoCaixa(a);
   const preco = precoDe(a);   // no leilão, o lance
   const cidade = a.cidade;
@@ -2302,6 +2382,24 @@ function mostrarResultado(r) {
     box.append(av);
   }
 
+  // Caminho inverso (2026-12-16): a entrada máxima (ou o imóvel mais caro) em destaque, antes do dinheiro vivo
+  if (r.inverso) {
+    const v = r.inverso, card = el("div", "inverso");
+    const linha = (rot, num, det) => { card.append(el("span", "rot", rot)); if (num) card.append(el("span", "num", num)); if (det) card.append(el("p", "det", det)); };
+    if (v.modo === "entrada") linha(TI.entradaRot, R(r.entrada), TI.entradaDet(R(v.total)));
+    else if (v.modo === "falta") linha(TI.faltaRot, R(Math.ceil(v.falta / 100) * 100), TI.faltaDet(R(r.entrada)));
+    else if (v.modo === "avista") linha(TI.avistaRot, "", TI.avistaDet(R(Math.floor(v.sobra / 100) * 100), r.fgts > 0));
+    else linha(TI.precoRot, R(v.P), TI.precoDet(R(r.entrada), R(r.financiado)));
+    if (r.fgts && v.modo !== "avista") card.append(el("p", "det", TI.entradaFgts(R(r.fgts))));
+    if (v.modo !== "preco" && v.precoMax) card.append(el("p", "det", TI.precoLinha(R(v.precoMax))));
+    card.append(el("p", "det banco", v.modo === "avista" ? TI.bancoAvista : TI.banco));   // P2 da Revisora: também no à vista, porque a linha do imóvel mais caro supõe o banco (O10: frase própria)
+    const bi = el("button", "link-info", TI.infoTit); bi.type = "button";
+    bi.setAttribute("aria-haspopup", "dialog"); bi.setAttribute("aria-controls", "folha"); bi.setAttribute("aria-expanded", "false");
+    bi.addEventListener("click", () => abrirFolha(bi, TI.infoTit, "", [], TI.info));
+    card.append(bi);
+    box.append(card);
+  }
+
   // Partes do dinheiro vivo (a mesma conta da barra de composição da Análise)
   const fatias = [{ nome: r.fgts ? "Entrada em dinheiro" : (r.financia ? "Entrada" : r.consorcio ? "Diferença entre a carta e o preço" : "Valor do imóvel"), v: r.entrada - r.fgts }];
   r.grupos.forEach((g) => { if (!g.vendedor && g.caixa > 0) fatias.push({ nome: g.titulo, v: g.caixa }); });
@@ -2672,9 +2770,41 @@ let ultimo = null;                                         // último resultado 
 const DICA_LEILAO_FIN = "Só vale se o anúncio aceitar, e o crédito precisa estar aprovado antes do lance.";   // texto 5b
 // Só na pergunta "Como você vai pagar?" do leilão (tem À vista na mesma tela): Clár.IA, textos/2026-11-29_consorcio-v4.md
 const DICA_LEILAO_PAGAR = "O financiamento só vale se o anúncio aceitar, e o crédito precisa estar aprovado antes do lance.";
+/* Caminho inverso (2026-12-16): textos/2026-12-16_caminho-inverso-v3.md (rascunho da Clár.IA, para a Revisora e o sim da Bárbara) */
+const TI = {
+  valorOutro: "Ainda não escolhi o imóvel",   // 1
+  anotadoSemPreco: "Ainda não escolhi",   // 1b
+  finSemPreco: "Sem o preço do imóvel, a conta funciona com financiamento. O app procura o imóvel mais caro que cabe no que você tem.",   // 2
+  modoSei: "Eu já sei a entrada",   // 4 (v2: botões dentro das perguntas da entrada e do total)
+  modoTotal: "Calcular a entrada pelo que eu tenho",   // 4 (v2)
+  totalTitulo: "Quanto você tem para a compra, sem o FGTS?",   // 5
+  totalDica: "Conte tudo o que você vai ter até as chaves para a entrada, os impostos, o cartório e a mudança. O FGTS fica de fora: se você usar, ele entra depois, somado à entrada.",   // 5
+  entradaRot: "Sua entrada pode ser de até",   // 6
+  entradaDet: (t) => "Com " + t + ", já contando os custos até as chaves pelo valor mais alto de cada faixa.",   // 6
+  precoLinha: (p) => "Com o mesmo dinheiro, o imóvel mais caro que cabe é de cerca de " + p + ".",   // 7
+  faltaRot: "Para este imóvel, faltam cerca de",   // 8
+  faltaDet: (e) => "Mesmo com a menor entrada possível, de " + e + ", o que você tem não cobre os custos até as chaves. A conta abaixo usa essa entrada.",   // 8 (v2)
+  avistaRot: "Dá para pagar este imóvel à vista",   // 9
+  avistaDet: (s, f) => "O que você tem" + (f ? ", com o seu FGTS," : "") + " cobre o preço e os custos até as chaves. Sobram cerca de " + s + ". A conta abaixo é a da compra à vista.",   // 9 (v3, N1 da Revisora)
+  precoRot: "O imóvel mais caro que cabe",   // 10
+  precoDet: (e, f) => "Com entrada de " + e + " e o banco financiando " + f + ". A conta já inclui os custos até as chaves, pelo valor mais alto de cada faixa.",   // 10 (v2)
+  entradaFgts: (f) => "Nessa entrada estão os " + f + " do seu FGTS.",   // 17 (O1 da Revisora)
+  dicaFgts: "O FGTS entra na entrada, somado ao que você tem.",   // 18 (v3: sem a frase sem fonte, O14 da Revisora)
+  bancoAvista: "O imóvel mais caro supõe um financiamento. O banco vai olhar a sua renda e pode financiar menos.",   // 11b (v3, O10 da Revisora)
+  banco: "O banco ainda vai olhar a sua renda. Ele pode financiar menos, e aí a entrada precisa ser maior.",   // 11
+  nenhum: "Com esse valor, a conta ainda não fecha: os custos até as chaves passam do que você tem. Tente um valor maior.",   // 13
+  infoTit: "Como o app chega a esse valor?",   // 15
+  info: [   // 15
+    "O app testa entradas diferentes até achar a maior em que tudo cabe no que você tem: a entrada, os impostos, o cartório, a mudança e os primeiros dias no lar novo.",
+    "Quando um custo é uma faixa, a conta usa o valor mais alto. Assim, se os custos vierem altos, o dinheiro ainda dá.",
+    "O FGTS não entra no que você tem. Ele vai direto para a entrada, que fica maior.",
+    "Se você desligar ou parcelar um item na Análise, a conta é refeita e a entrada pode subir.",
+    "É uma estimativa, não uma cotação oficial nem a aprovação do crédito."]
+};
 const PASSOS = [
   { id: "valor", tipo: "dinheiro", titulo: "Quanto custa o imóvel?",
-    dica: "Use o valor combinado com o vendedor.", placeholder: "R$ 500.000" },
+    dica: "Use o valor combinado com o vendedor.", placeholder: "R$ 500.000",
+    outro: ["naoescolhi", TI.valorOutro] },   // caminho inverso (2026-12-16): sem preço, o app acha o imóvel mais caro que cabe
   { id: "cidade", tipo: "escolha", titulo: "Em que cidade ele fica?",
     dica: "Para as cidades fora da lista, usamos uma taxa média e avisamos que é estimativa.",
     opcoes: [["sp", "São Paulo"], ["gru", "Guarulhos"], ["rj", "Rio de Janeiro"], ["bh", "Belo Horizonte"], ["outra", "Outra cidade"]] },
@@ -2697,7 +2827,8 @@ const PASSOS = [
              ["online", "Venda Online", "Pelo site da Caixa, numa disputa com cronômetro"],
              ["direta", "Compra Direta", "Pelo site da Caixa, sem cronômetro: vale a primeira proposta no valor mínimo ou acima"]] },
   { id: "lance", tipo: "dinheiro", quando: leilaoCaixa, titulo: "Qual é o valor do lance?",   // texto 3 (opção A: pré-preenchido)
-    dica: "No leilão, a conta usa o lance no lugar do valor do imóvel. Já preenchemos com o valor que você informou no começo. Se o seu lance for outro, troque aqui.",
+    dica: (a) => typeof a.valor === "number" ? "No leilão, a conta usa o lance no lugar do valor do imóvel. Já preenchemos com o valor que você informou no começo. Se o seu lance for outro, troque aqui."
+      : "No leilão, a conta usa o lance no lugar do valor do imóvel.",   // caminho inverso: sem preço no começo, o campo vem vazio (frase cortada do texto 3, para a Clár.IA confirmar)
     placeholder: "R$ 500.000", preenche: (a) => a.valor },
   { id: "ocupado", tipo: "escolha", quando: leilaoCaixa, titulo: "O imóvel está ocupado?",   // texto 4
     dica: "Se você não souber, a conta trata como ocupado. Assim os custos da espera já aparecem.",
@@ -2717,8 +2848,9 @@ const PASSOS = [
   // Os valores "sim" (financiamento) e "nao" (à vista) continuam os de antes. No leilão da Caixa, sem a opção Consórcio
   // e com a dica 5b do leilão no lugar da dica 1a.
   { id: "fin", tipo: "escolha", titulo: "Como você vai pagar?",
-    dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_PAGAR : "As próximas perguntas mudam conforme a sua resposta.",
-    opcoes: (a) => [["nao", "À vista", "Você paga o valor inteiro"], ["sim", "Financiamento", "O banco paga o restante do valor"]]
+    dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_PAGAR : semPreco(a) ? TI.finSemPreco : "As próximas perguntas mudam conforme a sua resposta.",
+    opcoes: (a) => semPreco(a) ? [["sim", "Financiamento", "O banco paga o restante do valor"]]   // caminho inverso: sem preço, só financiamento
+      : [["nao", "À vista", "Você paga o valor inteiro"], ["sim", "Financiamento", "O banco paga o restante do valor"]]
       .concat(leilaoCaixa(a) ? [] : [["consorcio", "Consórcio", "A carta de crédito paga o imóvel"]]) },
   // 1b, com a opção neutra pedida pela Revisora (O4v2)
   { id: "contemplada", tipo: "escolha", quando: consorcioDe, titulo: "Sua cota do consórcio já foi contemplada?",
@@ -2751,17 +2883,22 @@ const PASSOS = [
   // Primeiro imóvel e renda do MCMV (2026-11-29): textos da Clár.IA (TM). A renda é por faixa, com botões, nunca o valor exato.
   { id: "primeiro", tipo: "escolha", quando: perguntaPrimeiro, titulo: TM.primeiro.titulo, dica: TM.primeiro.dica, opcoes: TM.primeiro.opcoes },
   { id: "renda", tipo: "escolha", quando: perguntaRenda, titulo: TM.renda.titulo, dica: TM.renda.dica, opcoes: TM.renda.opcoes },
-  { id: "entrada", tipo: "dinheiro", quando: (a) => a.fin === "sim", titulo: "Qual será o valor da entrada?",
+  // Caminho inverso (2026-12-16): a pessoa escolhe entre dizer a entrada ou dizer quanto tem (decisão da Bárbara: dentro da pergunta da entrada)
+  // v2 (P4 da Revisora): sem pergunta a mais; "Calcular pelo que eu tenho" é um botão dentro da pergunta da entrada, e a pergunta do total
+  // tem o botão de volta "Eu já sei a entrada" (só quando há preço)
+  { id: "total", tipo: "dinheiro", quando: inversoDe, titulo: TI.totalTitulo, dica: TI.totalDica, placeholder: "R$ 200.000",
+    trocaModo: (a) => semPreco(a) ? null : ["sei", TI.modoSei, "entrada"] },
+  { id: "entrada", tipo: "dinheiro", quando: (a) => a.fin === "sim" && !inversoDe(a), titulo: "Qual será o valor da entrada?",
     dica: (a) => mcmvOk(a) ? TM.dicaEntradaMcmv(R(precoDe(a) * entradaMinPct(a)))
       : "Os bancos costumam financiar até 80% do imóvel. Para este imóvel, a entrada mínima é de " + R(precoDe(a) * (1 - TAXAS.limiteFinanciamento)) + ".",
-    placeholder: "R$ 100.000", chips: [20, 30, 40] },
+    placeholder: "R$ 100.000", chips: [20, 30, 40], trocaModo: () => ["total", TI.modoTotal, "total"] },
   { id: "parcobra", tipo: "dinheiro", quando: plantaCidade, titulo: "Quanto da entrada você paga à construtora em parcelas durante a obra?",
     dica: "Some o valor de cada parcela que está no contrato, sem a correção do índice. O quadro-resumo mostra cada uma. O resto da entrada você paga na assinatura.", placeholder: "R$ 50.000",
     zero: "Nada, pago a entrada toda na assinatura" },
   { id: "fgts", tipo: "escolha", quando: (a) => !consorcioDe(a), titulo: "Vai usar FGTS na entrada?", dica: (a) => leilaoCaixa(a) ? DICA_LEILAO_FIN : "",   // no consórcio, a pergunta sai (decisão 12)
     opcoes: [["nao", "Não"], ["sim", "Sim"]] },
   { id: "fgtsval", tipo: "dinheiro", quando: (a) => a.fgts === "sim" && !consorcioDe(a), titulo: "Quanto do FGTS você vai usar?",
-    dica: "O FGTS entra na entrada. Se for maior que a entrada que você informou, a entrada aumenta e o financiamento diminui.", placeholder: "R$ 40.000" },
+    dica: (a) => inversoDe(a) ? TI.dicaFgts : "O FGTS entra na entrada. Se for maior que a entrada que você informou, a entrada aumenta e o financiamento diminui.", placeholder: "R$ 40.000" },
   { id: "aluguel", tipo: "escolha", titulo: "Hoje você mora de aluguel?",
     dica: "Se sim, incluímos aluguel dobrado na mudança, pintura e reparos de entrega.",
     opcoes: [["sim", "Sim"], ["nao", "Não"]] },
@@ -2779,7 +2916,7 @@ const PASSOS = [
     opcoes: [["pouca", "Pouca coisa", "Poucos móveis, vou comprar quase tudo"], ["media", "O normal", "Os móveis de uma casa desse tamanho"], ["muita", "Muita coisa", "Casa cheia, muitas caixas"]] },
   // Retorno de teste (2026-11-29): quem já tinha informado a entrada deixava em branco, achando que ela já contava.
   // Decisão da Bárbara (cartão): o campo já vem preenchido com a entrada, sem o FGTS, e a pessoa ajusta.
-  { id: "guardado", tipo: "dinheiro", titulo: "Quanto você já tem guardado para a compra?",
+  { id: "guardado", tipo: "dinheiro", quando: (a) => !inversoDe(a), titulo: "Quanto você já tem guardado para a compra?",   // caminho inverso: o valor já foi dado
     dica: (a) => guardadoSugerido(a) > 0
       ? "Começamos com a conta da sua entrada, sem o FGTS. Troque o resultado pelo valor que você tem hoje. É opcional: serve para mostrar quanto falta ou sobra."
       : "Conte tudo o que já juntou, sem o FGTS. É opcional: serve para mostrar quanto falta ou sobra.",
@@ -2788,9 +2925,9 @@ const PASSOS = [
     conta: (a) => guardadoSugerido(a) > 0
       ? [["Entrada", R(a.entrada)]].concat(a.fgts === "sim" && a.fgtsval > 0 ? [["− FGTS", R(a.fgtsval)]] : []) : null,
     zero: "Ainda não tenho nada guardado", pular: "Pular esta parte" },
-  { id: "guardames", tipo: "dinheiro", quando: (a) => typeof a.guardado === "number", titulo: "Quanto consegue guardar por mês até a compra?",
+  { id: "guardames", tipo: "dinheiro", quando: (a) => !inversoDe(a) && typeof a.guardado === "number", titulo: "Quanto consegue guardar por mês até a compra?",
     placeholder: "R$ 2.000", zero: "Não consigo guardar por mês" },
-  { id: "prazo", tipo: "escolha", quando: (a) => typeof a.guardado === "number", titulo: "Quando você pretende comprar?",
+  { id: "prazo", tipo: "escolha", quando: (a) => !inversoDe(a) && typeof a.guardado === "number", titulo: "Quando você pretende comprar?",
     opcoes: [["0", "Já, nos próximos dias"], ["3", "Em 3 meses"], ["6", "Em 6 meses"], ["12", "Em 1 ano"], ["24", "Em 2 anos"]] }
 ];
 
@@ -2871,7 +3008,7 @@ function voltar() {
 const ANOTADO = { valor: "Preço", cidade: "Cidade", estado: "Imóvel", compra: "Compra", vendedor: "Vendedor", forma: "Venda", lance: "Lance", ocupado: "Ocupado",
   area: "Área", dividas: "Dívidas", fin: "Pagamento", contemplada: "Contemplada", carta: "Carta", lanceCons: "Lance", lanceConsVal: "Lance", taxaadm: "Taxa adm.",
   parcpagas: "Já pago", obra: "Obra", primeiro: "1º imóvel", renda: "Renda", entrada: "Entrada", parcobra: "Na obra", fgts: "FGTS", fgtsval: "FGTS",
-  aluguel: "Aluguel", aluguelval: "Aluguel", multa: "Multa", quartos: "Quartos", volume: "Mudança", guardado: "Guardado", guardames: "Por mês", prazo: "Prazo" };
+  aluguel: "Aluguel", aluguelval: "Aluguel", multa: "Multa", quartos: "Quartos", volume: "Mudança", guardado: "Guardado", guardames: "Por mês", prazo: "Prazo", total: "Você tem" };
 
 function renderPasso(erroInicial) {
   const lista = ativos();
@@ -2904,7 +3041,7 @@ function renderPasso(erroInicial) {
       let txt;
       if (pp.tipo === "escolha") { const op = (typeof pp.opcoes === "function" ? pp.opcoes(resp) : pp.opcoes).find((o) => o[0] === v); txt = op ? op[1] : String(v); }
       else if (pp.tipo === "pct") txt = String(v).replace(".", ",") + "%";
-      else if (typeof v !== "number") txt = v === "pular" ? "Pulou" : "Não sei";
+      else if (typeof v !== "number") txt = v === "pular" ? "Pulou" : v === "naoescolhi" ? TI.anotadoSemPreco : "Não sei";
       else txt = pp.unidade === "m2" ? v + " m²" : R(v);
       const li = el("li"); const pt = el("i"); pt.setAttribute("aria-hidden", "true");
       li.append(el("span", "", ANOTADO[pp.id] || pp.id), pt, el("b", "", txt)); ul.append(li);
@@ -3009,6 +3146,14 @@ function renderPasso(erroInicial) {
       form.append(c);
     }
     form.append(lab, inp);
+
+    const troca = p.trocaModo ? p.trocaModo(resp) : null;
+    if (troca) {   // caminho inverso: trocar entre dizer a entrada e dizer quanto tem
+      const linhaT = el("div", "chips");
+      const bt = el("button", "chip", troca[1]); bt.type = "button";
+      bt.addEventListener("click", () => { resp.modoEntrada = troca[0]; irAoPasso(troca[2]); });
+      linhaT.append(bt); form.append(linhaT);   // logo abaixo do campo, para ser visto
+    }
 
     if (p.zero || p.pular || p.outro) {
       const z = el("div", "chips");
