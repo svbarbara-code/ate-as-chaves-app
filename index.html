@@ -596,6 +596,16 @@
   #resultado .vivo.recibo .num { margin: 0; font-size: clamp(1.9rem, 9vw, 2.6rem); line-height: 1; white-space: nowrap; }
   #resultado .vivo.recibo .faixa-vivo { display: block; text-align: right; margin-top: 8px; font-size: 1rem; color: #4A555B; }
 
+  /* Valor financiado pelo banco (2026-12-16): a conta do preço, no mesmo jeito de recibo */
+  #resultado .pago.recibo { padding: 0 0 12px; margin: 0 0 14px; border-bottom: 2px dashed var(--linha); }
+  .pago.recibo .tit { font-family: var(--mono); font-weight: 600; text-transform: uppercase; font-size: 1rem; margin: 0 0 8px; }
+  .pago.recibo ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; font-family: var(--mono); font-size: 1rem; }
+  .pago.recibo li { display: flex; align-items: baseline; gap: 6px; }
+  .pago.recibo .nm, .pago.recibo .lv { white-space: nowrap; }
+  .pago.recibo .pt { flex: 1; min-width: 12px; border-bottom: 2px dotted #B9C3CF; transform: translateY(-4px); }
+  .pago.recibo li.banco { border-top: 1.5px solid var(--texto); padding-top: 8px; font-weight: 700; }
+  .pago.recibo li.banco .lv { color: var(--destaque); }
+  .pago.recibo .det { font-size: 1rem; margin: 0; }
   /* ===== Recibo em todas as telas (maquetes T1-T6, 2026-12-04) ===== */
   .so-leitor, #t-res { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   #tela-inicio .marca { display: none; }
@@ -2448,6 +2458,35 @@ function mostrarResultado(r) {
     vivo.append(el("span", "faixa-vivo", "Pode ficar entre " + R(r.vivoMin) + " e " + R(r.vivoMax) + "."));
   }
   box.append(vivo);
+
+  // Valor financiado pelo banco (2026-12-16, pedido da Bárbara): preço menos entrada (o FGTS já está dentro da entrada).
+  // Aparece em toda compra financiada: usado, novo, na planta, MCMV, leilão e caminho inverso. Textos: TF (Clár.IA).
+  // Consórcio (cartão da Bárbara, 2026-12-16): a carta faz o papel do banco. À vista (cartão, 2026-12-16): aparece com R$ 0.
+  const pelaCarta = r.consorcio && r.cons && r.cons.pagoCarta > 0;
+  const aVista = !r.financia && !r.consorcio;
+  if ((r.financia && r.financiado > 0) || pelaCarta || aVista) {
+    const pago = el("div", "pago recibo");
+    pago.append(el("p", "tit", TF.tit));
+    const ul = el("ul"); ul.setAttribute("aria-label", TF.tit);
+    const lin = (nome, v, cls) => { const li = el("li", cls || ""); const pt = el("span", "pt"); pt.setAttribute("aria-hidden", "true");
+      li.append(el("span", "nm", nome), pt, el("span", "lv", (v < 0 ? "− " : "") + semRS(Math.abs(v)))); ul.append(li); };
+    lin(r.leilao ? TF.lance : TF.preco, r.preco);
+    if (pelaCarta) {
+      if (r.cons.diferenca > 0) lin(TF.diferenca, -r.cons.diferenca);
+      lin(TF.carta, r.cons.pagoCarta, "banco");
+    } else if (aVista) {
+      lin(r.fgts ? TF.vistaDinheiro : TF.vista, -(r.preco - r.fgts));
+      if (r.fgts) lin(TF.fgtsVista, -r.fgts);
+      lin(TF.banco, 0, "banco");
+    } else {
+      lin(r.fgts ? TF.entradaDinheiro : TF.entrada, -(r.entrada - r.fgts));
+      if (r.fgts) lin(TF.fgts, -r.fgts);
+      lin(TF.banco, r.financiado, "banco");
+    }
+    pago.append(ul);
+    pago.append(el("p", "det", aVista ? TF.detVista : pelaCarta ? TF.detCarta : r.naPlanta ? TF.detPlanta : TF.det));
+    box.append(pago);
+  }
   // O número sobe de zero até o total em meio segundo, uma vez por resultado. Com "reduzir movimento", aparece parado.
   if (!vivoContado) {
     vivoContado = true;
@@ -2790,6 +2829,25 @@ let ultimo = null;                                         // último resultado 
 const DICA_LEILAO_FIN = "Só vale se o anúncio aceitar, e o crédito precisa estar aprovado antes do lance.";   // texto 5b
 // Só na pergunta "Como você vai pagar?" do leilão (tem À vista na mesma tela): Clár.IA, textos/2026-11-29_consorcio-v4.md
 const DICA_LEILAO_PAGAR = "O financiamento só vale se o anúncio aceitar, e o crédito precisa estar aprovado antes do lance.";
+// Textos do valor financiado (2026-12-16). Clár.IA: textos/2026-12-16_valor-financiado-v2.md
+const TF = {
+  tit: "Como o imóvel é pago",
+  preco: "Valor do imóvel",
+  lance: "Valor do lance",
+  entrada: "Entrada",
+  entradaDinheiro: "Entrada em dinheiro",
+  fgts: "FGTS na entrada",
+  banco: "O banco financia",
+  det: "O banco paga essa parte ao vendedor. Você devolve ao banco em parcelas, com juros, depois das chaves.",
+  vista: "Pago à vista",
+  vistaDinheiro: "À vista em dinheiro",
+  fgtsVista: "FGTS",
+  detVista: "Na compra à vista, não há financiamento nem parcelas ao banco depois das chaves.",
+  diferenca: "Do seu bolso",
+  carta: "A carta de crédito paga",
+  detCarta: "A administradora paga essa parte ao vendedor quando a cota é contemplada. As parcelas do consórcio continuam até o fim do plano.",
+  detPlanta: "O banco paga essa parte na entrega das chaves. Depois, você devolve ao banco em parcelas, com juros.",
+};
 /* Caminho inverso (2026-12-16): textos/2026-12-16_caminho-inverso-v5.md (rascunho da Clár.IA, para a Revisora e o sim da Bárbara) */
 const TI = {
   valorOutro: "Ainda não escolhi o imóvel",   // 1
