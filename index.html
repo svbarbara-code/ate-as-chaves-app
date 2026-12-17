@@ -946,10 +946,10 @@
         <summary>O que é "dinheiro vivo"?</summary>
         <p>É o dinheiro que sai do seu bolso antes de entrar no imóvel. Fica de fora o que o banco financia e o que vem do FGTS. No consórcio, fica de fora o que a carta de crédito paga.</p><!-- última frase: Clár.IA, textos/2026-11-29_consorcio-v3.md, 2b -->
       </details>
-      <details id="entrada-maxima"><!-- caminho inverso (2026-12-16): textos/2026-12-16_caminho-inverso-v3.md, texto 14 (rascunho da Clár.IA) -->
+      <details id="entrada-maxima"><!-- caminho inverso (2026-12-16): textos/2026-12-16_caminho-inverso-v5.md, texto 14 (rascunho da Clár.IA) -->
         <summary>Como o app calcula a entrada máxima?</summary>
         <p>Na pergunta da entrada, toque em "Calcular a entrada pelo que eu tenho" e diga quanto você tem para a compra, sem o FGTS. O app testa entradas diferentes até achar a maior em que a entrada e todos os custos até as chaves cabem nesse valor. Quando um custo é uma faixa, a conta usa o valor mais alto, para não faltar dinheiro.</p>
-        <p>O app também mostra o imóvel mais caro que cabe no mesmo dinheiro, com a menor entrada possível. Se você ainda não escolheu o imóvel, toque em "Ainda não escolhi o imóvel" na primeira pergunta.</p>
+        <p>O app também mostra o imóvel mais caro que cabe no mesmo dinheiro, com a menor entrada possível. Se você ainda não escolheu o imóvel, toque em "Ainda não escolhi o imóvel" na primeira pergunta. Aí, na cidade, no tipo do imóvel e nos quartos, você pode responder "Ainda não sei": a conta usa a opção que dá o menor imóvel.</p>
         <p>O banco ainda vai olhar a sua renda. Ele pode financiar menos, e aí a entrada precisa ser maior.</p>
       </details>
       <details>
@@ -1661,7 +1661,7 @@ document.addEventListener("focusout", () => document.body.classList.remove("digi
 
 /* ---------- Conta ---------- */
 // Compra em leilão ou venda de imóvel do banco, só Caixa (proposta, 2026-11-29). Outro banco ou leilão judicial: sem conta.
-const leilaoCaixa = (a) => a.compra === "leilao" && a.vendedor === "caixa";
+const leilaoCaixa = (a) => a.compra === "leilao" && a.vendedor === "caixa" && a.valor !== "naoescolhi";   // sem imóvel escolhido, não há leilão (2026-12-16)
 // Forma de venda da Caixa (2026-11-29, textos/2026-11-29_leilao-v6.md, texto 1): "leilao" (leilão público), "licitacao" (licitação aberta),
 // "online" (Venda Online) ou "direta" (Compra Direta). Sem resposta, vale o leilão público (como era antes desta pergunta).
 const formaDe = (a) => leilaoCaixa(a) ? (a.forma || "leilao") : null;
@@ -1828,7 +1828,26 @@ function precoMaximo(a, T) {   // com a entrada mínima; arredonda para baixo em
   for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (cabe(m)) lo = m; else hi = m; }
   return Math.floor(lo / 1000) * 1000;
 }
+/* "Ainda não sei" (2026-12-16, pedido da Bárbara): sem imóvel escolhido, cidade, novo ou usado e quartos aceitam "Ainda não sei".
+   A conta testa as opções e usa a que dá o menor imóvel (a regra do pior caso); quartos: 4 ou mais, o maior frete. */
+const NAO_SEI = ["cidade", "estado", "quartos"];
+const naoSeiOp = (a) => semPreco(a) ? [["naosei", TI.naoSei[0], TI.naoSei[1]]] : [];
 function calcular(a) {
+  const ns = NAO_SEI.filter((k) => a[k] === "naosei");
+  if (!ns.length) return calcularUm(a);
+  if (!semPreco(a)) return { erro: TI.escolhaOpcao, passo: ns[0] };   // voltou e informou o preço: precisa escolher
+  if (a.cidade === "naosei" && a.estado === "planta") return { erro: TI.plantaSemCidade, passo: "cidade" };   // v5 (P3)
+  const cidades = a.cidade === "naosei" ? ["sp", "gru", "rj", "bh", "outra"] : [a.cidade];
+  const estados = a.estado === "naosei" ? ["usado", "novo"] : [a.estado];
+  let pior = null;
+  cidades.forEach((cidade) => estados.forEach((estado) => {
+    const r = calcularUm(Object.assign({}, a, { cidade, estado, quartos: a.quartos === "naosei" ? "q4" : a.quartos, compra: "direto" }));
+    if (!pior || (!pior.erro && (r.erro || r.preco < pior.preco))) pior = r;   // v5 (P4): se uma combinação não fecha, vale o erro
+  }));
+  if (pior && !pior.erro && pior.inverso) pior.inverso.naoSei = ns;
+  return pior;
+}
+function calcularUm(a) {
   if (!inversoDe(a)) return calcularBase(a);
   a = Object.assign({}, a, { guardado: undefined });   // a poupança não aparece no caminho inverso, mesmo com uma resposta antiga
   const T = typeof a.total === "number" ? a.total : 0;
@@ -2391,6 +2410,7 @@ function mostrarResultado(r) {
     else if (v.modo === "avista") linha(TI.avistaRot, "", TI.avistaDet(R(Math.floor(v.sobra / 100) * 100), r.fgts > 0));
     else linha(TI.precoRot, R(v.P), TI.precoDet(R(r.entrada), R(r.financiado)));
     if (r.fgts && v.modo !== "avista") card.append(el("p", "det", TI.entradaFgts(R(r.fgts))));
+    if (v.naoSei) card.append(el("p", "det", TI.naoSeiNota(v.naoSei, r)));
     if (v.modo !== "preco" && v.precoMax) card.append(el("p", "det", TI.precoLinha(R(v.precoMax))));
     card.append(el("p", "det banco", v.modo === "avista" ? TI.bancoAvista : TI.banco));   // P2 da Revisora: também no à vista, porque a linha do imóvel mais caro supõe o banco (O10: frase própria)
     const bi = el("button", "link-info", TI.infoTit); bi.type = "button";
@@ -2770,7 +2790,7 @@ let ultimo = null;                                         // último resultado 
 const DICA_LEILAO_FIN = "Só vale se o anúncio aceitar, e o crédito precisa estar aprovado antes do lance.";   // texto 5b
 // Só na pergunta "Como você vai pagar?" do leilão (tem À vista na mesma tela): Clár.IA, textos/2026-11-29_consorcio-v4.md
 const DICA_LEILAO_PAGAR = "O financiamento só vale se o anúncio aceitar, e o crédito precisa estar aprovado antes do lance.";
-/* Caminho inverso (2026-12-16): textos/2026-12-16_caminho-inverso-v3.md (rascunho da Clár.IA, para a Revisora e o sim da Bárbara) */
+/* Caminho inverso (2026-12-16): textos/2026-12-16_caminho-inverso-v5.md (rascunho da Clár.IA, para a Revisora e o sim da Bárbara) */
 const TI = {
   valorOutro: "Ainda não escolhi o imóvel",   // 1
   anotadoSemPreco: "Ainda não escolhi",   // 1b
@@ -2793,6 +2813,16 @@ const TI = {
   bancoAvista: "O imóvel mais caro supõe um financiamento. O banco vai olhar a sua renda e pode financiar menos.",   // 11b (v3, O10 da Revisora)
   banco: "O banco ainda vai olhar a sua renda. Ele pode financiar menos, e aí a entrada precisa ser maior.",   // 11
   nenhum: "Com esse valor, a conta ainda não fecha: os custos até as chaves passam do que você tem. Tente um valor maior.",   // 13
+  naoSei: ["Ainda não sei", "A conta usa a opção com mais custos"],   // 19 (2026-12-16; v5: "com mais custos", P5 da Revisora)
+  escolhaOpcao: "Com o preço do imóvel, escolha uma opção para continuar.",   // 20
+  plantaSemCidade: "Na planta, a conta precisa saber a cidade. Escolha a cidade para continuar.",   // 22 (v5)
+  naoSeiNota: (ks, r) => {   // 21
+    const q = { cidade: "a cidade", estado: "se o imóvel é novo ou usado", quartos: "quantos quartos ele tem" };
+    const lista = (xs) => xs.length > 1 ? xs.slice(0, -1).join(", ") + " e " + xs[xs.length - 1] : xs[0];
+    const caso = "um imóvel" + (ks.includes("estado") ? (r.novo ? " novo" : " usado") : "") + (ks.includes("quartos") ? " de 4 quartos ou mais" : "") +
+      (ks.includes("cidade") ? " " + NA_CIDADE[r.cidade] + (r.cidade === "outra" ? " (com a taxa média)" : "") : "");
+    return "Como você ainda não sabe " + lista(ks.map((k) => q[k])) + ", a conta usou o caso que dá o menor imóvel: " + caso + ".";
+  },
   infoTit: "Como o app chega a esse valor?",   // 15
   info: [   // 15
     "O app testa entradas diferentes até achar a maior em que tudo cabe no que você tem: a entrada, os impostos, o cartório, a mudança e os primeiros dias no lar novo.",
@@ -2804,14 +2834,15 @@ const TI = {
 const PASSOS = [
   { id: "valor", tipo: "dinheiro", titulo: "Quanto custa o imóvel?",
     dica: "Use o valor combinado com o vendedor.", placeholder: "R$ 500.000",
-    outro: ["naoescolhi", TI.valorOutro] },   // caminho inverso (2026-12-16): sem preço, o app acha o imóvel mais caro que cabe
+    outro: ["naoescolhi", TI.valorOutro],
+    aoOutro: (r) => { r.compra = "direto"; ["vendedor", "forma", "lance", "ocupado", "area", "dividas"].forEach((k) => delete r[k]); } },   // v5 (P1, P2): sem imóvel, compra direta e nada do leilão   // caminho inverso (2026-12-16): sem preço, o app acha o imóvel mais caro que cabe
   { id: "cidade", tipo: "escolha", titulo: "Em que cidade ele fica?",
     dica: "Para as cidades fora da lista, usamos uma taxa média e avisamos que é estimativa.",
-    opcoes: [["sp", "São Paulo"], ["gru", "Guarulhos"], ["rj", "Rio de Janeiro"], ["bh", "Belo Horizonte"], ["outra", "Outra cidade"]] },
+    opcoes: (a) => [["sp", "São Paulo"], ["gru", "Guarulhos"], ["rj", "Rio de Janeiro"], ["bh", "Belo Horizonte"], ["outra", "Outra cidade"]].concat(naoSeiOp(a)) },
   // 2026-11-29: "Novo, pronto" separado de "Na planta" (decisão da Bárbara); substitui a pergunta "pronto ou na planta" que só aparecia em BH
   { id: "estado", tipo: "escolha", titulo: TM.estado.titulo, dica: TM.estado.dica,
-    opcoes: TM.estado.opcoes },
-  { id: "compra", tipo: "escolha", titulo: "Como você vai comprar?",   // texto 1
+    opcoes: (a) => TM.estado.opcoes.filter((o) => !(o[0] === "planta" && a.cidade === "naosei")).concat(naoSeiOp(a)) },   // v5 (P3): a planta só tem conta em BH
+  { id: "compra", tipo: "escolha", quando: (a) => !semPreco(a), titulo: "Como você vai comprar?",   // sem imóvel escolhido: compra direta (2026-12-16)   // texto 1
     opcoes: [["direto", "Direto do vendedor", "Com o dono ou pela imobiliária"],
              ["leilao", "Em leilão ou venda de imóvel do banco", "Imóvel que o banco vende em leilão ou pelo site dele"]] },   // texto 8 (v6), proposta da Cecíl.IA
   { id: "vendedor", tipo: "escolha", quando: (a) => a.compra === "leilao", titulo: "Quem está vendendo?",   // texto 2
@@ -2910,7 +2941,7 @@ const PASSOS = [
   // Frete por tamanho (2026-12-04, decisão da Bárbara: duas perguntas, quartos e volume). Textos: Chav.IA, para a Clár.IA conferir.
   { id: "quartos", tipo: "escolha", titulo: "Quantos quartos tem o imóvel que você está comprando?",
     dica: "Usamos isso para estimar o frete da mudança.",
-    opcoes: [["kitnet", "Kitnet ou studio"], ["q1", "1 quarto"], ["q2", "2 quartos"], ["q3", "3 quartos"], ["q4", "4 ou mais"]] },
+    opcoes: (a) => [["kitnet", "Kitnet ou studio"], ["q1", "1 quarto"], ["q2", "2 quartos"], ["q3", "3 quartos"], ["q4", "4 ou mais"]].concat(naoSeiOp(a)) },
   { id: "volume", tipo: "escolha", titulo: "Quanta coisa você vai levar na mudança?",
     dica: "Pense nos móveis e caixas, comparados com o tamanho do imóvel novo.",
     opcoes: [["pouca", "Pouca coisa", "Poucos móveis, vou comprar quase tudo"], ["media", "O normal", "Os móveis de uma casa desse tamanho"], ["muita", "Muita coisa", "Casa cheia, muitas caixas"]] },
@@ -3164,7 +3195,7 @@ function renderPasso(erroInicial) {
       }
       if (p.outro) {   // ex.: "Ainda não li o edital"
         const bo = el("button", "chip", p.outro[1]); bo.type = "button";
-        bo.addEventListener("click", () => { resp[p.id] = p.outro[0]; avancar(); });
+        bo.addEventListener("click", () => { resp[p.id] = p.outro[0]; if (p.aoOutro) p.aoOutro(resp); avancar(); });
         z.append(bo);
       }
       if (p.pular) {
