@@ -606,6 +606,12 @@
   .pago.recibo li.banco { border-top: 1.5px solid var(--texto); padding-top: 8px; font-weight: 700; }
   .pago.recibo li.banco .lv { color: var(--destaque); }
   .pago.recibo .det { font-size: 1rem; margin: 0; }
+  /* Renda e parcela (2026-12-17): dentro do bloco do valor financiado, separado por um traço */
+  .pago.recibo .renda-parcela { margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--linha); }
+  .pago.recibo .renda-parcela li.est { border-top: 1.5px solid var(--texto); padding-top: 8px; font-weight: 700; }
+  .pago.recibo .renda-parcela .veredito { font-weight: 600; margin: 0 0 6px; }
+  .pago.recibo .renda-parcela .veredito.cabe { color: var(--destaque); }
+  .pago.recibo .renda-parcela .det.privado { margin-top: 6px; }
   /* ===== Recibo em todas as telas (maquetes T1-T6, 2026-12-04) ===== */
   .so-leitor, #t-res { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   #tela-inicio .marca { display: none; }
@@ -1118,7 +1124,7 @@
       <div class="bloco">
         <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/></svg>O que o app não faz</h3>
         <ul class="simples">
-          <li>Não simula a parcela do financiamento. Os juros que cada banco praticou aparecem em Dúvidas, como referência do Banco Central, sem dizer qual banco escolher.</li><!-- texto 10a -->
+          <li>Não simula o financiamento inteiro. Se você disser a sua renda, o app só estima a primeira parcela, para ver se ela cabe na regra dos bancos. Os juros que cada banco praticou aparecem em Dúvidas, como referência do Banco Central, sem dizer qual banco escolher.</li><!-- texto 10a v2 · textos/2026-12-17_renda-parcela-v1.md -->
           <li>Não serve para terrenos nem imóveis comerciais.</li>
           <li>Não é cotação oficial, nem aconselhamento financeiro ou jurídico.</li>
         </ul>
@@ -1263,6 +1269,13 @@ const TAXAS = {
     descontoMax: 55000,                  // BRA-FIN-007 (Sudeste; só renda até R$ 4.000). Só texto: a conta não desconta
     entradaMin: 0.10,                    // BRA-FIN-010: 20% (art. 22, III), até 10% no SAC (§ 4º)
     cartorioDesconto: 0.5                // BRA-CAR-001 (50% nos empreendimentos do MCMV; 75% só FAR e FDS, fora do quiz)
+  },
+  // Renda e parcela (2026-12-17, pedido da Bárbara): pesquisa-oficial/2026-12-17_renda-parcela.csv
+  renda: {
+    comprometimento: 0.30,               // BRA-FIN-017 (OFICIAL, Caixa): "A parcela do financiamento pode ser de até 30% da sua renda familiar bruta"
+    prazoMeses: 420,                     // BRA-FIN-018 (OFICIAL, Caixa): "até 35 anos para pagar"
+    juros: [10.86, 11.97],               // BRA-FIN-019 v2 (ESTIMATIVA): custo efetivo médio pós-fixado com TR, nov/2026 (Banco Central): BB, Bradesco, Itaú e Santander no SFH; a Caixa pela linha de mercado (fora do SFH), porque a do SFH junta o MCMV e o FGTS (decisão da Bárbara, 2026-12-17)
+    mesJuros: "novembro de 2026"
   },
   descontoPrimeiroSFH: 0.5,              // BRA-CAR-002 (Lei 6.015, art. 290): primeiro imóvel residencial financiado pelo SFH
   isencaoITBISP: 245527.77,              // SAO-IMP-003 (Prefeitura de SP, a partir de 01/01/2026): primeiro imóvel ou MCMV, imóvel até esse valor
@@ -1764,9 +1777,26 @@ const plantaCidade = (a) => CIDADES_PLANTA.includes(a.cidade) && naPlanta(a) && 
 const perguntaPrimeiro = (a) => !leilaoCaixa(a) && !consorcioDe(a) && a.compra !== "leilao";
 const perguntaRenda = (a) => perguntaPrimeiro(a) && a.fin === "sim";   // v3: a todo financiado, primeiro imóvel ou não (decisão da Bárbara, 17:49; o desconto do MCMV não exige primeiro imóvel, Vitór.IA)
 const FAIXAS_MCMV = ["f1", "f2", "f3", "f4"];
+// Renda (2026-12-17): o valor, opcional, a todo financiamento (menos consórcio). Com o valor, a faixa do MCMV sai dele
+// (limites das faixas: BRA-FIN-001 a 004); sem o valor, vale o botão de faixa.
+const perguntaRendaVal = (a) => a.fin === "sim" && !consorcioDe(a);
+const rendaValor = (a) => perguntaRendaVal(a) && typeof a.rendaval === "number" && a.rendaval > 0 ? a.rendaval : 0;
+function rendaFaixa(a) {
+  const v = rendaValor(a);
+  if (!v) return a.renda;
+  return v <= 3200 ? "f1" : v <= 5000 ? "f2" : v <= 9600 ? "f3" : v <= 13000 ? "f4" : "acima";
+}
+// Juros da estimativa da parcela (2026-12-17): os do MCMV da faixa se o programa vale; senão, BRA-FIN-019.
+function jurosRenda(m) {
+  if (m && m.ok) { const j = TAXAS.mcmv.juros[m.efetiva]; return { juros: j[0] > 0 ? j : [j[1], j[1]], faixa: m.efetiva }; }   // Faixa 4: só o teto (BRA-FIN-004)
+  return { juros: TAXAS.renda.juros, faixa: null };
+}
+const jurosMes = (aa) => Math.pow(1 + aa / 100, 1 / 12) - 1;
+// Quanto o banco financia, no máximo, para a 1ª parcela do SAC caber em 30% da renda (com os juros mais altos da faixa)
+const financiaPelaRenda = (renda, juros) => renda * TAXAS.renda.comprometimento / (1 / TAXAS.renda.prazoMeses + jurosMes(juros[1]));
 function mcmvDe(a, preco) {
-  if (!perguntaRenda(a) || !FAIXAS_MCMV.includes(a.renda)) return null;
-  const t = TAXAS.mcmv, faixa = a.renda;
+  if (!perguntaRenda(a) || !FAIXAS_MCMV.includes(rendaFaixa(a))) return null;
+  const t = TAXAS.mcmv, faixa = rendaFaixa(a);
   let efetiva = faixa, pelo400 = false;
   if ((faixa === "f1" || faixa === "f2") && preco > t.teto[faixa] && preco <= t.tetoAte5000) { efetiva = "f3"; pelo400 = true; }   // obs. da BRA-FIN-008
   if (preco > t.teto[efetiva]) return { faixa, acimaTeto: true, teto: t.teto[faixa] };
@@ -1829,9 +1859,16 @@ function entradaMaxima(a, P, T) {
   for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (vivoPior(comEntrada(a, P, m)) <= T) lo = m; else hi = m; }
   return { E: Math.max(Math.floor(lo / 100) * 100, Math.ceil(piso)) };
 }
-function precoMaximo(a, T) {   // com a entrada mínima; arredonda para baixo em R$ 1.000
+// Com a renda (2026-12-17): a entrada é a maior entre a mínima e o que falta para o banco financiar só o que a renda permite.
+function precoMaximo(a, T, semRenda) {   // com a entrada mínima; arredonda para baixo em R$ 1.000
   const fgts = a.fgts === "sim" ? (a.fgtsval || 0) : 0;
-  const cabe = (P) => { const x = Object.assign({}, a, { valor: P, lance: undefined }); x.entrada = pisoEntrada(x, P); return vivoPior(comEntrada(x, P, x.entrada)) <= T; };
+  const renda = semRenda ? 0 : rendaValor(a);
+  const cabe = (P) => {
+    const x = Object.assign({}, a, { valor: P, lance: undefined });
+    let E = pisoEntrada(x, P);
+    if (renda) { const F = financiaPelaRenda(renda, jurosRenda(mcmvDe(x, P)).juros); E = Math.min(P, Math.max(E, P - F)); }
+    return vivoPior(comEntrada(x, P, E)) <= T;
+  };
   const obra = plantaCidade(Object.assign({}, a, { valor: 1 })) && typeof a.parcobra === "number" ? a.parcobra : 0;
   let lo = Math.max(1000, obra), hi = Math.max(lo, (T + fgts) / TAXAS.mcmv.entradaMin) + 1000;   // abaixo das parcelas da obra, nenhum preço serve
   if (!cabe(lo)) return 0;
@@ -1864,13 +1901,15 @@ function calcularUm(a) {
   if (!T) return { erro: "Digite um valor para continuar.", passo: "total" };
   const base = leilaoCaixa(a) ? a : Object.assign({}, a, { lance: undefined });
   const pMax = precoMaximo(Object.assign({}, base, { valor: "naoescolhi" }), T);
+  // Renda (2026-12-17): se ela baixou o imóvel mais caro, o cartão diz isso
+  const pelaRenda = rendaValor(a) > 0 && pMax < precoMaximo(Object.assign({}, base, { valor: "naoescolhi" }), T, true);
   let P = precoDe(a), x, inv;
   if (semPreco(a)) {
     if (!pMax) return { erro: TI.nenhum, passo: "total" };
     P = pMax;
     const em = entradaMaxima(a, P, T);
     x = comEntrada(a, P, em.E);
-    inv = { modo: "preco", total: T, E: em.E, P };
+    inv = { modo: "preco", total: T, E: em.E, P, pelaRenda };
   } else {
     if (!P) return calcularBase(a);
     const em = entradaMaxima(a, P, T);
@@ -1880,7 +1919,7 @@ function calcularUm(a) {
       if (!rv.erro && rv.vivoMax <= T) { rv.inverso = { modo: "avista", total: T, sobra: T - rv.vivoMax, precoMax: pMax }; return rv; }
       x = comEntrada(a, P, P);
     } else x = comEntrada(a, P, em.E);
-    inv = { modo: em.falta ? "falta" : "entrada", total: T, E: em.E, falta: em.falta || 0, precoMax: pMax };
+    inv = { modo: em.falta ? "falta" : "entrada", total: T, E: em.E, falta: em.falta || 0, precoMax: pMax, pelaRenda };
   }
   const r = calcularBase(x);
   if (r.erro) return r;
@@ -2292,6 +2331,22 @@ function calcularBase(a) {
 }
 
 
+// Renda e parcela (2026-12-17, decisão da Bárbara: "parcela máxima e se cabe"). Estimativa da 1ª parcela no SAC
+// (amortização constante + juros do 1º mês; é a maior parcela do SAC), sem TR, seguros e tarifa mensal.
+// Juros: os do MCMV da faixa (TAXAS.mcmv.juros, ESTIMATIVA) se o programa vale; senão, BRA-FIN-019.
+function parcelaRenda(r, a) {
+  const renda = rendaValor(a);
+  if (!renda || !r.financia || !(r.financiado > 0)) return null;
+  const t = TAXAS.renda, n = t.prazoMeses;
+  const { juros, faixa } = jurosRenda(r.mcmv);
+  const parcela = (aa) => r.financiado / n + r.financiado * jurosMes(aa);
+  const max = renda * t.comprometimento;
+  const p = [parcela(juros[0]), parcela(juros[1])];
+  const situacao = p[1] <= max ? "cabe" : p[0] > max ? "passa" : "limite";
+  const financiaAte = Math.floor(financiaPelaRenda(renda, juros) / 1000) * 1000;   // com os juros mais altos, para baixo em R$ 1.000
+  return { renda, max, p, juros, faixa, situacao, financiaAte };
+}
+
 /* ---------- Resultado ---------- */
 function mesAno(meses) {
   if (!meses) return "agora";
@@ -2421,8 +2476,9 @@ function mostrarResultado(r) {
     else linha(TI.precoRot, R(v.P), TI.precoDet(R(r.entrada), R(r.financiado)));
     if (r.fgts && v.modo !== "avista") card.append(el("p", "det", TI.entradaFgts(R(r.fgts))));
     if (v.naoSei) card.append(el("p", "det", TI.naoSeiNota(v.naoSei, r)));
-    if (v.modo !== "preco" && v.precoMax) card.append(el("p", "det", TI.precoLinha(R(v.precoMax))));
-    card.append(el("p", "det banco", v.modo === "avista" ? TI.bancoAvista : TI.banco));   // P2 da Revisora: também no à vista, porque a linha do imóvel mais caro supõe o banco (O10: frase própria)
+    if (v.modo !== "preco" && v.precoMax) card.append(el("p", "det", (v.pelaRenda ? TR.precoLinhaRenda : TI.precoLinha)(R(v.precoMax))));
+    const comRenda = rendaValor(resp) > 0 && v.modo === "preco";   // renda (2026-12-17): o imóvel mais caro já respeita os 30%
+    card.append(el("p", "det banco", comRenda ? (v.pelaRenda ? TR.inversoPelaRenda : TR.inversoComRenda) : v.modo === "avista" ? TI.bancoAvista : TI.banco));   // P2 da Revisora: também no à vista, porque a linha do imóvel mais caro supõe o banco (O10: frase própria)
     const bi = el("button", "link-info", TI.infoTit); bi.type = "button";
     bi.setAttribute("aria-haspopup", "dialog"); bi.setAttribute("aria-controls", "folha"); bi.setAttribute("aria-expanded", "false");
     bi.addEventListener("click", () => abrirFolha(bi, TI.infoTit, "", [], TI.info));
@@ -2485,6 +2541,23 @@ function mostrarResultado(r) {
     }
     pago.append(ul);
     pago.append(el("p", "det", aVista ? TF.detVista : pelaCarta ? TF.detCarta : r.naPlanta ? TF.detPlanta : TF.det));
+    // Renda e parcela (2026-12-17): só com o valor da renda; sem ele, o bloco fica como antes. Textos: TR (Clár.IA).
+    const pr = parcelaRenda(r, resp);
+    if (pr) {
+      const sub = el("div", "renda-parcela");
+      sub.append(el("p", "tit", TR.tit));
+      const ul2 = el("ul"); ul2.setAttribute("aria-label", TR.tit);
+      const lin2 = (nome, v, cls) => { const li = el("li", cls || ""); const pt = el("span", "pt"); pt.setAttribute("aria-hidden", "true");
+        li.append(el("span", "nm", nome), pt, el("span", "lv", v)); ul2.append(li); };
+      lin2(TR.renda, semRS(pr.renda));
+      lin2(TR.max, semRS(pr.max));
+      lin2(TR.parcela, Math.round(pr.p[1] - pr.p[0]) > 0 ? semRS(pr.p[0]) + " a " + semRS(pr.p[1]) : semRS(pr.p[1]), "est " + pr.situacao);
+      sub.append(ul2);
+      sub.append(el("p", "veredito " + pr.situacao, TR[pr.situacao](R(pr.financiaAte))));
+      sub.append(el("p", "det", TR.det(pr)));
+      sub.append(el("p", "det privado", TR.privResultado));
+      pago.append(sub);
+    }
     box.append(pago);
   }
   // O número sobe de zero até o total em meio segundo, uma vez por resultado. Com "reduzir movimento", aparece parado.
@@ -2848,6 +2921,29 @@ const TF = {
   detCarta: "A administradora paga essa parte ao vendedor quando a cota é contemplada. As parcelas do consórcio continuam até o fim do plano.",
   detPlanta: "O banco paga essa parte na entrega das chaves. Depois, você devolve ao banco em parcelas, com juros.",
 };
+/* Renda e parcela (2026-12-17): textos/2026-12-17_renda-parcela-v2.md (Clár.IA, para a Revisora e o sim da Bárbara) */
+const pctBR = (n) => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+const TR = {
+  titulo: "Quanto a sua família ganha por mês?",   // 1
+  dica: "É opcional. Conte a renda bruta, o total antes dos descontos do salário. Os bancos costumam aceitar uma parcela de até 30% da renda. Com o valor, o app mostra se a parcela cabe.",   // 2
+  privacidade: "A sua renda fica só no seu celular. Ela não é enviada nem guardada, e ninguém tem acesso a ela, nem nós. Ao fechar o app, ela some.",   // 2b (pedido da Bárbara, 2026-12-17)
+  pular: "Prefiro não dizer o valor",   // 3
+  tit: "A parcela e a sua renda",   // 4
+  privResultado: "A sua renda fica só no seu celular. Ninguém tem acesso a ela.",   // 15 (pedido da Bárbara, 2026-12-17)
+  renda: "Sua renda por mês",   // 5
+  max: "Parcela máxima (30%)",   // 6
+  parcela: "1ª parcela estimada",   // 7
+  cabe: () => "A parcela estimada cabe nos 30% da sua renda.",   // 8
+  limite: () => "A parcela estimada fica perto do limite de 30% da sua renda. Vai depender dos juros que o banco oferecer.",   // 9
+  passa: (f) => "A parcela estimada passa de 30% da sua renda. Com essa renda, o banco financia até cerca de " + f + ". Uma entrada maior ou um imóvel mais barato diminuem a parcela.",   // 10
+  det: (pr) => "É uma estimativa da primeira parcela no SAC (parcelas que começam maiores e vão caindo), em 35 anos, " +
+    (pr.faixa ? "com os juros da Faixa " + pr.faixa.slice(1) + " do Minha Casa, Minha Vida (" + (pr.juros[0] === pr.juros[1] ? "até " + pctBR(pr.juros[1]) : "de " + pctBR(pr.juros[0]) + " a " + pctBR(pr.juros[1])) + " ao ano). "
+      : "com os juros médios que Banco do Brasil, Bradesco, Caixa, Itaú e Santander praticaram em " + TAXAS.renda.mesJuros + " (de " + pctBR(TAXAS.renda.juros[0]) + " a " + pctBR(TAXAS.renda.juros[1]) + " ao ano), segundo o Banco Central. Na Caixa, o app usa a taxa dos contratos fora do Minha Casa, Minha Vida e do FGTS. ") +
+    "A parcela de verdade também tem a TR, os seguros e a tarifa do banco. Quem decide quanto financiar é o banco.",   // 11
+  inversoPelaRenda: "A sua renda limitou o valor: o banco financia só o que deixa a primeira parcela em até 30% dela. A conta da parcela está logo abaixo.",   // 12
+  inversoComRenda: "A conta já respeita a sua renda: a primeira parcela estimada fica em até 30% dela. Veja logo abaixo.",   // 13
+  precoLinhaRenda: (p) => "Com o mesmo dinheiro e a sua renda, o imóvel mais caro que cabe é de cerca de " + p + "."   // 14
+};
 /* Caminho inverso (2026-12-16): textos/2026-12-16_caminho-inverso-v5.md (rascunho da Clár.IA, para a Revisora e o sim da Bárbara) */
 const TI = {
   valorOutro: "Ainda não escolhi o imóvel",   // 1
@@ -2971,7 +3067,9 @@ const PASSOS = [
     opcoes: [["12", "12 meses"], ["24", "24 meses"], ["36", "36 meses"], ["48", "48 meses"]] },
   // Primeiro imóvel e renda do MCMV (2026-11-29): textos da Clár.IA (TM). A renda é por faixa, com botões, nunca o valor exato.
   { id: "primeiro", tipo: "escolha", quando: perguntaPrimeiro, titulo: TM.primeiro.titulo, dica: TM.primeiro.dica, opcoes: TM.primeiro.opcoes },
-  { id: "renda", tipo: "escolha", quando: perguntaRenda, titulo: TM.renda.titulo, dica: TM.renda.dica, opcoes: TM.renda.opcoes },
+  // Renda (2026-12-17, decisão da Bárbara): primeiro o valor, opcional; quem pula vê os botões de faixa do MCMV.
+  { id: "rendaval", tipo: "dinheiro", quando: perguntaRendaVal, titulo: TR.titulo, dica: TR.dica, aviso: TR.privacidade, placeholder: "R$ 6.000", pular: TR.pular },
+  { id: "renda", tipo: "escolha", quando: (a) => perguntaRenda(a) && typeof a.rendaval !== "number", titulo: TM.renda.titulo, dica: TM.renda.dica, opcoes: TM.renda.opcoes },
   // Caminho inverso (2026-12-16): a pessoa escolhe entre dizer a entrada ou dizer quanto tem (decisão da Bárbara: dentro da pergunta da entrada)
   // v2 (P4 da Revisora): sem pergunta a mais; "Calcular pelo que eu tenho" é um botão dentro da pergunta da entrada, e a pergunta do total
   // tem o botão de volta "Eu já sei a entrada" (só quando há preço)
@@ -3096,7 +3194,7 @@ function voltar() {
 
 const ANOTADO = { valor: "Preço", cidade: "Cidade", estado: "Imóvel", compra: "Compra", vendedor: "Vendedor", forma: "Venda", lance: "Lance", ocupado: "Ocupado",
   area: "Área", dividas: "Dívidas", fin: "Pagamento", contemplada: "Contemplada", carta: "Carta", lanceCons: "Lance", lanceConsVal: "Lance", taxaadm: "Taxa adm.",
-  parcpagas: "Já pago", obra: "Obra", primeiro: "1º imóvel", renda: "Renda", entrada: "Entrada", parcobra: "Na obra", fgts: "FGTS", fgtsval: "FGTS",
+  parcpagas: "Já pago", obra: "Obra", primeiro: "1º imóvel", rendaval: "Renda", renda: "Renda", entrada: "Entrada", parcobra: "Na obra", fgts: "FGTS", fgtsval: "FGTS",
   aluguel: "Aluguel", aluguelval: "Aluguel", multa: "Multa", quartos: "Quartos", volume: "Mudança", guardado: "Guardado", guardames: "Por mês", prazo: "Prazo", total: "Você tem" };
 
 function renderPasso(erroInicial) {
@@ -3273,6 +3371,8 @@ function renderPasso(erroInicial) {
       });
       form.append(chips);
     }
+
+    if (p.aviso) form.append(el("p", "aviso-quiz privado", p.aviso));   // renda (2026-12-17): a renda fica só no celular
 
     const erro = el("p", "erro"); erro.id = "erro-q"; erro.setAttribute("role", "alert");
     if (erroInicial) erro.textContent = erroInicial;
